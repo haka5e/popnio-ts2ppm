@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>popnio ts2ppm rev.4 assembly and setup manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --table: #d9d7d2;
+  --paper: #ffffff;
+  --ink: #1b1b1b;
+  --ink-2: #555555;
+  --rule: #cfcfcf;
+  --tint: #f1f1f1;
+  --no: #1b1b1b;
+  --shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.08);
+  --num: "Archivo", "Arial Black", system-ui, sans-serif;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --table: #2a2a2c; --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); color-scheme: dark; }
+}
+:root[data-theme="dark"] { --table: #2a2a2c; --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--table); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; overflow-x: hidden; }
+.book { max-width: 920px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 28px; }
+
+/* one sheet = one side of paper (the paper stays white in a dark theme: the line art has a white ground) */
+.sheet { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); padding: 36px 40px 34px; position: relative; display: flex; flex-direction: column; gap: 22px; }
+.sheet > .pg { position: absolute; bottom: 12px; right: 18px; font: 500 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sheet h2 { margin: 0; font: 800 13px var(--num); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.sheet h2 b { color: var(--ink); font-family: var(--body); letter-spacing: 0; text-transform: none; font-size: 17px; margin-left: 8px; }
+img { max-width: 100%; height: auto; display: block; }
+p { margin: 0; max-width: 66ch; }
+code { font: 500 .92em var(--mono); overflow-wrap: anywhere; }
+.note { font-size: 12.5px; color: var(--ink-2); }
+
+/* cover */
+.cover { padding: 48px 40px 36px; gap: 18px; }
+.cover .brand { font: 900 clamp(48px, 11vw, 104px)/.9 var(--num); letter-spacing: -.02em; margin: 0; }
+.cover .sub { font: 500 15px var(--body); color: var(--ink-2); display: flex; gap: 18px; flex-wrap: wrap; }
+.cover .sub span { font-family: var(--mono); font-size: 13px; }
+.cover .art { margin-block: 12px; }
+.cover .meta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; }
+.cover .meta div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.cover .meta svg { width: 34px; height: 34px; }
+
+/* contents */
+.toc { columns: 2; column-gap: 34px; margin: 0; padding: 0; list-style: none; }
+.toc li { display: flex; gap: 10px; align-items: baseline; break-inside: avoid; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 13.5px; }
+.toc li .tn { font: 800 13px var(--num); min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.toc li .ts { flex: 1; }
+.toc li .tg { font: 500 11px var(--mono); color: var(--ink-2); }
+.toc li a { color: inherit; text-decoration: none; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; font-size: 12.5px; }
+.legend div { display: flex; gap: 8px; align-items: center; }
+.legend svg { width: 26px; height: 26px; flex: none; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 34px; }
+.steps.one { grid-template-columns: minmax(0, 1fr); }
+.step { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 12px; align-content: start; min-width: 0; }
+.step .n { font: 900 54px/0.85 var(--num); font-variant-numeric: tabular-nums; grid-row: 1 / span 1; }
+.step .need { display: flex; flex-wrap: wrap; gap: 8px; align-self: center; min-width: 0; }
+.step .art { grid-column: 1 / -1; display: flex; justify-content: center; min-width: 0; }
+.step .art img { max-height: 380px; width: auto; }
+.step .cap { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink); min-width: 0; }
+.step .cap b { font-weight: 700; }
+.step .cap ol, .step .cap ul { margin: 6px 0 0; padding-left: 20px; }
+.step .cap li { margin: 2px 0; }
+.step.wide { grid-column: 1 / -1; }
+
+/* count badge: icon + xN */
+.qty { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px 3px 5px; background: var(--paper); white-space: nowrap; }
+.qty svg { width: 30px; height: 30px; }
+.qty em { font: 800 15px var(--num); font-style: normal; font-variant-numeric: tabular-nums; }
+.qty small { font-size: 11px; color: var(--ink-2); }
+
+/* do / do not */
+.dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+.dd { border: 1.5px solid var(--ink); padding: 14px 12px 10px; display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; }
+.dd .mark { position: absolute; top: -13px; left: 10px; width: 26px; height: 26px; background: var(--paper); }
+.dd svg.pic { width: 100%; height: 120px; }
+.dd img { margin: 0 auto; max-height: 170px; width: auto; }
+.dd p { font-size: 12.5px; }
+
+/* parts */
+.inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.inv > div { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 10px 10px 8px; display: grid; grid-template-rows: 78px auto auto; gap: 4px; position: relative; }
+.inv .pic { display: flex; align-items: center; justify-content: center; }
+.inv .pic svg { width: 66px; height: 66px; }
+.inv .pic img { max-height: 76px; width: auto; }
+.inv .c { font: 800 20px var(--num); font-variant-numeric: tabular-nums; }
+.inv .l { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+.inv .l code { font: 500 11px var(--mono); color: var(--ink); }
+.inv .st { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; }
+.inv .buy { background: var(--tint); }
+
+.prints { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.prints > div { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 12px; display: grid; grid-template-rows: 210px auto auto auto; gap: 4px; }
+.prints .pic { display: flex; align-items: center; justify-content: center; }
+.prints .pic img { max-height: 206px; width: auto; }
+.prints .c { font: 800 22px var(--num); }
+.prints .f { font: 500 12px var(--mono); word-break: break-all; }
+.prints .l { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 18px 24px; }
+.tools div { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; text-align: center; font-size: 12px; line-height: 1.35; }
+.tools svg { width: 64px; height: 64px; }
+.tools small { color: var(--ink-2); }
+
+.rule-box { border: 1.5px solid var(--ink); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
+.rule-box svg { width: 40px; height: 40px; flex: none; }
+.rule-box p { font-size: 13.5px; }
+.rule-box.warn { border-width: 2.5px; }
+
+.wire { width: 100%; height: auto; }
+.wire text { font-family: var(--body); font-size: 12px; fill: var(--ink); }
+.wire .m { font-family: var(--mono); font-size: 11px; }
+.wire .s { font-size: 10px; fill: var(--ink-2); }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th { text-align: left; font: 800 11px var(--num); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding: 4px 6px; }
+.tbl td { border-bottom: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; }
+.tbl td.p { font: 800 14px var(--num); width: 2.4em; font-variant-numeric: tabular-nums; }
+.tbl td code { font-size: 11.5px; white-space: nowrap; }
+.tbl tr.gnd td { color: var(--ink-2); }
+.tbl tr.pwr td code { font-weight: 700; }
+.tbl tr.nc td { color: #9a9a9a; }
+.tbl .sw { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--ink); vertical-align: -1px; margin-right: 5px; }
+.tblwrap { overflow-x: auto; max-width: 100%; }
+.chk { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink); vertical-align: -2px; }
+
+/* marks over a board picture */
+.ov { position: relative; display: inline-block; max-width: 100%; }
+.ov img { max-height: none !important; width: 100% !important; }
+.ov .mk { position: absolute; transform: translate(-50%, -50%); min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--paper); border: 1.6px solid var(--ink); font: 800 11px/17px var(--num); text-align: center; white-space: nowrap; }
+.ov .mk.b { background: var(--ink); color: var(--paper); }
+.ov .mk.t { border-radius: 3px; font: 700 10.5px/16px var(--body); height: 18px; }
+.ov .dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); transform: translate(-50%, -50%); }
+.ov .bx { position: absolute; border: 2px dashed var(--ink); }
+.ov .bx.s { border-style: solid; }
+.ov .edge { position: absolute; font: 700 11px var(--body); color: var(--ink-2); white-space: nowrap; transform: translate(-50%, -50%); background: var(--paper); padding: 0 4px; }
+.cap .key { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 3px 16px; margin-top: 6px; font-size: 12.5px; }
+.cap .key span b { font-family: var(--num); display: inline-block; min-width: 2.8em; }
+
+.foot { color: var(--ink-2); font-size: 12px; text-align: center; }
+.foot code { font-family: var(--mono); }
+
+@media (max-width: 720px) {
+  .sheet { padding: 26px 16px 34px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .dodont { grid-template-columns: minmax(0, 1fr); }
+  .step .n { font-size: 44px; }
+  .toc { columns: 1; }
+  .ov .mk { min-width: 15px; height: 15px; font-size: 8.5px; line-height: 12px; padding: 0 2px; border-width: 1.2px; }
+  .ov .mk.t { font-size: 8px; line-height: 12px; height: 14px; }
+  .ov .edge { font-size: 9px; }
+  .tbl { font-size: 11.5px; }
+}
+@media print {
+  @page { size: 210mm 297mm; margin: 0; }
+  html, body { background: #fff; }
+  .book { max-width: none; padding: 0; gap: 0; }
+  .sheet { box-shadow: none; break-after: page; break-inside: avoid; overflow: hidden; }
+  .sheet:last-of-type { break-after: auto; }
+  .foot { display: none; }
+}
+body.pdf { background: #fff; }
+body.pdf .book { max-width: none; padding: 0; gap: 0; }
+body.pdf .sheet { box-shadow: none; overflow: hidden; }
+
+/* additions for the rev.4 manual */
+.cover .brand span { font-size: .42em; vertical-align: top; letter-spacing: 0; }
+.uv { display: inline-block; font: 700 .86em var(--body); border: 1.4px solid var(--ink); border-radius: 3px; padding: 0 4px; margin-right: 2px; white-space: nowrap; background: var(--tint); }
+.mdp { max-width: none; font-size: 13.5px; }
+.mdp.note { font-size: 12.5px; color: var(--ink-2); }
+.mdl { margin: 0; padding-left: 20px; font-size: 13.5px; }
+.mdl li { margin: 3px 0; }
+.rule-box > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rule-box .mdp, .rule-box .mdl { font-size: 13px; }
+.sec { display: flex; flex-direction: column; gap: 10px; }
+.sec > h3 { margin: 0; font: 700 14.5px var(--body); border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; align-items: start; }
+.cols > * { min-width: 0; }
+.fig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fig img { max-height: 330px; width: auto; }
+.fig figcaption, .fig .fc { font-size: 12.5px; color: var(--ink-2); text-align: center; max-width: 60ch; }
+figure { margin: 0; }
+.tbl.cmd td:first-child { white-space: nowrap; }
+.tbl.cmd td:first-child code { font-size: 11px; }
+.tbl td.p2 { font: 800 13px var(--num); white-space: nowrap; }
+.tbl td small { color: var(--ink-2); }
+.inv .c.s { font-size: 12.5px; line-height: 1.25; align-self: end; }
+.inv.opt > div { background: var(--paper); }
+.inv .l b { color: var(--ink); }
+.prints.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prints.three > div { grid-template-rows: 170px auto auto auto; }
+.prints.three .pic img { max-height: 166px; }
+.prints .c { font-size: 16px; }
+.ov .mk.t { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ov .mk.w { background: var(--paper); color: var(--ink); }
+.ui { width: 100%; height: auto; }
+.ui text { font-family: var(--body); font-size: 11px; fill: var(--ink); }
+.ui .m { font-family: var(--mono); font-size: 10px; }
+.ui .h { font-weight: 700; }
+.step .cap .mdl, .step .cap .mdp { font-size: 13.5px; }
+.step .cap > * + * { margin-top: 6px; }
+.tools div { width: 150px; }
+.keyl { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 3px 16px; font-size: 12.5px; }
+.keyl span b { font-family: var(--num); display: inline-block; min-width: 1.6em; }
+</style>
+
+<!-- line icons (1.6 to 2 px black strokes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="13" y="3" width="14" height="8" rx="1"/><path d="M17 6h6"/><rect x="16" y="11" width="8" height="26"/><path d="M16 15l8 2M16 19l8 2M16 23l8 2M16 27l8 2M16 31l8 2"/></g></symbol>
+    <symbol id="i-bolt-s" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M12 12q8-9 16 0z"/><path d="M17 8h6"/><rect x="16" y="12" width="8" height="12"/><path d="M16 15l8 2M16 19l8 2"/></g></symbol>
+    <symbol id="i-wood" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M12 9q8-7 16 0z"/><path d="M16 9v20l4 7 4-7V9"/><path d="M16 13l8 3M16 18l8 3M16 23l8 3"/></g></symbol>
+    <symbol id="i-magnet" viewBox="0 0 40 40"><g stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="20" cy="16" rx="12" ry="5" fill="#fff"/><path d="M8 16v8a12 5 0 0 0 24 0v-8" fill="#fff"/><path d="M20 11v10" /><text x="12" y="19" font-size="6" font-family="Archivo" stroke="none" fill="#1b1b1b">N</text><text x="24" y="19" font-size="6" font-family="Archivo" stroke="none" fill="#1b1b1b">S</text></g></symbol>
+    <symbol id="i-pcb" viewBox="0 0 40 40"><g fill="#e6e6e6" stroke="#1b1b1b" stroke-width="1.6"><rect x="4" y="8" width="32" height="24" rx="1"/><rect x="16" y="15" width="8" height="8" fill="#fff"/><circle cx="7.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="32.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="7.5" cy="28.5" r="1.4" fill="#fff"/><circle cx="32.5" cy="28.5" r="1.4" fill="#fff"/><path d="M11 8v4h9V8M24 8v4h6V8" fill="#fff"/></g></symbol>
+    <symbol id="i-xh" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="12" width="30" height="14"/><path d="M8 12v-4h3v4M29 12v-4h3v4"/><path d="M10 16h20"/><path d="M11 26v7M17 26v7M23 26v7M29 26v7"/></g></symbol>
+    <symbol id="i-vh" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="9" y="8" width="22" height="20"/><rect x="12" y="11" width="16" height="14" fill="#efefef"/><path d="M13 5h14v3H13z"/><rect x="15" y="15" width="3" height="5"/><rect x="22" y="15" width="3" height="5"/><path d="M16 28v7M24 28v7"/></g></symbol>
+    <symbol id="i-ph" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="3" y="20" width="34" height="5"/><path d="M7 20V8M13 20V8M19 20V8M25 20V8M31 20V8M7 25v8M13 25v8M19 25v8M25 25v8M31 25v8"/></g></symbol>
+    <symbol id="i-xhp" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="16" width="26" height="14"/><rect x="10" y="20" width="3" height="4"/><rect x="16" y="20" width="3" height="4"/><rect x="22" y="20" width="3" height="4"/><rect x="28" y="20" width="3" height="4" fill="#fff"/><path d="M11.5 16V5M17.5 16V5M23.5 16V5"/></g></symbol>
+    <symbol id="i-xmr" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M5 14h30v8h3v8H2v-8h3z"/><rect x="8" y="22" width="2.4" height="4"/><rect x="14" y="22" width="2.4" height="4"/><rect x="20" y="22" width="2.4" height="4"/><rect x="26" y="22" width="2.4" height="4"/><path d="M12 14V6M18 14V6M24 14V6"/></g></symbol>
+    <symbol id="i-yl" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="12" width="28" height="20"/><path d="M15 12V8h10v4"/><rect x="10" y="16" width="4" height="4"/><rect x="18" y="16" width="4" height="4"/><rect x="26" y="16" width="4" height="4"/><rect x="10" y="24" width="4" height="4"/><rect x="18" y="24" width="4" height="4"/><rect x="26" y="24" width="4" height="4"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20h9"/><rect x="13" y="16" width="10" height="8"/><path d="M23 18h4v4h-4M27 17h6v6h-6"/><path d="M33 20h5" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-sock" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="15" width="16" height="10"/><path d="M6 15v-2h6v2"/><path d="M19 18h4v4h-4M23 17h6v6h-6"/><path d="M29 20h8" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-ret" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="5" y="16" width="30" height="7"/><path d="M9 23v4M15 23v4M21 23v4M27 23v4M31 16v-4"/></g></symbol>
+    <symbol id="i-wire" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="14" cy="20" rx="9" ry="13" fill="#fff"/><ellipse cx="14" cy="20" rx="3" ry="5"/><path d="M14 7h12M14 33h12M26 7a9 13 0 0 1 0 26"/><path d="M26 33c6 0 8 2 12 2"/></g></symbol>
+    <symbol id="i-shrink" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="4" y="9" width="32" height="5" rx="2.5"/><rect x="4" y="18" width="32" height="5" rx="2.5" fill="#e6e6e6"/><rect x="4" y="27" width="32" height="5" rx="2.5"/></g></symbol>
+    <symbol id="i-label" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20h10"/><path d="M14 13h20v14H14z"/><text x="17" y="24" font-family="Archivo" font-size="9" font-weight="800" stroke="none" fill="#1b1b1b">M3</text><path d="M34 20h4"/></g></symbol>
+    <symbol id="i-gland" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M13 6h14l2 9H11z"/><path d="M8 15h24v5H8z"/><path d="M12 20h16v6H12z"/><path d="M14 22h12M14 25h12"/><path d="M9 26h22v5H9z"/><path d="M20 6V1M20 31v8"/></g></symbol>
+    <symbol id="i-led" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M14 18v-6a6 6 0 0 1 12 0v6z"/><rect x="10" y="18" width="20" height="4"/><path d="M12 22h16v5H12z"/><path d="M17 27v11M23 27v8"/></g></symbol>
+    <symbol id="i-usbc" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="3" y="15" width="9" height="10" rx="4"/><rect x="12" y="12" width="12" height="16" rx="2"/><path d="M24 20c8 0 6 12 14 12" fill="none"/></g></symbol>
+    <symbol id="i-db9" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 12h32l-4 16H8z"/><circle cx="12" cy="17" r="1"/><circle cx="17" cy="17" r="1"/><circle cx="22" cy="17" r="1"/><circle cx="27" cy="17" r="1"/><circle cx="14.5" cy="23" r="1"/><circle cx="19.5" cy="23" r="1"/><circle cx="24.5" cy="23" r="1"/></g></symbol>
+    <symbol id="i-case" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 18l18-8 14 6-18 8z"/><path d="M4 18v9l14 6v-9M18 33l18-8v-9"/><circle cx="10" cy="24.5" r="1.5"/><circle cx="14" cy="26.5" r="1.5"/></g></symbol>
+    <symbol id="i-lid" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 22l18-8 14 6-18 8z"/><path d="M4 22v3l14 6v-3M18 31l18-8v-3"/><path d="M14 19l8-4 6 3M14 19v-5l8-4 6 3v5"/></g></symbol>
+    <symbol id="i-handle" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M6 30V16a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v14h-6V18H12v12z"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><path d="M12 10h16v22H12z"/><ellipse cx="20" cy="10" rx="8" ry="3"/><path d="M15 32v6M25 32v4"/></g></symbol>
+    <symbol id="i-popkun" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="20" cy="28" rx="16" ry="6"/><path d="M6 26q14-24 28 0"/><circle cx="15" cy="20" r="2"/><circle cx="25" cy="20" r="2"/></g></symbol>
+    <symbol id="i-jumper" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6"><path d="M6 30V12" stroke-width="2.6"/><path d="M6 12c0-6 10-6 14 4s12 14 16 14"/><rect x="31" y="27" width="6" height="5" fill="#fff"/></g></symbol>
+    <symbol id="i-plug24" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="14" width="24" height="14"/><rect x="12" y="18" width="5" height="6"/><rect x="23" y="18" width="5" height="6"/><path d="M14.5 14V4M25.5 14V4"/><text x="12" y="36" font-family="Archivo" font-size="7" font-weight="800" stroke="none" fill="#1b1b1b">+ −</text></g></symbol>
+
+    <symbol id="t-iron" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M10 50l14-14 6 6-14 14z"/><path d="M24 36l8-8 6 6-8 8"/><path d="M32 28l14-14 4 4-14 14"/><path d="M46 14l8-8" /><path d="M8 58c-4-2-2-6 2-8" fill="none"/></g></symbol>
+    <symbol id="t-solder" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="24" cy="34" r="16"/><circle cx="24" cy="34" r="6"/><path d="M40 34c8 0 10-12 18-14" fill="none"/></g></symbol>
+    <symbol id="t-hex" viewBox="0 0 64 64"><g fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round"><path d="M18 10v38a4 4 0 0 0 4 4h26"/><path d="M28 10v30a4 4 0 0 0 4 4h16" stroke-width="1.8"/></g></symbol>
+    <symbol id="t-driver" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M8 56l4-14 8-8 10 10-8 8z"/><path d="M25 39l25-25"/><path d="M47 11l6-3-3 6z"/></g></symbol>
+    <symbol id="t-nip" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M30 8l-6 20 4 4 8-22z"/><path d="M34 8l6 20-4 4-8-22z" /><circle cx="32" cy="32" r="3"/><path d="M28 34l-14 22 6 2 12-22M36 34l14 22-6 2-12-22"/></g></symbol>
+    <symbol id="t-glue" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="20" y="26" width="24" height="30" rx="3"/><path d="M26 26v-8h12v8"/><path d="M30 18l2-12 2 12"/></g></symbol>
+    <symbol id="t-pc" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="12" y="14" width="40" height="26" rx="2"/><path d="M6 46h52l-4-6H10z"/></g></symbol>
+    <symbol id="t-printer" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="48" height="48" rx="3"/><rect x="14" y="44" width="36" height="6"/><path d="M14 18h36M32 18v12"/><path d="M28 30h8l-4 6z"/></g></symbol>
+    <symbol id="t-meter" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="16" y="6" width="32" height="46" rx="4"/><rect x="21" y="11" width="22" height="11" fill="#efefef"/><circle cx="32" cy="34" r="7"/><path d="M32 34l4-4"/><circle cx="25" cy="47" r="1.8"/><circle cx="39" cy="47" r="1.8"/><path d="M25 52c-2 6-8 6-12 8M39 52c2 6 8 6 12 8" fill="none"/></g></symbol>
+    <symbol id="t-crimp" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M22 6h20v16H22z"/><path d="M26 22v4h12v-4"/><path d="M27 12h4v4h-4zM33 12h4v4h-4z"/><path d="M28 26l-12 32 6 1 10-31M36 26l12 32-6 1-10-31"/></g></symbol>
+    <symbol id="t-strip" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M10 54l20-28 4 3-18 28z"/><path d="M54 54L34 26l-4 3 18 28z"/><path d="M28 10h8l2 16h-12z"/><path d="M29 16h6M29 20h6"/></g></symbol>
+    <symbol id="t-heat" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M8 20h34l6 4v8l-6 4H8z"/><path d="M48 24h8v8h-8"/><path d="M14 36l-4 20h12l2-20"/><path d="M58 18c3 3 3 6 0 9M58 29c3 3 3 6 0 9" fill="none"/></g></symbol>
+    <symbol id="t-psu" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="2"/><rect x="11" y="19" width="26" height="12" fill="#efefef"/><text x="13" y="28" font-family="IBM Plex Mono" font-size="8" stroke="none" fill="#1b1b1b">24.0V</text><circle cx="16" cy="41" r="4"/><circle cx="28" cy="41" r="4"/><circle cx="45" cy="25" r="3.5"/><circle cx="45" cy="40" r="3.5" fill="#1b1b1b"/></g></symbol>
+    <symbol id="t-esd" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M32 6l26 46H6z"/><path d="M34 18l-8 16h8l-4 12 10-18h-8l4-10z" fill="#1b1b1b"/></g></symbol>
+    <symbol id="t-tape" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="28" cy="32" r="18"/><circle cx="28" cy="32" r="7"/><path d="M46 32h12v8H46"/></g></symbol>
+    <symbol id="t-mag" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="26" cy="26" r="15"/><path d="M37 37l17 17" stroke-width="5"/></g></symbol>
+    <symbol id="t-cutter" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M6 40l32-16 6 6-32 16z"/><path d="M38 24l16-10 4 4-14 12"/></g></symbol>
+
+    <symbol id="m-ok" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><path d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-no" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#1b1b1b"/><path d="M8.5 8.5l9 9M17.5 8.5l-9 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="m-warn" viewBox="0 0 26 26"><path d="M13 2l11.5 21h-23z" fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 9v7" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="19.5" r="1.4" fill="#1b1b1b"/></symbol>
+    <symbol id="m-info" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><path d="M13 11.5v7" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="7.6" r="1.5" fill="#1b1b1b"/></symbol>
+    <symbol id="s-have" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-buy" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#1b1b1b"/><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 6h2.5l2 9h8.5l1.8-6.5H8"/></g><circle cx="10" cy="18" r="1.3" fill="#fff"/><circle cx="16.5" cy="18" r="1.3" fill="#fff"/></symbol>
+    <symbol id="s-ask" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-dasharray="3 2"/><text x="12" y="17" text-anchor="middle" font-family="Archivo" font-size="14" font-weight="900" fill="#1b1b1b">?</text></symbol>
+  </defs>
+</svg>
+
+</head>
+<body>
+<main class="book">
+
+<!-- ================= cover ================= -->
+<section class="sheet cover" id="cover">
+  <h1 class="brand">POPNIO TS2PPM <span>rev.4</span></h1>
+  <div class="sub">pnm HD cabinet I/O boards · assembly and setup manual <span>main pcb 140 × 95 · extend pcb 140 × 95 (optional)</span></div>
+  <div class="art"><img src="img/cover.png" alt="The main pcb in its case. Seven cables come out through the lid windows and end in the cabinet plugs, each held in a printed guide" width="1061" height="773"></div>
+  <div class="meta">
+    <div><svg><use href="#t-printer"/></svg>3 print plates (PLA, no supports)</div>
+    <div><svg><use href="#t-driver"/></svg>M3×10 screws · Ø6×3 magnets · cable ties</div>
+    <div><svg><use href="#t-pc"/></svg>PC (UF2 · spicecfg)</div>
+    <div style="margin-left:auto;font-family:var(--mono)">no soldering · harness left as it is</div>
+  </div>
+  <span class="pg">1</span>
+</section>
+
+<!-- ================= contents ================= -->
+<section class="sheet" id="toc">
+  <h2>Contents <b>Contents · how to read this manual</b></h2>
+  <ol class="toc"><li><span class="tn">3</span><span class="ts"><a href="#boards">The boards</a></span><span class="tg">Boards</span></li><li><span class="tn">4</span><span class="ts"><a href="#tools">Tools</a></span><span class="tg">Tools</span></li><li><span class="tn">5</span><span class="ts"><a href="#parts-main">To buy: main pcb</a></span><span class="tg">Parts</span></li><li><span class="tn">6</span><span class="ts"><a href="#parts-ext">To buy: extend pcb (only if you use it)</a></span><span class="tg">Parts</span></li><li><span class="tn">7</span><span class="ts"><a href="#prints">Printed parts</a></span><span class="tg">Print</span></li><li><span class="tn">8</span><span class="ts"><a href="#order">Ordering the boards</a></span><span class="tg">Order</span></li><li><span class="tn">9</span><span class="ts"><a href="#main-top">Main pcb, front: connector names</a></span><span class="tg">Main</span></li><li><span class="tn">10</span><span class="ts"><a href="#switch">Mode switch and status LED</a></span><span class="tg">Main</span></li><li><span class="tn">11</span><span class="ts"><a href="#precheck">With a multimeter (main pcb, diode range)</a></span><span class="tg">Check</span></li><li><span class="tn">12</span><span class="ts"><a href="#ovp">(Optional) protection circuit test, if you have a bench supply</a></span><span class="tg">Check</span></li><li><span class="tn">13</span><span class="ts"><a href="#power">24 V input</a></span><span class="tg">Power</span></li><li><span class="tn">14</span><span class="ts"><a href="#v12out">12V OUT terminal (push-in, 6 positions, right edge)</a></span><span class="tg">Power</span></li><li><span class="tn">15</span><span class="ts"><a href="#firstpower">First power</a></span><span class="tg">Power</span></li><li><span class="tn">16</span><span class="ts"><a href="#firmware">Flashing the firmware</a></span><span class="tg">Firmware</span></li><li><span class="tn">17</span><span class="ts"><a href="#case1">Main pcb case ①</a></span><span class="tg">Case</span></li><li><span class="tn">18</span><span class="ts"><a href="#case2">Main pcb case ②</a></span><span class="tg">Case</span></li><li><span class="tn">19</span><span class="ts"><a href="#harness">Connecting the cabinet harness</a></span><span class="tg">Harness</span></li><li><span class="tn">20</span><span class="ts"><a href="#cable-m3m4">M3 · M4</a></span><span class="tg">Harness</span></li><li><span class="tn">21</span><span class="ts"><a href="#cable-m6m7">M6 · M7</a></span><span class="tg">Harness</span></li><li><span class="tn">22</span><span class="ts"><a href="#cable-m9m11">M9 · M11</a></span><span class="tg">Harness</span></li><li><span class="tn">23</span><span class="ts"><a href="#cable-m10pk">M10 · PKL · PKR</a></span><span class="tg">Harness</span></li><li><span class="tn">24</span><span class="ts"><a href="#guide1">Harness guide ①: Dupont pins, bottom half</a></span><span class="tg">Guide</span></li><li><span class="tn">25</span><span class="ts"><a href="#guide2">Harness guide ②: top half, fixing</a></span><span class="tg">Guide</span></li><li><span class="tn">26</span><span class="ts"><a href="#ext-top">Extend pcb, front: terminal names</a></span><span class="tg">Extend</span></li><li><span class="tn">27</span><span class="ts"><a href="#ext-cables">The two cables to the main pcb</a></span><span class="tg">Extend</span></li><li><span class="tn">28</span><span class="ts"><a href="#ext-check">First checks (before buttons and strips go on)</a></span><span class="tg">Extend</span></li><li><span class="tn">29</span><span class="ts"><a href="#ext-btn">RGB buttons: D0, headers B1 to B9 (JST PH 6-pin)</a></span><span class="tg">Extend</span></li><li><span class="tn">30</span><span class="ts"><a href="#ext-strip">Strip terminals D1 to D7 (push-in) — Hole order (printed on the board)</a></span><span class="tg">Extend</span></li><li><span class="tn">31</span><span class="ts"><a href="#ext-case">Extend case</a></span><span class="tg">Extend</span></li><li><span class="tn">32</span><span class="ts"><a href="#spice">spice2x setup</a></span><span class="tg">Setup</span></li><li><span class="tn">33</span><span class="ts"><a href="#patch">What works without the patch / the per-LED strip patch</a></span><span class="tg">Setup</span></li><li><span class="tn">34</span><span class="ts"><a href="#ledcfg">LED strip settings page</a></span><span class="tg">Setup</span></li><li><span class="tn">35</span><span class="ts"><a href="#ledcfg2">LED strip settings page — Current limits · Test</a></span><span class="tg">Setup</span></li><li><span class="tn">36</span><span class="ts"><a href="#region">Game region and strips D4 to D7 · Keyboard mode</a></span><span class="tg">Setup</span></li><li><span class="tn">37</span><span class="ts"><a href="#iocheck">I/O check</a></span><span class="tg">Check</span></li><li><span class="tn">38</span><span class="ts"><a href="#trouble">Troubleshooting</a></span><span class="tg">Help</span></li><li><span class="tn">39</span><span class="ts"><a href="#safety">Safety</a></span><span class="tg">Safety</span></li><li><span class="tn">40</span><span class="ts"><a href="#serial">Appendix: serial commands</a></span><span class="tg">Appendix</span></li></ol>
+  <div class="legend">
+    <div><span class="qty"><svg><use href="#i-xh"/></svg><em>4</em></span> parts and count for this step</div>
+    <div><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg> must be followed</div>
+    <div><svg viewBox="0 0 26 26"><use href="#m-info"/></svg> good to know</div>
+    <div><span class="uv">[unverified]</span> not yet checked on real hardware</div>
+    <div><span class="chk"></span>&nbsp; tick when checked</div>
+    <div><b style="font-family:var(--num)">Darker part</b>&nbsp;= what is added in this step</div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">How to order the home-made I/O boards for the pnm HD cabinet (the <b>main pcb</b> and the optional <b>extend pcb</b>), put them in the cabinet and use them with the game.</p><ul class="mdl"><li>The cabinet harness is <b>never cut or modified.</b> The plugs taken off the original I/O box are used as they are.</li><li>No soldering. Crimping is only needed if you make the two main ↔ extend cables yourself.</li><li>Anything marked <span class="uv">[unverified]</span> has only been designed, calculated or tested in an emulator and has <b>not yet been checked on real hardware.</b> Most of what is new in rev.4 (the whole extend pcb, the LED bus, the protection circuits, the cases) falls under this. Go slowly through those steps and measure as you go.</li><li>All file paths are paths inside this repository.</li></ul></div></div>
+  <p class="note">The pictures are line drawings of the design files (boards, cases, harness guides) and the pin tables are generated from the board design data. Every board picture shows the <b>connector side from above</b> (top edge = the row M3, M4, M9, M6). Cabinet wire colours are for reference: where they differ, go by the pin numbers.</p>
+  <span class="pg">2</span>
+</section>
+
+<!-- ================= the boards ================= -->
+<section class="sheet" id="boards">
+  <h2>Boards <b>The boards</b></h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>main pcb</th><th>extend pcb (optional)</th></tr></thead><tbody><tr><td>Size</td><td>140 × 95 mm, 4 layers</td><td>140 × 95 mm, 4 layers</td></tr><tr><td>Where it goes</td><td>cabinet floor (near where the original I/O box sits)</td><td>under the control panel</td></tr><tr><td>What it does</td><td>takes the cabinet harness (M3, M4, M6, M7, M9, M10, M11, 12V OUT) and appears on the PC as a USB HID device</td><td>drives 9 RGB buttons (D0) and 7 addressable 12 V LED strips (D1 to D7)</td></tr><tr><td>MCU</td><td>RP2040</td><td>none (no firmware: the main pcb controls everything)</td></tr><tr><td>Power</td><td>24 V in; makes its own 12 V and 5 V. Logic runs from USB</td><td>makes two 12 V rails from the 24 V the main pcb passes on</td></tr></tbody></table></div>
+  <div class="sec"><h3>Which setup you need</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Situation</th><th>What you need</th></tr></thead><tbody><tr><td>HD cabinet as it is (DC 24 V arrives at the I/O box)</td><td>The main pcb alone. The cabinet's 24 V plug goes into the 24 V header</td></tr><tr><td>A cabinet with no DC 24 V lead</td><td>Main pcb + a 24 V adapter (24 V jack). <span class="uv">[unverified]</span> Nobody has confirmed that this cabinet's connector pinouts match the tables below, or that its button lamps are LEDs. Compare that cabinet's wiring diagram with the pin tables before plugging in</td></tr><tr><td>RGB buttons</td><td>The above + extend pcb + 9 RGB buttons</td></tr><tr><td>LED strips</td><td>The above + extend pcb + 12 V addressable LED strips</td></tr></tbody></table></div><ul class="mdl"><li>RGB buttons and LED strips can be used together or separately.</li><li>With the extend pcb attached, the old button lamps (M4) and old button switches (M3) keep working. You can convert only some buttons to RGB.</li><li>The newer cabinet with a built-in BIO3 is not supported.</li></ul></div>
+  <span class="pg">3</span>
+</section>
+
+<!-- ================= tools ================= -->
+<section class="sheet" id="tools">
+  <h2>Tools <b>Tools</b></h2>
+  <div class="tools"><div><svg><use href="#t-meter"/></svg>Multimeter (diode range, DC V, continuity)<br><small>checks before power, cable checks</small></div><div><svg><use href="#t-driver"/></svg>Phillips screwdriver<br><small>M3 screws</small></div><div><svg><use href="#t-pc"/></svg>PC + USB-C <b>data</b> cable (1 m or longer)<br><small>firmware, connection to the game PC</small></div><div><svg><use href="#t-printer"/></svg>3D printer (PLA)<br><small>cases</small></div><div><svg><use href="#t-glue"/></svg>Superglue<br><small>lid magnets</small></div><div><svg><use href="#t-tape"/></svg>Labels and a pen<br><small>cable and connector names</small></div><div><svg><use href="#t-crimp"/></svg>(if you make the extend cables) ratchet crimper<br><small>JST PHD contacts</small></div><div><svg><use href="#t-psu"/></svg>(optional) bench supply with current limit<br><small>protection circuit test</small></div></div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><b>Never plug or unplug a connector with power on.</b> Switch the cabinet off and unplug USB first. This matters most for 12V OUT, M10 and Extend-LED: 24 V off.</p><p class="mdp"><b>Do not cut or modify the cabinet harness.</b></p><p class="mdp">Do not touch the back (component side) of a powered board with probes or metal, and do not rest the board on metal.</p></div></div>
+  <span class="pg">4</span>
+</section>
+
+<!-- ================= parts ================= -->
+<section class="sheet" id="parts-main">
+  <h2>Parts <b>To buy: main pcb</b></h2>
+  <div class="inv"><div><div class="pic"><svg><use href="#i-pcb"/></svg></div><div class="c">1</div><div class="l"><b>main pcb (JLCPCB assembled)</b> — see chapter 3</div></div><div><div class="pic"><svg><use href="#i-xhp"/></svg></div><div class="c s">one each of 12P, 11P, 9P, 7P, 5P, 3P, 2P</div><div class="l"><b>Ready-made cable, XH 2.54 female to single Dupont male pins (about 15 cm)</b> — for M3, M4, M9, M10, M6, M11, M7. The Dupont male pins go into the holes of the cabinet plugs (XM)</div></div><div><div class="pic"><svg><use href="#i-yl"/></svg></div><div class="c">1</div><div class="l"><b>JST YL 6P pigtail (YLR receptacle side, 6 wires)</b> — for 12V OUT. The cabinet's DC 12 V plug (YLP) plugs straight into it</div></div><div><div class="pic"><svg><use href="#i-xh"/></svg></div><div class="c">2</div><div class="l"><b>XH 2P plug with wires (one end)</b> — to plug the pop-kun switches into PKL / PKR on the main pcb</div></div><div><div class="pic"><svg><use href="#i-plug24"/></svg></div><div class="c">1</div><div class="l"><b>24 V adapter (5.5 × 2.1 mm, centre positive)</b> — only if the cabinet has no 24 V lead. 3 A without LEDs, 5 A if the extend pcb carries a full set of strips</div></div><div><div class="pic"><svg><use href="#i-bolt"/></svg></div><div class="c">10</div><div class="l"><b>M3×10 pan-head screws</b> — board 6 + legs 4</div></div><div><div class="pic"><svg><use href="#i-magnet"/></svg></div><div class="c">8</div><div class="l"><b>Neodymium magnets Ø6 × 3 mm</b> — 4 pairs for the lid</div></div><div><div class="pic"><svg><use href="#i-cap"/></svg></div><div class="c">4</div><div class="l"><b>Rubber pads Ø10</b> — leg ends</div></div>
+    <div><div class="pic"><svg><use href="#t-tape"/></svg></div><div class="c">14</div><div class="l"><b>Cable ties, 2.5 mm wide</b> — 2 per harness guide (7 connectors). Get spares for re-doing one</div></div>
+  </div>
+  <span class="pg">5</span>
+</section>
+
+<section class="sheet" id="parts-ext">
+  <h2>Parts <b>To buy: extend pcb (only if you use it)</b></h2>
+  <div class="inv opt"><div><div class="pic"><svg><use href="#i-pcb"/></svg></div><div class="c">1</div><div class="l"><b>extend pcb (JLCPCB assembled)</b> — see chapter 3</div></div><div><div class="pic"><svg><use href="#i-ph"/></svg></div><div class="c">1</div><div class="l"><b>JST PHD 2×10 (20-pin) cable with both ends, 1:1</b> — Extend-LED ↔ LED BUS. 24 AWG</div></div><div><div class="pic"><svg><use href="#i-ph"/></svg></div><div class="c">1</div><div class="l"><b>JST PHD 2×6 (12-pin) cable with both ends, 1:1</b> — Extend-Key ↔ SW BUS</div></div><div><div class="pic"><svg><use href="#i-led"/></svg></div><div class="c s">up to 9</div><div class="l"><b>Sanwa OBSA-LHS7F2-LED-7-12V</b> — RGB buttons. <span class="uv">[unverified]</span> Whether it fits the HD panel as it is, and whether it is bright enough, has not been checked on a real unit. Buy one first and try it</div></div><div><div class="pic"><svg><use href="#i-xhp"/></svg></div><div class="c s">one per button</div><div class="l"><b>JST PH 6-pin cable with both ends (PHR-6 to PHR-6, 1:1)</b> — button ↔ extend B1 to B9</div></div><div><div class="pic"><svg><use href="#i-ret"/></svg></div><div class="c s">as needed</div><div class="l"><b>12 V addressable LED strip (WS2815, 60 LED/m)</b> — <b>12 V strips only.</b> A 5 V strip (WS2812B etc.) will burn</div></div><div><div class="pic"><svg><use href="#i-wire"/></svg></div><div class="c"></div><div class="l"><b>Hook-up wire 20 to 22 AWG</b> — bare strip wire ends go straight into the push-in terminals</div></div><div><div class="pic"><svg><use href="#i-bolt"/></svg></div><div class="c">6</div><div class="l"><b>M3×10 pan-head screws</b> — board</div></div><div><div class="pic"><svg><use href="#i-magnet"/></svg></div><div class="c">8</div><div class="l"><b>Neodymium magnets Ø6 × 3 mm</b> — 4 pairs for the lid</div></div><div><div class="pic"><svg><use href="#t-tape"/></svg></div><div class="c"></div><div class="l"><b>Double-sided tape or hook-and-loop</b> — fixing under the control panel</div></div></div>
+  <p class="mdp">The run from the floor to the control panel is 2 to 3 m. Ready-made PHD cables of that length are hard to find, so the two cables are crimped by hand from PHD housings, contacts and 24 AWG stranded wire (chapter 9). If a ready-made 1:1 cable reaches, use that.</p>
+  <span class="pg">6</span>
+</section>
+
+<!-- ================= print plates ================= -->
+<section class="sheet" id="prints">
+  <h2>Print <b>Printed parts</b></h2>
+  <div class="prints three">
+    <div><div class="pic"><img src="img/p_main.png" alt="Main case in print pose: tray floor down, lid upside down, four legs upright" width="833" height="568"></div><div class="c">main case</div><div class="f">enclosure_main/print/8_r4_main.3mf</div><div class="l">main tray + lid + switch knob + 4 legs</div></div>
+    <div><div class="pic"><img src="img/p_ext.png" alt="Extend case in print pose: tray floor down, lid upside down" width="799" height="583"></div><div class="c">extend case</div><div class="f">enclosure_extend/print/9_r4_extend.3mf</div><div class="l">extend tray + lid</div></div>
+    <div><div class="pic"><img src="img/p_clips.png" alt="Seven guide pairs and fourteen C-clips in print pose" width="993" height="608"></div><div class="c">Harness guides (adapter)</div><div class="f">enclosure_adapter/print/11_clips_cclips_rev4.3mf</div><div class="l">Two guide halves for each of M3, M4, M6, M7, M9, M10, M11 (14 halves) + 14 C-clips. Mating faces up</div></div>
+  </div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><code>enclosure_main/print/8_r4_main.3mf</code> (sliced for a Bambu P1S: <code>.gcode.3mf</code>)</td><td>main tray + lid + switch knob + 4 legs</td></tr><tr><td><code>enclosure_extend/print/9_r4_extend.3mf</code></td><td>extend tray + lid</td></tr><tr><td><code>enclosure_main/stl/</code>, <code>enclosure_extend/stl/</code></td><td>single parts as STL</td></tr></tbody></table></div>
+  <p class="mdp">PLA, 3 walls, 20 % infill, no supports. The tray prints with its floor on the bed; the lid prints <b>upside down, top face on the bed.</b></p>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><span class="uv">[unverified]</span> The cases have been designed and collision-checked only. The fit of real prints, the magnet force, and whether the 24 V plug and the USB-C plug fit their notches have not been checked.</p></div></div>
+  <span class="pg">7</span>
+</section>
+
+<!-- ================= ordering ================= -->
+<section class="sheet" id="order">
+  <h2>Order <b>Ordering the boards</b></h2>
+  <p class="mdp">Both boards are ordered as JLCPCB PCBA (assembled). They arrive with every connector fitted.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>main pcb</th><th>extend pcb</th></tr></thead><tbody><tr><td>Gerber</td><td><code>kicad_main/ts2ppm-r4-main_gerber.zip</code></td><td><code>kicad_extend/ts2ppm-r4-extend_gerber.zip</code></td></tr><tr><td>BOM</td><td><code>kicad_main/ts2ppm-r4-main_bom.csv</code></td><td><code>kicad_extend/ts2ppm-r4-extend_bom.csv</code></td></tr><tr><td>CPL</td><td><code>kicad_main/ts2ppm-r4-main_cpl.csv</code></td><td><code>kicad_extend/ts2ppm-r4-extend_cpl.csv</code></td></tr></tbody></table></div>
+  <div class="cols">
+    <div class="sec"><h3>Order options</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Layers, size</td><td>4 layers, 140 × 95 mm, single PCB</td></tr><tr><td>Thickness</td><td>1.6 mm</td></tr><tr><td>Surface finish</td><td>ENIG</td></tr><tr><td>Via covering</td><td>Plugged (the 4-layer default)</td></tr><tr><td>Assembly</td><td>Standard, <b>both sides</b></td></tr><tr><td>Edge rails, fiducials</td><td>added by JLCPCB</td></tr><tr><td>Confirm Production file / Confirm Parts Placement</td><td>Yes for both: check the pictures the factory sends before approving</td></tr></tbody></table></div></div>
+    <div class="sec"><h3>Points to watch</h3><ul class="mdl"><li><b>Do not accept substitute parts.</b> The rotations in the CPL are tied to the part numbers. If a part is short, stop the order. The buffers on the extend pcb must be 74<b>HCT</b>14 (HC will not work).</li><li>The edge rails of the main pcb must go <b>on the top and bottom long edges only.</b> USB-C overhangs the left edge. Say so in the order remark.</li><li>The Extend-LED (20-pin) and Extend-Key (12-pin) headers on the main pcb <b>face opposite ways on purpose.</b> Do not "correct" this in the placement review.</li><li>The 24 V header (VL) on the main pcb has its lock frame toward the board centre. The push-in terminals on the extend pcb have their wire entries toward the board edge.</li><li>Inner layer order (main pcb): Inner 1 = the plane split horizontally, Inner 2 = solid GND.</li></ul></div>
+  </div>
+  <p class="mdp">When the boards arrive, snap the rails off the long edges by hand along the V-groove.</p>
+  <span class="pg">8</span>
+</section>
+
+<!-- ================= main board top view ================= -->
+<section class="sheet" id="main-top">
+  <h2>Main <b>Main pcb, front: connector names</b></h2>
+  <figure class="fig" style="max-width:700px;margin:0 auto;width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb, front (connector side), seen from above" width="1482" height="1009"><span class="mk t" style="left:19.37%;top:9.10%">M3</span><span class="mk t" style="left:45.44%;top:9.10%">M4</span><span class="mk t" style="left:68.88%;top:9.10%">M9</span><span class="mk t" style="left:87.08%;top:9.10%">M6</span><span class="mk t" style="left:96.48%;top:22.58%">M10</span><span class="mk t" style="left:94.54%;top:58.34%">12V OUT</span><span class="mk t" style="left:96.48%;top:83.26%">M11</span><span class="mk t" style="left:38.61%;top:93.83%">PKL</span><span class="mk t" style="left:48.06%;top:93.83%">PKR</span><span class="mk t" style="left:62.60%;top:94.21%">Extend-LED</span><span class="mk t" style="left:79.39%;top:94.21%">Extend-Key</span><span class="mk t" style="left:91.10%;top:93.83%">M7</span><span class="mk t" style="left:6.81%;top:52.31%">24V IN</span><span class="mk t" style="left:10.89%;top:88.32%">24V</span><span class="mk t" style="left:7.41%;top:20.16%">UPD · HID · KBD</span><span class="mk t w" style="left:18.68%;top:20.16%">status LED</span><span class="mk t w" style="left:9.05%;top:70.02%">USB-C (on the back)</span><span class="mk t w" style="left:4.68%;top:89.43%">FG</span><span class="mk t w" style="left:58.92%;top:65.79%">TP 12V</span><span class="mk t w" style="left:86.42%;top:92.93%">TP 5V</span></div></figure>
+  <p class="mdp">Main pcb, front (connector side). Top edge: M3, M4, M9, M6. Right edge: M10, 12V OUT, M11. Bottom edge: PKL, PKR, Extend-LED, Extend-Key, M7. Left: mode switch (UPD / HID / KBD), 24 V jack, 24 V header (VL), FG hole. USB-C is on the back, at the left edge. All other parts are on the back.</p>
+  <div class="cols">
+    <figure class="fig"><img src="img/b_iso.png" alt="The main pcb seen at an angle" width="1026" height="537" style="max-height:230px"></figure>
+    <div class="sec"><p class="mdp">Touch something metal first and hold the board by its edges. Nothing is plugged in for these checks.</p><h3>By eye</h3><div class="step" style="row-gap:6px"><div class="n">1</div><div class="need"><span class="qty"><svg><use href="#i-pcb"/></svg><em>1</em><small>main pcb</small></span><span class="qty"><svg><use href="#t-mag"/></svg></span></div><div class="cap"><ul class="mdl"><li>Connectors, switch and jack all fitted; no missing or rotated parts on the back.</li><li>24 V header (VL) on the main pcb: lock frame toward the board centre, the "24V" text fully visible.</li><li>Solder of the Extend-LED and M7 headers on the main pcb not touching the back-side parts right next to them.</li><li>The 7 push-in terminals on the extend pcb: all wire entries face the board edge.</li></ul></div></div></div>
+  </div>
+  <span class="pg">9</span>
+</section>
+
+<!-- ================= mode switch, status LED ================= -->
+<section class="sheet" id="switch">
+  <h2>Main <b>Mode switch and status LED</b></h2>
+  <div class="cols">
+    <figure class="fig"><img src="img/sw.png" alt="Top left corner of the main pcb: the mode switch, the silkscreen UPD HID KBD under it, the status LED to its right" width="956" height="620" style="max-height:250px"><div class="fc">Silkscreen under the switch, from the left: UPD, HID, KBD. The status LED is to the right of the switch</div></figure>
+    <div class="sec"><h3>Mode switch</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Position</th><th>Function</th><th>Status LED</th></tr></thead><tbody><tr><td>UPD</td><td>firmware update (bootloader)</td><td>white stays on while red blinks</td></tr><tr><td>HID</td><td>gamepad + light outputs (normal use)</td><td>green</td></tr><tr><td>KBD</td><td>keyboard mode (chapter 13)</td><td>blue</td></tr></tbody></table></div></div>
+  </div>
+  <ul class="mdl"><li>HID ↔ KBD changes at once, without a restart. The nine button lamps confirm it: KBD = three short flashes, HID = one long flash.</li><li>Moving the switch to UPD while the firmware is running makes it switch off the lamps, the top unit and the LED bus after 0.5 s and enter the bootloader. <span class="uv">[unverified]</span> If that does not happen, leave the switch on UPD and replug USB.</li><li>With the extend pcb attached, update with the switch, not with the Arduino IDE "Upload" button (the LEDs would freeze on their last colour).</li></ul>
+  <div class="sec"><h3>Status LED</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>LED</th><th>Meaning</th></tr></thead><tbody><tr><td>steady green / blue</td><td>normal (green = HID, blue = KBD)</td></tr><tr><td>fast blink in that colour (4 Hz)</td><td>USB not configured by the PC, or the output chip (PCA9685) not answering</td></tr><tr><td>slow blink in that colour (1 Hz)</td><td>top LED unit (M10) not answering. This is normal when the unit is not connected</td></tr><tr><td>white stays on while red blinks</td><td>switch is on UPD</td></tr><tr><td>off</td><td>no firmware, or no USB power</td></tr></tbody></table></div></div>
+  <span class="pg">10</span>
+</section>
+
+<!-- ================= checks before power ================= -->
+<section class="sheet" id="precheck">
+  <h2>Check <b>With a multimeter (main pcb, diode range)</b></h2>
+  <div class="steps one">
+    <div class="step wide">
+      <div class="n">2</div>
+      <div class="need"><span class="qty"><svg><use href="#t-meter"/></svg><small>diode range</small></span><span style="font-size:13px">nothing plugged in</span></div>
+      <div class="art" style="max-width:600px;margin:0 auto;width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb, front (connector side), seen from above" width="1482" height="1009"><span class="dot" style="left:8.74%;top:88.15%"></span><span class="mk " style="left:5.59%;top:83.52%">A</span><span class="dot" style="left:13.08%;top:88.15%"></span><span class="mk " style="left:16.23%;top:83.52%">B</span><span class="dot" style="left:91.98%;top:66.61%"></span><span class="mk " style="left:87.08%;top:66.61%">C</span><span class="dot" style="left:95.48%;top:55.82%"></span><span class="mk " style="left:90.58%;top:55.82%">D</span><span class="dot" style="left:68.90%;top:95.24%"></span><span class="mk " style="left:68.90%;top:88.56%">E</span><span class="dot" style="left:87.26%;top:95.39%"></span><span class="mk " style="left:87.26%;top:91.28%">F</span><span class="dot" style="left:58.92%;top:59.83%"></span><span class="mk " style="left:58.92%;top:55.72%">G</span><span class="dot" style="left:96.11%;top:30.29%"></span><span class="mk " style="left:91.91%;top:30.29%">H</span><span class="dot" style="left:96.11%;top:25.15%"></span><span class="mk " style="left:91.91%;top:25.15%">I</span></div></div>
+      <div class="cap">
+        <div class="keyl"><span><b>A</b>24 V header "+"</span><span><b>B</b>24 V header "−"</span><span><b>C</b>12V OUT "+" (pin 1)</span><span><b>D</b>12V OUT "−" (pin 4)</span><span><b>E</b>Extend-LED corner pin</span><span><b>F</b>TP 5V</span><span><b>G</b>TP 12V</span><span><b>H</b>M10 pin 1 (+5 V)</span><span><b>I</b>M10 pin 3 (GND)</span></div>
+        <p class="mdp">Pin numbers are not printed on the board. On <b>12V OUT</b> the three positions marked "+" on the silkscreen (toward M11; the bottom one is pin 1) are pins 1 to 3, and the three marked "−" (toward M10) are pins 4 to 6. On <b>M10</b>, pin 1 is the end next to 12V OUT.</p>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>Red probe</th><th>Black probe</th><th>Good</th><th>Stop if</th><th>✓</th></tr></thead><tbody><tr><td>24 V header "+"</td><td>24 V header "−"</td><td>OL after 1 to 3 s</td><td>a value under 1 V stays</td><td><span class="chk"></span></td></tr><tr><td>24 V header "−"</td><td>24 V header "+"</td><td>OL</td><td>a value under 1 V stays</td><td><span class="chk"></span></td></tr><tr><td>12V OUT "−" (pin 4)</td><td>a corner pin of Extend-LED</td><td>0.4 to 0.8 V; OL with the probes swapped</td><td>it reads the other way round</td><td><span class="chk"></span></td></tr><tr><td>12V OUT "−" (pin 4)</td><td>12V OUT "+" (pin 1)</td><td>0.1 to 0.3 V</td><td></td><td><span class="chk"></span></td></tr><tr><td>12V OUT "+" (pin 1)</td><td>12V OUT "−" (pin 4)</td><td>(must not stay low)</td><td>a low value stays</td><td><span class="chk"></span></td></tr><tr><td>USB metal shell</td><td>12V OUT "−" (pin 4)</td><td>0 Ω (resistance range)</td><td></td><td><span class="chk"></span></td></tr></tbody></table></div>
+        <p class="mdp">If any line is wrong, do not apply power.</p>
+        <p class="mdp note">The USB metal shell is on the back, at the left edge (not visible in the picture).</p>
+      </div>
+    </div>
+  </div>
+  <span class="pg">11</span>
+</section>
+
+<!-- ================= protection test ================= -->
+<section class="sheet" id="ovp">
+  <h2>Check <b>(Optional) protection circuit test, if you have a bench supply</b></h2>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">The main pcb has over-voltage cut-offs on its 12 V and on the M10 5 V. <span class="uv">[unverified]</span> These circuits have not been tested on a real board, so if you have a current-limited supply it is worth checking one board before it goes into the cabinet. 24 V and USB unplugged, nothing in the connectors, voltages read with the multimeter. Always switch the output off and reset the voltage before moving a lead.</p></div></div>
+  <div class="cols">
+    <div class="step"><div class="n">3</div><div class="need"><span class="qty"><svg><use href="#t-psu"/></svg><small>5.0 V</small></span><span style="font-size:13px"><b>F</b> · <b>D</b> · <b>H</b></span></div><div class="cap"><p class="mdp">M10 5 V (do this first)</p><ol class="mdl"><li>Set the supply to 5.0 V, current limit at minimum (0.03 to 0.05 A), output off.</li><li>Connect + to the <b>TP 5V</b> pad on the front (between Extend-Key and M7) and − to a 12V OUT "−" position, then switch on. M10 pins 1 and 2 read about 5.0 V.</li><li>Raise the voltage slowly. <b>Between 5.5 and 5.8 V the M10 +5 V must drop to about 0 V.</b> <b>Never go above 5.9 V.</b> If it has not dropped by 5.8 V the board is faulty.</li><li>If the current jumps or the voltage will not rise, switch off at once. Do not raise the current limit.</li><li>Lowering the voltage brings the output back at about 5.3 V.</li></ol></div></div>
+    <div class="step"><div class="n">4</div><div class="need"><span class="qty"><svg><use href="#t-psu"/></svg><small>12.0 V</small></span><span style="font-size:13px"><b>G</b> · <b>D</b> · <b>C</b></span></div><div class="cap"><p class="mdp">12 V</p><ol class="mdl"><li>Set the supply to 12.0 V, current limit 0.2 A, output off. Connect + to the <b>TP 12V</b> pad on the front (not a 12V OUT terminal hole) and switch on.</li><li>12V OUT pin 1 reads about 9 to 10.3 V (2 to 3 V low is normal in this test).</li><li>Raise the voltage slowly. <b>With TP 12V between 14.1 and 15.0 V, 12V OUT must drop to 0.3 to 0.6 V.</b> If it has not dropped at 15.5 V, stop there: faulty.</li><li>Lowering the voltage brings the output back at about 13.2 V.</li></ol></div></div>
+  </div>
+  <p class="note">The letters (C, D, F, G, H) are the places marked in the picture on page 11.</p>
+  <div class="sec"><h3>With a multimeter (extend pcb, no power)</h3><ul class="mdl"><li>LED BUS pins 1, 2, 19, 20 (+24 V) to GND: not shorted.</li><li>+12V to GND on each strip terminal: not shorted.</li></ul><p class="mdp">The test sequence for the extend pcb (rail voltage 10.9 to 11.6 V, cut-off at 12.5 to 13.35 V) is in <code>kicad_extend/src/README.md</code>, section "Bring-up".</p></div>
+  <span class="pg">12</span>
+</section>
+
+<!-- ================= power ================= -->
+<section class="sheet" id="power">
+  <h2>Power <b>24 V input</b></h2>
+  <div class="sec"><h3>What is powered from where</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Part</th><th>Supply</th></tr></thead><tbody><tr><td>Logic (RP2040, USB, button inputs)</td><td><b>USB 5 V only</b></td></tr><tr><td>12 V (button lamps M4, woofer M9, counter M7, M11, 12V OUT)</td><td>24 V in → the board's 12 V converter (3 A)</td></tr><tr><td>5 V for the top LED unit on M10</td><td>24 V in → 12 V → 5 V converter</td></tr><tr><td>12 V rails A and B on the extend pcb</td><td>24 V passed on through Extend-LED → two converters on the extend pcb. <b>On only while the main pcb has USB power</b></td></tr></tbody></table></div><p class="mdp">With USB alone, button input and firmware update work, but no lamps light.</p></div>
+  <p class="mdp">Use <b>one</b> of the two inputs (plugging in both does no damage).</p>
+  <div class="cols">
+    <figure class="fig"><img src="img/pwr_vl.png" alt="The cabinet&#x27;s DC 24 V plug goes into the 24V header at the bottom left of the main pcb, from above" width="849" height="448" style="max-height:250px"><div class="fc"><b><b>24V header (JST VL 2-pin, bottom left)</b></b><br>The cabinet's DC 24 V plug (VLP-02V) goes straight in. It is keyed and cannot go in backwards</div></figure>
+    <figure class="fig"><img src="img/pwr_jack.png" alt="The barrel plug of a 24 V adapter goes into the 24V IN jack on the left edge of the main pcb, from the side" width="916" height="371" style="max-height:250px"><div class="fc"><b><b>24V IN jack (5.5 × 2.1 mm, centre positive, left edge)</b></b><br>A 24 V adapter, for a cabinet with no 24 V lead</div></figure>
+  </div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><ul class="mdl"><li>Use a 24 V adapter. A regulated 19 V adapter also works.</li><li><b>Do not feed 12 to 17 V continuously under load.</b> The 12 V cut-off switch then sits half on and gets hot.</li><li><b>Do not plug in an adapter above 36 V.</b> The protection device fails short to block it (the board then needs repair).</li><li>Adapter size: 24 V 3 A without LEDs, 24 V 5 A with a full set of strips on the extend pcb. Do not run the maximum LED setup from a 19 V adapter.</li></ul></div></div>
+  <span class="pg">13</span>
+</section>
+
+<!-- ================= 12V OUT ================= -->
+<section class="sheet" id="v12out">
+  <h2>Power <b>12V OUT terminal (push-in, 6 positions, right edge)</b></h2>
+  <p class="mdp">This is the 12 V for the cabinet's IC card reader, door fan and title LED (2 A self-resetting fuse).</p>
+  <div class="steps">
+    <div class="step wide">
+      <div class="n">5</div>
+      <div class="need"><span class="qty"><svg><use href="#i-yl"/></svg><em>1</em><small>YL 6P pigtail</small></span></div>
+      <div class="art" style="max-width:420px;margin:0 auto;width:100%"><svg class="wire" viewBox="0 0 380 170" role="img" aria-label="12V OUT: pigtail wires 1, 2, 3 to positions 1, 2, 3 (+12 V), wires 4, 5, 6 to positions 4, 5, 6 (GND)"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="16" y="30" width="62" height="110"/><rect x="302" y="24" width="56" height="122" fill="#e6e6e6"/></g><g fill="none" stroke="#1b1b1b" stroke-width="1.8"><path d="M78 44 C190 44 200 135 302 135"/><path d="M78 61 C190 61 200 115 302 115"/><path d="M78 78 C190 78 200 95 302 95"/><path d="M78 95 C190 95 200 75 302 75" stroke-dasharray="6 3"/><path d="M78 112 C190 112 200 55 302 55" stroke-dasharray="6 3"/><path d="M78 129 C190 129 200 35 302 35" stroke-dasharray="6 3"/></g><g font-family="IBM Plex Mono" font-size="11"><text x="42" y="48">1</text><text x="318" y="139">1 +</text><text x="42" y="65">2</text><text x="318" y="119">2 +</text><text x="42" y="82">3</text><text x="318" y="99">3 +</text><text x="42" y="99">4</text><text x="318" y="79">4 −</text><text x="42" y="116">5</text><text x="318" y="59">5 −</text><text x="42" y="133">6</text><text x="318" y="39">6 −</text></g><text x="16" y="18" class="s">YL pigtail (YLR)</text><text x="358" y="164" text-anchor="end" class="s">main pcb 12V OUT</text><text x="100" y="160" class="s">solid +12 V · dashed GND</text></svg></div>
+      <div class="cap"><div class="tblwrap"><table class="tbl "><thead><tr><th>Position</th><th>Signal</th><th>Net</th><th>Silkscreen</th><th>YL pigtail (YLR) wire</th></tr></thead><tbody><tr class="pwr"><td class="p">1<small style="white-space:nowrap"> (bottom, toward M11)</small></td><td>+12 V</td><td><code>+12V_OUT</code></td><td><b>+</b></td><td>1</td></tr><tr class="pwr"><td class="p">2<small style="white-space:nowrap"></small></td><td>+12 V</td><td><code>+12V_OUT</code></td><td><b>+</b></td><td>2</td></tr><tr class="pwr"><td class="p">3<small style="white-space:nowrap"></small></td><td>+12 V</td><td><code>+12V_OUT</code></td><td><b>+</b></td><td>3</td></tr><tr class="gnd"><td class="p">4<small style="white-space:nowrap"></small></td><td>GND</td><td><code>GND</code></td><td><b>−</b></td><td>4</td></tr><tr class="gnd"><td class="p">5<small style="white-space:nowrap"></small></td><td>GND</td><td><code>GND</code></td><td><b>−</b></td><td>5</td></tr><tr class="gnd"><td class="p">6<small style="white-space:nowrap"> (top, toward M10)</small></td><td>GND</td><td><code>GND</code></td><td><b>−</b></td><td>6</td></tr></tbody></table></div><ul class="mdl"><li>Same order as the 12V OUT of the original I/O box (1 to 3 = +, 4 to 6 = GND).</li><li>Strip 8 to 9 mm of each pigtail wire and push it into its hole (18 to 22 AWG). To release, hold down the lever on top of the terminal and pull.</li><li>Plug the cabinet's DC 12 V plug (YLP) into the YLR of the pigtail.</li><li><b>Never feed an external 12 V supply into 12V OUT or the cabinet's 12 V lines.</b> Use the board's own 12 V only.</li><li>The lid hides the + / − silkscreen. Fit the wires before the lid goes on, or use the table above.</li></ul></div>
+    </div>
+  </div>
+  <span class="pg">14</span>
+</section>
+
+<!-- ================= first power ================= -->
+<section class="sheet" id="firstpower">
+  <h2>Power <b>First power</b></h2>
+  <div class="steps one">
+    <div class="step wide">
+      <div class="n">6</div>
+      <div class="need"><span class="qty"><svg><use href="#i-plug24"/></svg><em>1</em><small>24 V plug</small></span><span class="qty"><svg><use href="#t-meter"/></svg><small>DC V</small></span></div>
+      <div class="art" style="max-width:520px;margin:0 auto;width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb, front (connector side), seen from above" width="1482" height="1009"><span class="dot" style="left:91.98%;top:66.61%"></span><span class="mk " style="left:87.08%;top:66.61%">C</span><span class="dot" style="left:95.48%;top:55.82%"></span><span class="mk " style="left:90.58%;top:55.82%">D</span><span class="dot" style="left:96.11%;top:30.29%"></span><span class="mk " style="left:91.91%;top:30.29%">H</span><span class="dot" style="left:96.11%;top:25.15%"></span><span class="mk " style="left:91.91%;top:25.15%">I</span></div></div>
+      <div class="cap"><ol class="mdl"><li>Put the bare board on an insulating surface (cardboard, wood). No USB, harness, M10 cable or FG wire.</li><li>With the cabinet off, plug in the 24 V plug (VL). Use the <b>keyed plug</b>, not clip leads.</li><li>Switch the cabinet on and measure.</li></ol>
+        <div class="keyl"><span><b>C</b>12V OUT pin 1</span><span><b>D</b>12V OUT pin 4</span><span><b>H</b>M10 pin 1 (+5 V)</span><span><b>I</b>M10 pin 3 (GND)</span></div>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>Where</th><th>Good</th><th>✓</th></tr></thead><tbody><tr><td>12V OUT pin 1 to pin 4</td><td>about 12.1 V</td><td><span class="chk"></span></td></tr><tr><td>M10 pin 1 (+5 V) to M10 pin 3 (GND)</td><td>about 5.0 V</td><td><span class="chk"></span></td></tr></tbody></table></div>
+        <ol class="mdl" start="4"><li>Switch 24 V off and connect the rest. For the very first USB connection, a current-limited charger or hub is safer than the PC.</li></ol></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><b>Fuses and limits</b></p><ul class="mdl"><li>The cabinet 12 V (M4, M7, M9, M11) sits behind a 2 A self-resetting fuse. <b>The button lamps must be LED bulbs.</b> Nine incandescent bulbs can exceed 2 A.</li><li>The fuses trip earlier when hot. Once tripped they recover by themselves after cooling.</li><li>If a 12 V output is shorted, the fuse takes 2 to 40 s to trip. <b>If all lamps go out, switch 24 V off at once</b> and look for the cause.</li><li>Plug and unplug 12V OUT, M10 and Extend-LED <b>with 24 V off.</b></li></ul></div></div>
+  <span class="pg">15</span>
+</section>
+
+<!-- ================= firmware ================= -->
+<section class="sheet" id="firmware">
+  <h2>Firmware <b>Flashing the firmware</b></h2>
+  <p class="mdp">Firmware file: <code>firmware/uf2/popnio-ts2ppm-r4-main-1214a.uf2</code>. The extend pcb has no firmware.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="n">7</div>
+      <div class="need"><span class="qty"><svg><use href="#i-usbc"/></svg><em>1</em><small>data cable</small></span><span class="qty"><svg><use href="#t-pc"/></svg></span></div>
+      <div class="art"><img src="img/sw.png" alt="The mode switch and the silkscreen UPD HID KBD under it" width="956" height="620" style="max-height:190px"></div>
+      <div class="cap"><ol class="mdl"><li>Move the mode switch to <b>UPD</b>.</li><li>Connect the board to a PC with the USB-C cable (USB alone is enough). A drive named <code>RPI-RP2</code> appears.</li></ol></div>
+    </div>
+    <div class="step">
+      <div class="n">8</div>
+      <div class="need"><span class="qty"><svg><use href="#t-pc"/></svg><small>UF2</small></span></div>
+      <div class="art">
+        <svg class="wire" viewBox="0 0 360 170" role="img" aria-label="Copying the .uf2 file onto the RPI-RP2 drive">
+          <g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round">
+            <rect x="14" y="70" width="110" height="30" rx="2" fill="#e6e6e6"/><rect x="118" y="78" width="10" height="14" rx="3"/>
+            <path d="M128 85h32c14 0 14-40 30-40h14"/>
+            <rect x="204" y="22" width="120" height="78" rx="3"/><path d="M196 110h136l-6-10H202z"/>
+            <rect x="222" y="38" width="56" height="44" rx="2"/><path d="M226 38l6-8h18l4 8"/>
+            <rect x="286" y="118" width="30" height="36" rx="2"/><path d="M306 118v8h10"/>
+            <path d="M300 116c-6-18-18-22-34-26" fill="none" stroke-dasharray="4 3"/><path d="M270 84l-6 6 9 1" fill="none"/>
+          </g>
+          <text x="230" y="64">RPI-RP2</text>
+          <text x="230" y="166" class="m">.uf2</text>
+          <text x="14" y="120" class="m">main pcb</text>
+        </svg>
+      </div>
+      <div class="cap"><ol class="mdl" start="3"><li>Copy the <code>.uf2</code> file onto that drive.</li><li>Move the switch to <b>HID</b>. The board resets by itself and runs the firmware.</li></ol></div>
+    </div>
+  </div>
+  <p class="mdp">Device Manager should show <b>popnio-ts2ppm</b> (HID game controller), a HID keyboard device and <b>TinyUSB Serial</b> (a COM port). No driver is needed.</p>
+  <p class="note">Switch positions and the meaning of the status LED: page 10. Building from source is described in <code>firmware/README.md</code>.</p>
+  <span class="pg">16</span>
+</section>
+
+<!-- ================= main case ================= -->
+<section class="sheet" id="case1">
+  <h2>Case <b>Main pcb case ①</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">9</div>
+      <div class="need"><span class="qty"><svg><use href="#i-case"/></svg><em>4</em><small>legs</small></span><span class="qty"><svg><use href="#i-bolt"/></svg><em>4</em><small>M3×10</small></span><span class="qty"><svg><use href="#i-cap"/></svg><em>4</em><small>rubber pads</small></span></div>
+      <div class="art"><img src="img/c_legs.png" alt="Four legs under the tray, M3×10 screws from inside the tray" width="977" height="715" style="max-height:300px"></div>
+      <div class="cap"><b>Legs</b>: hold the four legs under the tray and screw them on <b>from inside the tray</b> with M3×10 (before the board goes in). Stick the rubber pads on the leg ends. The harness passes under the tray between the legs.</div>
+    </div>
+    <div class="step">
+      <div class="n">10</div>
+      <div class="need"><span class="qty"><svg><use href="#i-magnet"/></svg><em>8</em><small>Ø6×3</small></span><span class="qty"><svg><use href="#t-glue"/></svg></span></div>
+      <div class="art"><img src="img/c_mag.png" alt="Four magnets into the corner pockets of the tray" width="997" height="758" style="max-height:300px"></div>
+      <div class="cap"><b>Magnets</b>: glue a magnet into each of the four corner pockets of the tray. Let a fresh magnet snap onto each one, mark its top face with a pen, and glue it into the lid corner with the marked face toward the bottom of the pocket. That gets the polarity right without thinking. Let the glue dry fully before closing the lid.</div>
+    </div>
+    <div class="step">
+      <div class="n" style="visibility:hidden">0</div>
+      <div class="need" style="font-size:13px">The four lid magnets (lid shown upside down)</div>
+      <div class="art"><img src="img/c_mag2.png" alt="Four magnets into the corner pockets of the lid, lid upside down" width="861" height="585" style="max-height:230px"></div>
+      <div class="cap"><p class="mdp note">The lid from below: connector windows, vent slots, magnet seats in the four corners.</p></div>
+    </div>
+    <div class="step">
+      <div class="n">11</div>
+      <div class="need"><span class="qty"><svg><use href="#i-pcb"/></svg><em>1</em><small>main pcb</small></span><span class="qty"><svg><use href="#i-bolt"/></svg><em>6</em><small>M3×10</small></span></div>
+      <div class="art"><img src="img/c_board.png" alt="The board goes into the tray, M3×10 in the six holes" width="989" height="918" style="max-height:300px"></div>
+      <div class="cap"><b>Board</b>: connector side up, USB-C toward the notch in the left rim of the tray. Fit M3×10 screws in the six holes. They cut their own thread the first time, so go slowly and do not overtighten.</div>
+    </div>
+  </div>
+  <span class="pg">17</span>
+</section>
+
+<section class="sheet" id="case2">
+  <h2>Case <b>Main pcb case ②</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">12</div>
+      <div class="need"><span class="qty"><svg><use href="#i-cap"/></svg><em>1</em><small>switch knob</small></span></div>
+      <div class="art"><img src="img/c_knob.png" alt="The knob is pushed onto the lever of the mode switch from above" width="951" height="800" style="max-height:260px"></div>
+      <div class="cap"><b>Switch knob</b>: push the knob onto the lever of the mode switch.</div>
+    </div>
+    <div class="step">
+      <div class="n">13</div>
+      <div class="need"><span class="qty"><svg><use href="#i-lid"/></svg><em>1</em><small>lid</small></span></div>
+      <div class="art"><img src="img/c_lid.png" alt="The lid comes down from above" width="1091" height="872" style="max-height:300px"></div>
+      <div class="cap"><b>Lid</b>: <b>put the lid on before plugging anything in.</b> Each connector has its own window and the plugs go in through the windows. To open the lid, unplug everything first.</div>
+    </div>
+    <div class="step">
+      <div class="n">14</div>
+      <div class="need"><span class="qty"><svg><use href="#i-usbc"/></svg><em>1</em></span><span class="qty"><svg><use href="#i-plug24"/></svg><small>24 V jack (if used)</small></span></div>
+      <div class="art"><img src="img/c_side.png" alt="From the left: the 24 V jack plug enters through the notch in the lid wall, USB-C through the notch in the tray rim" width="884" height="454" style="max-height:280px"></div>
+      <div class="cap">The 24 V jack plug enters through a notch in the left wall of the lid; USB-C enters through a notch in the left rim of the tray.</div>
+    </div>
+    <div class="step">
+      <div class="n">15</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>7</em></span><span class="qty"><svg><use href="#t-tape"/></svg><small>labels</small></span></div>
+      <div class="art"><img src="img/c_cables.png" alt="Lid on, plugs fitted through the windows" width="961" height="629" style="max-height:300px"></div>
+      <div class="cap"><p class="mdp">Lid on, plugs through the windows. The 24 V jack plug and USB-C come in from the left.</p><p class="mdp"><b>The top of the lid carries no text.</b> With the lid on, the connector names are hidden, so label them. Tell the three 2-pin headers apart in particular: <b>PK L and PK R are the two at the left of the bottom row, M7 is at the right end of the bottom row.</b></p></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">The <b>FG hole</b> at the bottom left is a plated hole tied to board ground. The lid's 24 V window extends over it so a ring terminal and its wire can come out.</p></div></div>
+  <span class="pg">18</span>
+</section>
+
+<!-- ================= harness: method ================= -->
+<section class="sheet" id="harness">
+  <h2>Harness <b>Connecting the cabinet harness</b></h2>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp">Work with the <b>cabinet switched off and USB unplugged.</b></p></div></div>
+  <div class="cols">
+    <div class="sec"><h3>Method</h3><p class="mdp">The cabinet's harness plugs (XM) do not fit the headers on the main pcb (XH) directly. <b>XH to Dupont-male cables</b> go in between.</p><ol class="mdl"><li>Unplug the harness plugs (M3, M4, M6, M7, M9, M10, M11, DC 24 V, DC 12 V) from the original I/O box. Do not cut anything. Keep the I/O box.</li><li>Plug the XH end of each cable into the header of the same name on the main pcb.</li><li>Push the Dupont male pins at the other end into the <b>front holes</b> of the cabinet plug (the side opposite the wires), fully in, one by one starting at pin 1. <b>Hole n of the cabinet plug ↔ XH pin n, always 1:1.</b></li><li>Find pin 1 of a cabinet plug by its <b>wire colours</b> (tables below), not by markings on the plug body or the latch direction. If the colours differ from the tables, check the pin numbers against that cabinet's wiring diagram.</li><li>Secure each bundle so the Dupont pins cannot pull out, and leave slack so nothing pulls on the wires. A printed holder that wraps the plug and the Dupont housings (guide + C-clip per connector) is in <code>enclosure_adapter/</code>.</li></ol></div>
+    <div class="sec"><figure class="fig" style="width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb, front (connector side), seen from above" width="1482" height="1009"><span class="dot" style="left:91.98%;top:66.61%"></span><span class="mk " style="left:88.48%;top:66.61%">1</span><span class="dot" style="left:68.90%;top:95.24%"></span><span class="mk " style="left:68.90%;top:90.61%">1</span><span class="dot" style="left:96.11%;top:30.29%"></span><span class="mk " style="left:92.61%;top:30.29%">1</span><span class="dot" style="left:96.11%;top:85.83%"></span><span class="mk " style="left:98.84%;top:85.83%">1</span><span class="dot" style="left:9.75%;top:8.56%"></span><span class="mk " style="left:9.75%;top:13.18%">1</span><span class="dot" style="left:36.69%;top:8.56%"></span><span class="mk " style="left:36.69%;top:13.18%">1</span><span class="dot" style="left:83.58%;top:8.56%"></span><span class="mk " style="left:83.58%;top:13.18%">1</span><span class="dot" style="left:90.23%;top:93.29%"></span><span class="mk " style="left:90.23%;top:88.66%">1</span><span class="dot" style="left:61.88%;top:8.56%"></span><span class="mk " style="left:61.88%;top:13.18%">1</span><span class="dot" style="left:37.74%;top:93.29%"></span><span class="mk " style="left:37.74%;top:88.66%">1</span><span class="dot" style="left:47.19%;top:93.29%"></span><span class="mk " style="left:47.19%;top:88.66%">1</span><span class="dot" style="left:8.74%;top:88.15%"></span><span class="mk " style="left:8.74%;top:81.47%">1</span><span class="dot" style="left:75.89%;top:93.18%"></span><span class="mk " style="left:75.89%;top:88.56%">1</span></div><div class="fc">dot = pin 1 of each header</div></figure><p class="mdp">Pin 1 of the main pcb headers: <b>on the top edge (M3, M4, M9, M6) and the bottom edge (PKL, PKR, M7) it is the left end when the text reads upright; on the right edge (M10, M11) it is the bottom end.</b></p></div>
+  </div>
+  <div class="sec"><h3>Order of connection</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Step</th><th>Do</th><th>✓</th></tr></thead><tbody><tr><td class="p">1</td><td>DC 24 V plug → 24V header</td><td><span class="chk"></span></td></tr><tr><td class="p">2</td><td>M3 → M4 → M9 → M6 → M11 → M7 → M10</td><td><span class="chk"></span></td></tr><tr><td class="p">3</td><td>DC 12 V plug (YLP) → the YL pigtail on 12V OUT</td><td><span class="chk"></span></td></tr><tr><td class="p">4</td><td>pop-kun L / R</td><td><span class="chk"></span></td></tr><tr><td class="p">5</td><td>USB-C → game PC. Switch on HID</td><td><span class="chk"></span></td></tr><tr><td class="p">6</td><td>Switch the cabinet on → status LED green</td><td><span class="chk"></span></td></tr></tbody></table></div><p class="mdp">Switch off at once if there is smoke or a smell, if all lamps light, or if the status LED goes out.</p></div>
+  <span class="pg">19</span>
+</section>
+
+<!-- ================= harness: connectors ================= -->
+<section class="sheet" id="cable-m3m4">
+  <h2>Harness <b>M3 · M4</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">16</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 12P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 256" role="img" aria-label="M3 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 12-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="204"/><rect x="14" y="38" width="6" height="184"/><rect x="312" y="28" width="40" height="204"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/><path d="M66 120 C150 120 230 120 312 120"/><path d="M66 136 C150 136 230 136 312 136"/><path d="M66 152 C150 152 230 152 312 152"/><path d="M66 168 C150 168 230 168 312 168"/><path d="M66 184 C150 184 230 184 312 184"/><path d="M66 200 C150 200 230 200 312 200"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">SW1</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">SW2</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">SW3</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">SW4</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">SW5</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><rect x="74" y="115.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">SW6</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><rect x="74" y="131.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">SW7</text><text x="43" y="156" text-anchor="middle" class="m">8</text><text x="332" y="156" text-anchor="middle" class="m">8</text><rect x="74" y="147.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="149.5" text-anchor="middle" class="m" style="font-size:9.5px">SW8</text><text x="43" y="172" text-anchor="middle" class="m">9</text><text x="332" y="172" text-anchor="middle" class="m">9</text><rect x="74" y="163.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="165.5" text-anchor="middle" class="m" style="font-size:9.5px">SW9</text><text x="43" y="188" text-anchor="middle" class="m">10</text><text x="332" y="188" text-anchor="middle" class="m">10</text><rect x="74" y="179.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="181.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="204" text-anchor="middle" class="m">11</text><text x="332" y="204" text-anchor="middle" class="m">11</text><rect x="74" y="195.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="197.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="220" text-anchor="middle" class="m">12</text><text x="332" y="220" text-anchor="middle" class="m">12</text><text x="190" y="213.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M3</text><text x="332" y="22" text-anchor="middle" class="s">XH 12P</text><text x="20" y="248" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="248" text-anchor="end" class="s">main pcb M3</text></svg></div>
+      <div class="cap"><b>M3: buttons 1 to 9 (12 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>button 1</td><td><code>SW1</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class=""><td class="p">2</td><td>button 2</td><td><code>SW2</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class=""><td class="p">3</td><td>button 3</td><td><code>SW3</code></td><td><span class="sw" style="background:#9467bd"></span>purple</td></tr><tr class=""><td class="p">4</td><td>button 4</td><td><code>SW4</code></td><td><span class="sw" style="background:#8a8a8a"></span>grey</td></tr><tr class=""><td class="p">5</td><td>button 5</td><td><code>SW5</code></td><td><span class="sw" style="background:#ffffff"></span>white</td></tr><tr class=""><td class="p">6</td><td>button 6</td><td><code>SW6</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class=""><td class="p">7</td><td>button 7</td><td><code>SW7</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class=""><td class="p">8</td><td>button 8</td><td><code>SW8</code></td><td><span class="sw" style="background:#9467bd"></span>purple</td></tr><tr class=""><td class="p">9</td><td>button 9</td><td><code>SW9</code></td><td><span class="sw" style="background:#8a8a8a"></span>grey</td></tr><tr class="gnd"><td class="p">10</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr><tr class="gnd"><td class="p">11</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr><tr class="nc"><td class="p">12</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr></tbody></table></div><p class="mdp">A pressed button connects its pin to GND. Pin 1 is the green wire at the end opposite black, black, empty.</p></div>
+    </div>
+    <div class="step">
+      <div class="n">17</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 11P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 240" role="img" aria-label="M4 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 11-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="188"/><rect x="14" y="38" width="6" height="168"/><rect x="312" y="28" width="40" height="188"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/><path d="M66 120 C150 120 230 120 312 120"/><path d="M66 136 C150 136 230 136 312 136"/><path d="M66 152 C150 152 230 152 312 152"/><path d="M66 168 C150 168 230 168 312 168"/><path d="M66 184 C150 184 230 184 312 184"/><path d="M66 200 C150 200 230 200 312 200"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP1</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP2</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP3</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><rect x="74" y="115.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP4</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><rect x="74" y="131.5" width="11" height="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP5</text><text x="43" y="156" text-anchor="middle" class="m">8</text><text x="332" y="156" text-anchor="middle" class="m">8</text><rect x="74" y="147.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="149.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP6</text><text x="43" y="172" text-anchor="middle" class="m">9</text><text x="332" y="172" text-anchor="middle" class="m">9</text><rect x="74" y="163.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="165.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP7</text><text x="43" y="188" text-anchor="middle" class="m">10</text><text x="332" y="188" text-anchor="middle" class="m">10</text><rect x="74" y="179.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="181.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP8</text><text x="43" y="204" text-anchor="middle" class="m">11</text><text x="332" y="204" text-anchor="middle" class="m">11</text><rect x="74" y="195.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="197.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP9</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M4</text><text x="332" y="22" text-anchor="middle" class="s">XH 11P</text><text x="20" y="232" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="232" text-anchor="end" class="s">main pcb M4</text></svg></div>
+      <div class="cap"><b>M4: button lamps 1 to 9 (11 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+12 V (lamp common)</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>yellow</td></tr><tr class="nc"><td class="p">2</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class=""><td class="p">3</td><td>lamp 1 −</td><td><code>LAMP1</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class=""><td class="p">4</td><td>lamp 2 −</td><td><code>LAMP2</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class=""><td class="p">5</td><td>lamp 3 −</td><td><code>LAMP3</code></td><td><span class="sw" style="background:#9467bd"></span>purple</td></tr><tr class=""><td class="p">6</td><td>lamp 4 −</td><td><code>LAMP4</code></td><td><span class="sw" style="background:#8a8a8a"></span>grey</td></tr><tr class=""><td class="p">7</td><td>lamp 5 −</td><td><code>LAMP5</code></td><td><span class="sw" style="background:#ffffff"></span>white</td></tr><tr class=""><td class="p">8</td><td>lamp 6 −</td><td><code>LAMP6</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class=""><td class="p">9</td><td>lamp 7 −</td><td><code>LAMP7</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class=""><td class="p">10</td><td>lamp 8 −</td><td><code>LAMP8</code></td><td><span class="sw" style="background:#9467bd"></span>purple</td></tr><tr class=""><td class="p">11</td><td>lamp 9 −</td><td><code>LAMP9</code></td><td><span class="sw" style="background:#8a8a8a"></span>grey</td></tr></tbody></table></div><p class="mdp">The board pulls the − side of each lamp to GND. Pin 1 is the yellow wire (the empty position is next to it). LED bulbs are polarised: if a single lamp stays dark, turn the bulb 180° in its holder.</p></div>
+    </div>
+  </div>
+  <span class="pg">20</span>
+</section>
+
+<section class="sheet" id="cable-m6m7">
+  <h2>Harness <b>M6 · M7</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">18</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 5P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 144" role="img" aria-label="M6 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 5-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="92"/><rect x="14" y="38" width="6" height="72"/><rect x="312" y="28" width="40" height="92"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">TEST</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">SERVICE</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">COIN_SW</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M6</text><text x="332" y="22" text-anchor="middle" class="s">XH 5P</text><text x="20" y="136" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="136" text-anchor="end" class="s">main pcb M6</text></svg></div>
+      <div class="cap"><b>M6: TEST, SERVICE, COIN (5 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>TEST</td><td><code>TEST</code></td><td><span class="sw" style="background:#9467bd"></span>purple</td></tr><tr class=""><td class="p">2</td><td>SERVICE</td><td><code>SERVICE</code></td><td><span class="sw" style="background:#8a8a8a"></span>grey</td></tr><tr class=""><td class="p">3</td><td>coin switch</td><td><code>COIN_SW</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class="gnd"><td class="p">4</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr><tr class="gnd"><td class="p">5</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr></tbody></table></div></div>
+    </div>
+    <div class="step">
+      <div class="n">19</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 2P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 96" role="img" aria-label="M7 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 2-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="44"/><rect x="14" y="38" width="6" height="24"/><rect x="312" y="28" width="40" height="44"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">COUNTER</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M7</text><text x="332" y="22" text-anchor="middle" class="s">XH 2P</text><text x="20" y="88" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="88" text-anchor="end" class="s">main pcb M7</text></svg></div>
+      <div class="cap"><b>M7: coin counter (2 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+12 V</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>yellow</td></tr><tr class=""><td class="p">2</td><td>counter −</td><td><code>COUNTER</code></td><td><span class="sw" style="background:#ffffff"></span>white</td></tr></tbody></table></div><p class="mdp">The board gives a 50 ms pulse for every coin switch closure.</p></div>
+    </div>
+  </div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><b>Pin 1 of M7 is +12 V. A pop-kun plug (also 2 pins) plugged into M7 shorts 12 V when the pop-kun is pressed.</b> Label the headers.</p></div></div>
+  <span class="pg">21</span>
+</section>
+
+<section class="sheet" id="cable-m9m11">
+  <h2>Harness <b>M9 · M11</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">20</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 9P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 208" role="img" aria-label="M9 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 9-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="156"/><rect x="14" y="38" width="6" height="136"/><rect x="312" y="28" width="40" height="156"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">WOOFER_R</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">WOOFER_G</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">WOOFER_B</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="156" text-anchor="middle" class="m">8</text><text x="332" y="156" text-anchor="middle" class="m">8</text><text x="190" y="149.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="172" text-anchor="middle" class="m">9</text><text x="332" y="172" text-anchor="middle" class="m">9</text><text x="190" y="165.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M9</text><text x="332" y="22" text-anchor="middle" class="s">XH 9P</text><text x="20" y="200" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="200" text-anchor="end" class="s">main pcb M9</text></svg></div>
+      <div class="cap"><b>M9: woofer RGB (9 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+12 V</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>yellow</td></tr><tr class="nc"><td class="p">2</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class=""><td class="p">3</td><td>woofer R −</td><td><code>WOOFER_R</code></td><td><span class="sw" style="background:#9467bd"></span>purple</td></tr><tr class=""><td class="p">4</td><td>woofer G −</td><td><code>WOOFER_G</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class=""><td class="p">5</td><td>woofer B −</td><td><code>WOOFER_B</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class="nc"><td class="p">6</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class="nc"><td class="p">7</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class="nc"><td class="p">8</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class="nc"><td class="p">9</td><td>(not connected)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr></tbody></table></div></div>
+    </div>
+    <div class="step">
+      <div class="n">21</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 3P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 112" role="img" aria-label="M11 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 3-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="60"/><rect x="14" y="38" width="6" height="40"/><rect x="312" y="28" width="40" height="60"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">BLOCKER</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M11</text><text x="332" y="22" text-anchor="middle" class="s">XH 3P</text><text x="20" y="104" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="104" text-anchor="end" class="s">main pcb M11</text></svg></div>
+      <div class="cap"><b>M11: coin door (3 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>blocker channel output (−)</td><td><code>BLOCKER</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class="pwr"><td class="p">2</td><td>+12 V (always on)</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>yellow</td></tr><tr class="pwr"><td class="p">3</td><td>+12 V (always on)</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>yellow</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+  <span class="pg">22</span>
+</section>
+
+<section class="sheet" id="cable-m10pk">
+  <h2>Harness <b>M10 · PKL · PKR</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">22</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 7P – Dupont</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 176" role="img" aria-label="M10 cable: Dupont male pins on the left (into the holes of the cabinet plug), XH 7-pin on the right, 1:1 by number"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="124"/><rect x="14" y="38" width="6" height="104"/><rect x="312" y="28" width="40" height="124"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/><path d="M66 120 C150 120 230 120 312 120"/><path d="M66 136 C150 136 230 136 312 136"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#d62728" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+5V_M10</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#d62728" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">+5V_M10</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">UNIT_TXD</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><rect x="74" y="115.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">UNIT_RXD</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><rect x="74" y="131.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="22" text-anchor="middle" class="s">cabinet plug M10</text><text x="332" y="22" text-anchor="middle" class="s">XH 7P</text><text x="20" y="168" class="s">Dupont male pins → front holes of the plug</text><text x="352" y="168" text-anchor="end" class="s">main pcb M10</text></svg></div>
+      <div class="cap"><b>M10: top LED unit (7 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th><th>Cabinet wire colour (reference)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+5 V</td><td><code>+5V_M10</code></td><td><span class="sw" style="background:#d62728"></span>red</td></tr><tr class="pwr"><td class="p">2</td><td>+5 V</td><td><code>+5V_M10</code></td><td><span class="sw" style="background:#d62728"></span>red</td></tr><tr class="gnd"><td class="p">3</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr><tr class="gnd"><td class="p">4</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr><tr class=""><td class="p">5</td><td>unit TXD (unit → board)</td><td><code>UNIT_TXD</code></td><td><span class="sw" style="background:#1f77b4"></span>blue</td></tr><tr class=""><td class="p">6</td><td>unit RXD (board → unit)</td><td><code>UNIT_RXD</code></td><td><span class="sw" style="background:#2ca02c"></span>green</td></tr><tr class="gnd"><td class="p">7</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>black</td></tr></tbody></table></div><p class="mdp">The serial link is at RS-232 levels and the level converter is on the board; there is nothing to select. Pin 1 is at the red, red end. <b>Plug and unplug M10 with 24 V off.</b> When the unit answers, the 1 Hz blink of the status LED stops (first attempt 2 s after power-up, then a retry every 60 s).</p></div>
+    </div>
+    <div class="step">
+      <div class="n">23</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xh"/></svg><em>2</em><small>XH 2P</small></span><span class="qty"><svg><use href="#i-popkun"/></svg><em>2</em></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 120" role="img" aria-label="the two wires of a pop-kun switch go straight to PKL or PKR on the main pcb through an XH 2-pin plug"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="300" y="34" width="46" height="44"/><rect x="20" y="30" width="70" height="52" rx="26"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M90 46 C170 46 220 46 300 46"/><path d="M90 66 C170 66 220 66 300 66"/></g><text x="323" y="50" text-anchor="middle" class="m">1</text><text x="195" y="43" text-anchor="middle" class="m" style="font-size:9.5px">JOYL / JOYR</text><text x="323" y="70" text-anchor="middle" class="m">2</text><text x="195" y="63" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="55" y="60" text-anchor="middle" class="s">pop-kun</text><text x="323" y="24" text-anchor="middle" class="s">XH 2P</text><text x="346" y="100" text-anchor="end" class="s">main pcb PKL / PKR</text></svg></div>
+      <div class="cap"><b>Pop-kun L / R (PKL, PKR, 2 pins)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>pop-kun switch (GND when pressed)</td><td><code>JOYL</code></td></tr><tr class="gnd"><td class="p">2</td><td>GND</td><td><code>GND</code></td></tr></tbody></table></div><ul class="mdl"><li><b>Switch only.</b> These headers have no LED outputs and no 12 V.</li><li>An XH 2P plug goes straight onto the board, with no Dupont cable in between.</li><li>Pop-kun lighting is a 12 V addressable strip on the D1 PK L / D2 PK R terminals of the extend pcb. Those terminals also have switch holes, so with the extend pcb all the wires of a pop-kun can go there instead (chapter 9).</li></ul><p class="mdp note">PKR has the same layout (only the net of pin 1 is JOYR).</p></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><b>Other</b></p><ul class="mdl"><li>The card reader (with its keypad) is separate from this board. It connects directly to a serial port of the game PC.</li></ul></div></div>
+  <span class="pg">23</span>
+</section>
+
+<!-- ================= harness adapter ================= -->
+<section class="sheet" id="guide1">
+  <h2>Guide <b>Harness guide ①: Dupont pins, bottom half</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">24</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH – Dupont male</small></span></div>
+      <div class="art"><img src="img/k_pin.png" alt="One Dupont male pin: the pin stands out of its housing" width="79" height="700" style="max-height:200px"></div>
+      <div class="cap">One end of the cable is the <b>XH plug</b> for the main pcb; the other end has a separate <b>Dupont male pin</b> on every wire. The wires count 1, 2, 3 … from XH pin 1. Mark the wire of XH pin 1 so it cannot be mixed up.</div>
+    </div>
+    <div class="step">
+      <div class="n">25</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xmr"/></svg><em>1</em><small>cabinet plug</small></span></div>
+      <div class="art"><img src="img/k_plugin.png" alt="Dupont male pins pushed into the front holes of the cabinet plug one by one, starting at pin 1" width="361" height="939" style="max-height:300px"></div>
+      <div class="cap"><p class="mdp">Push the Dupont male pins at the other end into the <b>front holes</b> of the cabinet plug (the side opposite the wires), fully in, one by one starting at pin 1. <b>Hole n of the cabinet plug ↔ XH pin n, always 1:1.</b></p><p class="mdp">Find pin 1 of a cabinet plug by its <b>wire colours</b> (tables below), not by markings on the plug body or the latch direction. If the colours differ from the tables, check the pin numbers against that cabinet's wiring diagram.</p></div>
+    </div>
+    <div class="step wide">
+      <div class="n">26</div>
+      <div class="need"><span class="qty"><svg><use href="#i-case"/></svg><em>1</em><small>bottom half</small></span></div>
+      <div class="art"><img src="img/k_bottom.png" alt="The plug with its pins is laid into the bottom half: plug in the wide pocket, Dupont housings in the narrow one" width="801" height="813" style="max-height:340px"></div>
+      <div class="cap">Lay the plug with all its pins into the <b>bottom half</b> (the one without the locating tabs). The cabinet plug sits in the <b>wide pocket</b>, the Dupont housings in the <b>narrow pocket</b>, and the wires leave through the slot and the holes in the two end walls. The <b>latch of the plug faces up</b>. Hold the bundle together while you put it down so that no housing backs out of the plug.</div>
+    </div>
+  </div>
+  <span class="pg">24</span>
+</section>
+
+<section class="sheet" id="guide2">
+  <h2>Guide <b>Harness guide ②: top half, fixing</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">27</div>
+      <div class="need"><span class="qty"><svg><use href="#i-case"/></svg><em>1</em><small>top half</small></span></div>
+      <div class="art"><img src="img/k_top.png" alt="The top half goes on: the locating tabs at both ends enter the recesses of the bottom half" width="712" height="773" style="max-height:290px"></div>
+      <div class="cap">Put the <b>top half</b> on. The <b>"1"</b> engraved on its side is at the pin 1 end. The short <b>locating tabs</b> at both ends enter the recesses of the bottom half and the two halves must close <b>without a gap</b>. If they do not, do not force them: check that every Dupont pin is fully in and that the latch faces up.</div>
+    </div>
+    <div class="step">
+      <div class="n">28</div>
+      <div class="need"><span class="qty"><svg><use href="#t-tape"/></svg><em>2</em><small>cable ties 2.5 mm</small></span></div>
+      <div class="art"><img src="img/k_tie.png" alt="One cable tie in each of the two grooves around the guide" width="847" height="660" style="max-height:290px"></div>
+      <div class="cap"><b>Cable ties (recommended)</b>: put one 2.5 mm tie around each of the <b>two grooves</b> (plug end and Dupont end), pull tight and cut the tails. Of the methods tried, this one held best. To open, cut only the ties; the guide is used again.</div>
+    </div>
+    <div class="step">
+      <div class="n" style="visibility:hidden">0</div>
+      <div class="need"><span class="qty"><svg><use href="#i-ret"/></svg><em>2</em><small>C-clips</small></span></div>
+      <div class="art"><img src="img/k_cclip.png" alt="Two C-clips pushed on from the side, at the places of the tie grooves" width="1070" height="593" style="max-height:250px"></div>
+      <div class="cap"><b>Alternative: C-clips.</b> Instead of ties, push two clips on <b>from the side</b> at the same grooves. The clip marked "C" goes at the plug end, the one marked "D" at the Dupont end.</div>
+    </div>
+    <div class="step">
+      <div class="n" style="visibility:hidden">0</div>
+      <div class="need" style="font-size:13px">With the clips on</div>
+      <div class="art"><img src="img/k_cclip_on.png" alt="The guide with both C-clips on" width="847" height="660" style="max-height:250px"></div>
+      <div class="cap">The clips come off by hand, so the connector can be opened and closed again. Where it is not opened often, use the cable ties.</div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">The same steps apply to all seven: M3, M4, M6, M7, M9, M10, M11. Each guide carries the connector name and pin count on its outer faces, and <b>CABINET</b> (cabinet plug end) / <b>DUPONT</b> (Dupont end). Leave slack so nothing pulls on the wires. The pop-kuns (PKL, PKR) need no guide: their XH 2P plugs go straight onto the board.</p></div></div>
+  <span class="pg">25</span>
+</section>
+
+<!-- ================= extend: top view ================= -->
+<section class="sheet" id="ext-top">
+  <h2>Extend <b>Extend pcb, front: terminal names</b></h2>
+  <figure class="fig" style="max-width:700px;margin:0 auto;width:100%"><div class="ov"><img src="img/e_top.png" alt="extend pcb, front (connector side), seen from above" width="1477" height="1009"><span class="mk t" style="left:7.87%;top:5.20%">B1</span><span class="mk t" style="left:18.40%;top:5.20%">B2</span><span class="mk t" style="left:28.93%;top:5.20%">B3</span><span class="mk t" style="left:39.47%;top:5.20%">B4</span><span class="mk t" style="left:50.00%;top:5.20%">B5</span><span class="mk t" style="left:60.53%;top:5.20%">B6</span><span class="mk t" style="left:71.07%;top:5.20%">B7</span><span class="mk t" style="left:81.60%;top:5.20%">B8</span><span class="mk t" style="left:92.13%;top:5.20%">B9</span><span class="mk t" style="left:11.80%;top:29.82%">D1 PK L</span><span class="mk t" style="left:88.20%;top:29.82%">D2 PK R</span><span class="mk t" style="left:11.80%;top:50.89%">D3 TOP</span><span class="mk t" style="left:88.20%;top:50.89%">D4 SPK</span><span class="mk t" style="left:11.80%;top:68.36%">D5 MON</span><span class="mk t" style="left:88.20%;top:68.36%">D6 PANEL</span><span class="mk t" style="left:18.26%;top:82.85%">D7 CAB</span><span class="mk t" style="left:49.30%;top:94.21%">LED BUS</span><span class="mk t" style="left:66.15%;top:94.21%">SW BUS</span><span class="mk t w" style="left:26.13%;top:50.58%">12V A</span><span class="mk t w" style="left:73.87%;top:50.58%">12V B</span></div></figure>
+  <p class="mdp">Extend pcb, front. Top edge: button headers B1 to B9. Left edge: D1 PK L, D3 TOP, D5 MON. Right edge: D2 PK R, D4 SPK, D6 PANEL. Bottom edge: D7 CAB, LED BUS, SW BUS.</p>
+  <div class="sec"><h3>Power rails</h3><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Rail A</th><th>Rail B</th></tr></thead><tbody><tr><td>Feeds</td><td>buttons B1 to B9, D1 PK L, D3 TOP, D5 MON, D7 CAB</td><td>D2 PK R, D4 SPK, D6 PANEL</td></tr><tr><td>Voltage</td><td>about 11.2 V</td><td>about 11.2 V</td></tr><tr><td>Limit</td><td>3 A</td><td>3 A</td></tr><tr><td>Indicator LED (front)</td><td>12V A</td><td>12V B</td></tr></tbody></table></div><ul class="mdl"><li>Each terminal has its own self-resetting fuse: 1.5 A per strip terminal, 0.75 A for the button supply (all nine together).</li><li>A rail disconnects itself above about 12.8 V (over-voltage cut-off).</li><li><b>The 12 V rails are on only while the main pcb has USB power.</b> When USB is unplugged or the PC is off, the LED supply is off too.</li><li>The firmware estimates the current and dims everything automatically when a limit would be exceeded. The limits are rail A ≤ 3 A, rail B ≤ 3 A, and the total on the 24 V side ≤ the budget (default 2 A).</li><li><span class="uv">[unverified]</span> The 24 V budget can be set up to 2.6 A, but do not raise it above 2 A before the temperature of the LED bus diodes on the main pcb has been measured. The current factor (25 mA per LED) is an estimate, not a measurement.</li></ul></div>
+  <span class="pg">26</span>
+</section>
+
+<!-- ================= extend: cables ================= -->
+<section class="sheet" id="ext-cables">
+  <h2>Extend <b>The two cables to the main pcb</b></h2>
+  <svg class="wire" viewBox="0 0 700 150" role="img" aria-label="a 20-pin cable joins Extend-LED on the main pcb to LED BUS on the extend pcb, a 12-pin cable joins Extend-Key to SW BUS"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="10" y="14" width="200" height="122" fill="#f1f1f1"/><rect x="490" y="14" width="200" height="122" fill="#f1f1f1"/><rect x="120" y="34" width="90" height="30"/><rect x="120" y="88" width="90" height="30"/><rect x="490" y="34" width="90" height="30"/><rect x="490" y="88" width="90" height="30"/></g><g fill="none" stroke="#1b1b1b"><path d="M210 49H490" stroke-width="7"/><path d="M210 49H490" stroke="#fff" stroke-width="3.6"/><path d="M210 103H490" stroke-width="5"/><path d="M210 103H490" stroke="#fff" stroke-width="2"/></g><text x="18" y="30" class="h" style="font-weight:700">main pcb</text><text x="682" y="30" text-anchor="end" style="font-weight:700">extend pcb</text><text x="165" y="53" text-anchor="middle" class="m">Extend-LED</text><text x="165" y="107" text-anchor="middle" class="m">Extend-Key</text><text x="535" y="53" text-anchor="middle" class="m">LED BUS</text><text x="535" y="107" text-anchor="middle" class="m">SW BUS</text><text x="350" y="40" text-anchor="middle" class="s">JST PHD 2×10 (20-pin)</text><text x="350" y="66" text-anchor="middle" class="s">+24 V, GND, data D0 to D7, EN</text><text x="350" y="94" text-anchor="middle" class="s">JST PHD 2×6 (12-pin)</text><text x="350" y="120" text-anchor="middle" class="s">buttons 1 to 9, pop-kun L / R switches, GND</text><text x="222" y="80" class="s">1</text><text x="478" y="80" text-anchor="end" class="s">1</text><text x="350" y="80" text-anchor="middle" class="s">1 : 1</text></svg>
+  <p class="mdp">The 20-pin and 12-pin connectors differ in size and cannot be swapped. <b>Both cables must be wired 1:1, same number to same number.</b> A flipped cable does no damage, but the LEDs stay off or one button reads as held down.</p>
+  <div class="cols">
+    <div class="sec"><h3><b>Extend-LED / LED BUS pinout</b></h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Pin</th><th>Signal</th><th>Pin</th><th>Signal</th></tr></thead><tbody><tr><td class="p">1</td><td class=""><b>+24 V</b></td><td class="p">2</td><td class=""><b>+24 V</b></td></tr><tr><td class="p">3</td><td class="">GND</td><td class="p">4</td><td class="">GND</td></tr><tr><td class="p">5</td><td class="">D0</td><td class="p">6</td><td class="">D1</td></tr><tr><td class="p">7</td><td class="">GND</td><td class="p">8</td><td class="">EN</td></tr><tr><td class="p">9</td><td class="">D2</td><td class="p">10</td><td class="">D3</td></tr><tr><td class="p">11</td><td class="">D4</td><td class="p">12</td><td class="">D5</td></tr><tr><td class="p">13</td><td class="">GND</td><td class="p">14</td><td class="">GND</td></tr><tr><td class="p">15</td><td class="">D6</td><td class="p">16</td><td class="">D7</td></tr><tr><td class="p">17</td><td class="">GND</td><td class="p">18</td><td class="">GND</td></tr><tr><td class="p">19</td><td class=""><b>+24 V</b></td><td class="p">20</td><td class=""><b>+24 V</b></td></tr></tbody></table></div></div>
+    <div class="sec"><h3><b>Extend-Key / SW BUS pinout</b></h3><div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>button 1</td><td><code>SW1</code></td></tr><tr class=""><td class="p">2</td><td>button 2</td><td><code>SW2</code></td></tr><tr class=""><td class="p">3</td><td>button 3</td><td><code>SW3</code></td></tr><tr class=""><td class="p">4</td><td>button 4</td><td><code>SW4</code></td></tr><tr class=""><td class="p">5</td><td>button 5</td><td><code>SW5</code></td></tr><tr class=""><td class="p">6</td><td>button 6</td><td><code>SW6</code></td></tr><tr class=""><td class="p">7</td><td>button 7</td><td><code>SW7</code></td></tr><tr class=""><td class="p">8</td><td>button 8</td><td><code>SW8</code></td></tr><tr class=""><td class="p">9</td><td>button 9</td><td><code>SW9</code></td></tr><tr class=""><td class="p">10</td><td>pop-kun L</td><td><code>JOYL</code></td></tr><tr class=""><td class="p">11</td><td>pop-kun R</td><td><code>JOYR</code></td></tr><tr class="gnd"><td class="p">12</td><td>GND</td><td><code>GND</code></td></tr></tbody></table></div></div>
+  </div>
+  <div class="cols">
+    <div class="sec"><h3><b>If you make the cables yourself</b></h3><ul class="mdl"><li>24 AWG stranded wire. Red for +24 V (pins 1, 2, 19, 20) and black for GND makes checking easy.</li><li>Use a ratchet crimper; practise on a few contacts first and pull-test them.</li><li>Wire it 1:1 by pin number.</li></ul></div>
+    <div class="sec"><h3><b>Before plugging in for the first time (do not skip)</b></h3><div class="step" style="row-gap:6px"><div class="n">29</div><div class="need"><span class="qty"><svg><use href="#t-meter"/></svg></span><span class="qty"><svg><use href="#i-ph"/></svg><em>2</em><small>PHD</small></span></div><div class="cap"><ol class="mdl"><li>Continuity: each pin connects to the same number at the other end. The +24 V pins (1, 2, 19, 20) connect to no other pin.</li><li>The triangle mark on the PHD plug sits at the same end as the triangle on the silkscreen.</li><li>Plug the 20-pin cable into the <b>main pcb only</b>, then apply 24 V and USB. At the free end: pins 1, 2, 19, 20 = 24 V, pin 8 (EN) = about 4.4 to 4.9 V, data pins near 0 V. A data pin must never show 5 V or 24 V.</li><li>Switch off and plug into the extend pcb. <b>Plug and unplug Extend-LED with the power off.</b></li></ol></div></div></div>
+  </div>
+  <span class="pg">27</span>
+</section>
+
+<!-- ================= extend: first checks ================= -->
+<section class="sheet" id="ext-check">
+  <h2>Extend <b>First checks (before buttons and strips go on)</b></h2>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><span class="uv">[unverified]</span> The extend pcb and the LED bus firmware have not been run on real hardware yet. Follow this order and connect the expensive parts last.</p></div></div>
+  <div class="steps one">
+    <div class="step wide">
+      <div class="n">30</div>
+      <div class="need"><span class="qty"><svg><use href="#t-meter"/></svg><small>DC V</small></span><span class="qty"><svg><use href="#i-ret"/></svg><em>1</em><small>12 V strip</small></span></div>
+      <div class="art" style="max-width:520px;margin:0 auto;width:100%"><div class="ov"><img src="img/e_top.png" alt="extend pcb, front (connector side), seen from above" width="1477" height="1009"><span class="dot" style="left:4.36%;top:4.63%"></span><span class="mk " style="left:4.36%;top:9.26%">1</span><span class="dot" style="left:14.89%;top:4.63%"></span><span class="mk " style="left:14.89%;top:9.26%">1</span><span class="dot" style="left:25.42%;top:4.63%"></span><span class="mk " style="left:25.42%;top:9.26%">1</span><span class="dot" style="left:35.96%;top:4.63%"></span><span class="mk " style="left:35.96%;top:9.26%">1</span><span class="dot" style="left:46.49%;top:4.63%"></span><span class="mk " style="left:46.49%;top:9.26%">1</span><span class="dot" style="left:57.02%;top:4.63%"></span><span class="mk " style="left:57.02%;top:9.26%">1</span><span class="dot" style="left:67.55%;top:4.63%"></span><span class="mk " style="left:67.55%;top:9.26%">1</span><span class="dot" style="left:78.09%;top:4.63%"></span><span class="mk " style="left:78.09%;top:9.26%">1</span><span class="dot" style="left:88.62%;top:4.63%"></span><span class="mk " style="left:88.62%;top:9.26%">1</span><span class="dot" style="left:42.98%;top:93.18%"></span><span class="mk " style="left:42.98%;top:88.56%">1</span><span class="dot" style="left:8.04%;top:21.54%"></span><span class="mk " style="left:4.53%;top:21.54%">1</span><span class="dot" style="left:91.96%;top:38.09%"></span><span class="mk " style="left:95.47%;top:38.09%">1</span><span class="dot" style="left:62.64%;top:93.18%"></span><span class="mk " style="left:62.64%;top:88.56%">1</span><span class="dot" style="left:8.04%;top:46.21%"></span><span class="mk " style="left:4.53%;top:46.21%">1</span><span class="dot" style="left:91.96%;top:55.56%"></span><span class="mk " style="left:95.47%;top:55.56%">1</span><span class="dot" style="left:8.04%;top:63.68%"></span><span class="mk " style="left:4.53%;top:63.68%">1</span><span class="dot" style="left:91.96%;top:73.04%"></span><span class="mk " style="left:95.47%;top:73.04%">1</span><span class="dot" style="left:8.75%;top:88.35%"></span><span class="mk " style="left:8.75%;top:93.49%">1</span></div></div>
+      <div class="cap"><p class="mdp note">dot = position 1 of each terminal (the +12V hole of a strip terminal; pin 1 of B1 to B9, LED BUS and SW BUS).</p><ol class="mdl"><li>Connect the two cables to the main pcb and apply 24 V. With USB plugged in, <b>both the 12V A and 12V B LEDs light</b> and +12V to GND on a strip terminal reads <b>10.9 to 11.6 V</b>. With USB unplugged they must go off.</li><li>Check the channels with one cheap 12 V strip. Start the "Strips in turn R·G·B" test on the settings page (chapter 11) and move the strip from D1 to D7 <b>one terminal at a time</b>: it must light only on its own turn, red → green → blue. If red and green come out swapped, set that strip's Colour order to RGB.</li><li>Check that things go dark: HID mode without the game = off; KBD = pattern; UPD = off; USB unplugged = off.</li><li>Connect <b>one</b> RGB button and check colour, brightness and switch.</li><li>If all is well, connect the rest.</li></ol></div>
+    </div>
+  </div>
+  <span class="pg">28</span>
+</section>
+
+<!-- ================= extend: RGB buttons, strips ================= -->
+<section class="sheet" id="ext-btn">
+  <h2>Extend <b>RGB buttons: D0, headers B1 to B9 (JST PH 6-pin)</b></h2>
+  <div class="cols">
+    <div><div class="tblwrap"><table class="tbl "><thead><tr><th>Pin</th><th>Signal</th><th>Net (n = button number)</th></tr></thead><tbody><tr class="gnd"><td class="p">1</td><td>GND (switch common)</td><td><code>GND</code></td></tr><tr class=""><td class="p">2</td><td>switch</td><td><code>SWn</code></td></tr><tr class="pwr"><td class="p">3</td><td>+12 V (LED common)</td><td><code>+12V_BTN</code></td></tr><tr class=""><td class="p">4</td><td>LED R</td><td><code>Bn_R</code></td></tr><tr class=""><td class="p">5</td><td>LED G</td><td><code>Bn_G</code></td></tr><tr class=""><td class="p">6</td><td>LED B</td><td><code>Bn_B</code></td></tr></tbody></table></div></div>
+    <div><ul class="mdl"><li>Same pin order as the Sanwa OBSA-LHS7F2-LED-7-12V. A PHR-6 to PHR-6 1:1 cable joins button and header. Pin 1 is at the left of each header.</li><li>B1 to B9 = buttons 1 to 9. The switch signals return to the main pcb through the SW BUS cable and are in parallel with the same buttons on M3.</li><li>Where a button is replaced by an RGB one, <b>unplug the old harness plug and tie it out of the way; do not cut it.</b></li><li>The colour is the game's <code>Button n R/G/B</code>. A game that only sends on/off lights the button white.</li><li>Whether the button light goes to the old lamps (M4), the RGB buttons or both is chosen with the serial command <code>lg btn=</code> (chapter 17).</li></ul></div>
+  </div>
+  <div class="sec"><h3>Strip terminals D1 to D7 (push-in)</h3><div class="tblwrap"><table class="tbl "><thead><tr><th>Terminal</th><th>Silkscreen</th><th>For</th><th>Rail</th><th>Default LED count</th><th>Hole 1 (+12V)</th></tr></thead><tbody><tr class=""><td class="p">D1</td><td><b>D1 PK L</b></td><td>pop-kun left</td><td>A</td><td>16</td><td>top</td></tr><tr class=""><td class="p">D2</td><td><b>D2 PK R</b></td><td>pop-kun right</td><td>B</td><td>16</td><td>bottom</td></tr><tr class=""><td class="p">D3</td><td><b>D3 TOP</b></td><td>title (top)</td><td>A</td><td>44</td><td>top</td></tr><tr class=""><td class="p">D4</td><td><b>D4 SPK</b></td><td>speakers</td><td>B</td><td>40</td><td>bottom</td></tr><tr class=""><td class="p">D5</td><td><b>D5 MON</b></td><td>monitor</td><td>A</td><td>18</td><td>top</td></tr><tr class=""><td class="p">D6</td><td><b>D6 PANEL</b></td><td>control panel</td><td>B</td><td>28</td><td>bottom</td></tr><tr class=""><td class="p">D7</td><td><b>D7 CAB</b></td><td>cabinet</td><td>A</td><td>22</td><td>left</td></tr></tbody></table></div><p class="mdp">The default counts equal the number of LEDs the game drives on each strip. A strip cut to that length needs no setting. Other lengths (1 to 180) are set on the settings page; the game pattern is stretched or shrunk to the configured count.</p></div>
+  <span class="pg">29</span>
+</section>
+
+<section class="sheet" id="ext-strip">
+  <h2>Extend <b>Strip terminals D1 to D7 (push-in) — Hole order (printed on the board)</b></h2>
+  <div class="tblwrap"><table class="tbl "><thead><tr><th>Hole</th><th>Silkscreen</th><th>Connect</th><th>Net</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td><b>+12V</b></td><td>strip +</td><td><code>+12V_…</code></td></tr><tr class=""><td class="p">2</td><td><b>DI</b></td><td>strip data in</td><td><code>DOn</code></td></tr><tr class=""><td class="p">3</td><td><b>BI</b></td><td>strip backup data in (WS2815). Tied to GND on the board. Leave empty for 3-wire strips</td><td><code>GND</code></td></tr><tr class=""><td class="p">4</td><td><b>GND</b></td><td>strip GND</td><td><code>GND</code></td></tr><tr class=""><td class="p">5</td><td><b>SW</b></td><td>(D1 and D2 only) the two wires of the pop-kun switch</td><td><code>JOYL / JOYR</code></td></tr><tr class=""><td class="p">6</td><td><b>SW</b></td><td>(D1 and D2 only) the two wires of the pop-kun switch</td><td><code>GND</code></td></tr></tbody></table></div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><ul class="mdl"><li>Position of hole 1 (+12V): at the <b>top</b> on the left-edge terminals (D1, D3, D5), at the <b>bottom</b> on the right-edge terminals (D2, D4, D6), at the <b>left</b> on D7. Always go by the silkscreen.</li><li><b>The lid hides the hole names.</b> Fit the wires with the lid off, reading the silkscreen, or label the hole order.</li><li><b>12 V strips only (silkscreen "12V ONLY").</b> A 5 V strip will burn.</li><li><b>Swapping + and GND can damage the strip.</b></li><li><b>Connect one strip, test it, then connect the next.</b> One data hole survives a +12 V wire pushed in by mistake, but two at once can damage a buffer chip.</li><li>Several strips on one terminal: a Y cable (same picture on both) or in series (end of one strip → next strip).</li><li>Without pop-kuns, D1 and D2 can be used as ordinary strip terminals (leave the switch holes empty).</li><li>Wire 20 to 22 AWG, stripped and pushed in.</li></ul></div></div>
+  <span class="pg">30</span>
+</section>
+
+<!-- ================= extend: case ================= -->
+<section class="sheet" id="ext-case">
+  <h2>Extend <b>Extend case</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">31</div>
+      <div class="need"><span class="qty"><svg><use href="#i-magnet"/></svg><em>8</em><small>Ø6×3</small></span><span class="qty"><svg><use href="#t-glue"/></svg></span></div>
+      <div class="art"><img src="img/e_mag.png" alt="Magnets into the four corner pockets of the extend tray" width="945" height="677" style="max-height:250px"></div>
+      <div class="cap">Glue the 8 magnets into tray and lid the same way as for the main case.</div>
+    </div>
+    <div class="step">
+      <div class="n">32</div>
+      <div class="need"><span class="qty"><svg><use href="#i-pcb"/></svg><em>1</em><small>extend pcb</small></span><span class="qty"><svg><use href="#i-bolt"/></svg><em>6</em><small>M3×10</small></span></div>
+      <div class="art"><img src="img/e_board.png" alt="The extend pcb goes into its tray, six M3×10 screws" width="1049" height="900" style="max-height:280px"></div>
+      <div class="cap">Fix the board in the tray with six M3×10 screws.</div>
+    </div>
+    <div class="step">
+      <div class="n">33</div>
+      <div class="need"><span class="qty"><svg><use href="#i-lid"/></svg><em>1</em><small>lid</small></span></div>
+      <div class="art"><img src="img/e_lid.png" alt="The lid comes down from above" width="1065" height="803" style="max-height:280px"></div>
+      <div class="cap">Put the lid on first, then fit plugs and wires through the windows.</div>
+    </div>
+    <div class="step">
+      <div class="n">34</div>
+      <div class="need"><span class="qty"><svg><use href="#t-tape"/></svg><small>tape or hook-and-loop</small></span></div>
+      <div class="art"><img src="img/e_closed.png" alt="Lid on, plugs and strip wires fitted" width="1014" height="673" style="max-height:280px"></div>
+      <div class="cap">There are no legs; the bottom is flat. Fix it under the control panel with double-sided tape or hook-and-loop. No holes are drilled in the cabinet.<p class="mdp note">Lid on. The strip wires leave the push-in terminals at an angle, over the lid.</p></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><ul class="mdl"><li>All mounting holes of the extend pcb are isolated. Its ground reaches the main pcb through the cables only. Do not ground it separately to the panel metal.</li><li><span class="uv">[unverified]</span> With the bottom stuck to the panel, heat can leave only through the side slots and the lid slots. The converter temperature has not been checked. On first use, run it bright for a while and feel how warm it gets.</li></ul></div></div>
+  <span class="pg">31</span>
+</section>
+
+<!-- ================= spice2x ================= -->
+<section class="sheet" id="spice">
+  <h2>Setup <b>spice2x setup</b></h2>
+  <p class="mdp">The device name is <b>popnio-ts2ppm</b>. It is bound directly in spicecfg; no helper program is needed.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="n">35</div>
+      <div class="need"><span class="qty"><svg><use href="#t-pc"/></svg><small>Buttons</small></span></div>
+      <div class="art">
+        <svg class="wire" viewBox="0 0 360 150" role="img" aria-label="spicecfg, Buttons tab: the preset popnio-ts2ppm (HID) is chosen under Presets">
+          <g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="16" y="12" width="328" height="126" rx="4"/><path d="M16 34h328"/><rect x="24" y="16" width="60" height="16" fill="#e6e6e6"/><rect x="88" y="16" width="52" height="16"/>
+          <rect x="254" y="40" width="80" height="18" rx="3" fill="#e6e6e6"/><rect x="28" y="66" width="306" height="20"/><rect x="28" y="92" width="150" height="18"/><rect x="186" y="92" width="88" height="18"/><rect x="282" y="92" width="52" height="18" rx="3" fill="#e6e6e6"/></g>
+          <g font-size="11"><text x="32" y="28">Buttons</text><text x="94" y="28">Lights</text><text x="268" y="53">Presets</text><text x="34" y="80" class="m">"popnio-ts2ppm (HID)"</text><text x="34" y="105" class="m">popnio-ts2ppm</text><text x="192" y="105" class="m">device</text><text x="292" y="105">Apply</text><text x="34" y="128" class="s">spicecfg → Pop'n Music → Buttons → Presets</text></g>
+        </svg>
+      </div>
+      <div class="cap"><b>Buttons</b> — With the preset, in one go<ol class="mdl"><li>Run <code>firmware/src/spice2x-preset/install_preset.bat</code>. (It adds the presets to spice2x's user preset file and keeps the previous file as <code>.bak</code>.)</li><li>spicecfg → Pop'n Music → <b>Buttons</b> → <b>Presets</b> → <b>"popnio-ts2ppm (HID)"</b></li><li>In the "popnio-ts2ppm" row of the table choose the popnio-ts2ppm device and press <b>Apply</b>.</li></ol><p class="mdp">That binds 14 inputs: Button 1 to 9, Test, Service, Coin Mech, Red Pop-Kun, Blue Pop-Kun. The preset for keyboard mode is <b>"popnio-ts2ppm (Keyboard)"</b>.</p><p class="mdp">By hand: click an entry, then press that button on the cabinet. <b>Red Pop-Kun = left pop-kun, Blue Pop-Kun = right pop-kun.</b></p></div>
+    </div>
+    <div class="step">
+      <div class="n">36</div>
+      <div class="need"><span class="qty"><svg><use href="#t-pc"/></svg><small>Lights</small></span></div>
+      <div class="art">
+        <svg class="wire" viewBox="0 0 360 150" role="img" aria-label="spicecfg, Lights tab: the Auto Match Lights button">
+          <g fill="#fff" stroke="#1b1b1b" stroke-width="1.8"><rect x="16" y="12" width="328" height="126" rx="4"/><path d="M16 34h328"/><rect x="24" y="16" width="60" height="16"/><rect x="88" y="16" width="52" height="16" fill="#e6e6e6"/><rect x="200" y="42" width="134" height="22" rx="3" fill="#e6e6e6"/><rect x="28" y="74" width="306" height="54"/></g>
+          <g font-size="11"><text x="32" y="28">Buttons</text><text x="94" y="28">Lights</text><text x="210" y="57">Auto Match Lights</text><text x="34" y="90" class="m">Button 1~9 · Button n R/G/B · Top LED 1~32</text><text x="34" y="106" class="m">Top LED R/G/B · Woofer LED R/G/B</text><text x="34" y="122" class="m">Red / Blue Pop-Kun R/G/B → popnio-ts2ppm</text></g>
+        </svg>
+      </div>
+      <div class="cap"><p class="mdp"><b>Lights</b> — Press <b>Lights → Auto Match Lights</b> once. The following names are bound to the popnio-ts2ppm outputs of the same name.</p><ul class="mdl"><li>Leave the rest (SD Hi / Left / Right Lamp, IC Card) empty.</li><li>After changing to this firmware from a different build, press Auto Match once more.</li><li>If every name shows as "Output …", Windows has remembered old device information. Remove popnio-ts2ppm in Device Manager (tick "delete the driver") and plug it in again.</li></ul></div>
+    </div>
+  </div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>spice2x light</th><th>Board output</th></tr></thead><tbody><tr><td><code>Button 1</code> to <code>9</code></td><td>button lamps (M4), RGB buttons</td></tr><tr><td><code>Button n R/G/B</code></td><td>RGB buttons (D0)</td></tr><tr><td><code>Top LED 1</code> to <code>32</code>, <code>Top LED R/G/B</code></td><td>top LED unit (M10); the "From Top LED" colour of the strips</td></tr><tr><td><code>Woofer LED R/G/B</code></td><td>woofer (M9)</td></tr><tr><td><code>Red / Blue Pop-Kun R/G/B</code></td><td>pop-kun strips (D1, D2)</td></tr><tr><td><code>Speakers</code>, <code>Monitor</code>, <code>Control Panel</code>, <code>Cabinet R/G/B</code></td><td>colour sources for the strips (D4 to D7)</td></tr></tbody></table></div>
+  <span class="pg">32</span>
+</section>
+
+<section class="sheet" id="patch">
+  <h2>Setup <b>What works without the patch / the per-LED strip patch</b></h2>
+  <p class="mdp">The game sends the strip LEDs one by one, but stock spice2x reduces that to <b>one colour per strip.</b></p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Stock spice2x (no patch)</th><th>spice2x with the per-LED patch</th></tr></thead><tbody><tr><td>Buttons, lamps, woofer, counter</td><td>work</td><td>work</td></tr><tr><td>RGB buttons (D0)</td><td>game colour</td><td>game colour</td></tr><tr><td>Top LED unit (M10)</td><td>a "rail": the single colour from the game travels from cell 1 to cell 32</td><td>the game's title-strip pattern, reduced to 32 cells and 7 colours</td></tr><tr><td>Pop-kun strips (D1, D2)</td><td>pop-kun colour, solid</td><td>the game's per-LED pattern</td></tr><tr><td>Strips D3 to D7</td><td>the Top LED colour flowing along the strip ("From Top LED")</td><td>the game's per-LED pattern (for D4 to D7 see chapter 12)</td></tr></tbody></table></div>
+  <div class="sec"><p class="mdp">The patch is in <code>firmware/src/spice2x-popnio/</code>.</p><ol class="mdl"><li>Put <code>popnio_tape.cpp</code> and <code>popnio_tape.h</code> into <code>games/popn/</code> of the spice2x source.</li><li>Apply <code>spice2x.patch</code>.</li><li>Build spice2x (64-bit).</li></ol><p class="mdp">The patch sends the unreduced per-LED data to the board separately. It does not touch the existing light entries, so the setup of 10.1 and 10.2 stays the same. When the game sends no per-LED data for 500 ms, that strip goes back to the firmware's own effect.</p></div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><span class="uv">[unverified]</span> The patched spice2x has only been built. It has not been run with the game or tested against a board.</p></div></div>
+  <span class="pg">33</span>
+</section>
+
+<!-- ================= LED strip settings page ================= -->
+<section class="sheet" id="ledcfg">
+  <h2>Setup <b>LED strip settings page</b></h2>
+  <p class="mdp">Open <code>firmware/html/ledbus-config.html</code> in <b>Chrome or Edge</b> (it uses Web Serial; other browsers will not work), on a PC connected to the board by USB.</p>
+  <svg class="ui" viewBox="0 0 708 272" role="img" aria-label="the LED strip settings page: one row per strip, columns in three groups: strip, HID mode, keyboard mode"><rect x="1" y="1" width="706" height="268" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><text x="10" y="20" class="h" style="font-size:13px">LED strip settings</text><rect x="10" y="28" width="89" height="18" rx="3" fill="#e6e6e6" stroke="#1b1b1b"/><text x="54" y="41" text-anchor="middle">Connect board</text><rect x="106" y="28" width="70" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="142" y="41" text-anchor="middle">Disconnect</text><rect x="124" y="62" width="296" height="16" fill="#f1f1f1" stroke="#1b1b1b"/><text x="272" y="74" text-anchor="middle" class="h" style="font-size:10px">Strip</text><rect x="420" y="62" width="96" height="16" fill="#dcdcdc" stroke="#1b1b1b"/><text x="468" y="74" text-anchor="middle" class="h" style="font-size:10px">HID mode (game)</text><rect x="516" y="62" width="184" height="16" fill="#c8c8c8" stroke="#1b1b1b"/><text x="608" y="74" text-anchor="middle" class="h" style="font-size:10px">Keyboard mode</text><rect x="8" y="62" width="116" height="32" fill="#f1f1f1" stroke="#1b1b1b"/><text x="14" y="82" class="h">Strip</text><rect x="124" y="78" width="54" height="16" fill="#fff" stroke="#1b1b1b"/><text x="151" y="90" text-anchor="middle" style="font-size:9px">LED count</text><rect x="178" y="78" width="60" height="16" fill="#fff" stroke="#1b1b1b"/><text x="208" y="90" text-anchor="middle" style="font-size:9px">Direction</text><rect x="238" y="78" width="72" height="16" fill="#fff" stroke="#1b1b1b"/><text x="274" y="90" text-anchor="middle" style="font-size:9px">Max brightness</text><rect x="310" y="78" width="68" height="16" fill="#fff" stroke="#1b1b1b"/><text x="344" y="90" text-anchor="middle" style="font-size:9px">Colour order</text><rect x="378" y="78" width="42" height="16" fill="#fff" stroke="#1b1b1b"/><text x="399" y="90" text-anchor="middle" style="font-size:9px">Gamma</text><rect x="420" y="78" width="96" height="16" fill="#fff" stroke="#1b1b1b"/><text x="468" y="90" text-anchor="middle" style="font-size:9px">From Top LED</text><rect x="516" y="78" width="108" height="16" fill="#fff" stroke="#1b1b1b"/><text x="570" y="90" text-anchor="middle" style="font-size:9px">Effect</text><rect x="624" y="78" width="76" height="16" fill="#fff" stroke="#1b1b1b"/><text x="662" y="90" text-anchor="middle" style="font-size:9px">Colour</text><rect x="8" y="94" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="106" class="m">Top LED (top unit)</text><text x="151" y="106" text-anchor="middle" class="m" style="font-size:8.5px">32</text><text x="208" y="106" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="344" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="399" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="468" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="570" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="662" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><rect x="8" y="111" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="123" class="m">D1 PK L</text><text x="151" y="123" text-anchor="middle" class="m" style="font-size:8.5px">16</text><text x="208" y="123" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="123" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="123" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="123" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="123" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="123" text-anchor="middle" class="m" style="font-size:8.5px">React to buttons</text><text x="662" y="123" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="128" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="140" class="m">D2 PK R</text><text x="151" y="140" text-anchor="middle" class="m" style="font-size:8.5px">16</text><text x="208" y="140" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="140" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="140" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="140" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="140" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="140" text-anchor="middle" class="m" style="font-size:8.5px">React to buttons</text><text x="662" y="140" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="145" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="157" class="m">D3 TOP</text><text x="151" y="157" text-anchor="middle" class="m" style="font-size:8.5px">44</text><text x="208" y="157" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="157" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="157" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="157" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="157" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="157" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="157" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="162" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="174" class="m">D4 SPK</text><rect x="108" y="165" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="174" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="174" text-anchor="middle" class="m" style="font-size:8.5px">40</text><text x="208" y="174" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="174" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="174" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="174" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="174" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="174" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="174" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="179" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="191" class="m">D5 MON</text><rect x="108" y="182" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="191" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="191" text-anchor="middle" class="m" style="font-size:8.5px">18</text><text x="208" y="191" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="191" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="191" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="191" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="191" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="191" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="191" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="196" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="208" class="m">D6 PANEL</text><rect x="108" y="199" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="208" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="208" text-anchor="middle" class="m" style="font-size:8.5px">28</text><text x="208" y="208" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="208" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="208" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="208" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="208" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="208" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="208" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="213" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="225" class="m">D7 CAB</text><rect x="108" y="216" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="225" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="225" text-anchor="middle" class="m" style="font-size:8.5px">22</text><text x="208" y="225" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="225" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="225" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="225" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="225" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="225" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="225" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="10" y="240" width="101" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="60" y="253" text-anchor="middle">Read from board</text><rect x="119" y="240" width="33" height="18" rx="3" fill="#e6e6e6" stroke="#1b1b1b"/><text x="135" y="253" text-anchor="middle">Send</text><rect x="159" y="240" width="33" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="176" y="253" text-anchor="middle">Save</text><rect x="240" y="240" width="128" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="305" y="253" text-anchor="middle">Strips in turn R·G·B</text><rect x="374" y="240" width="62" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="406" y="253" text-anchor="middle">All white</text><rect x="442" y="240" width="50" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="468" y="253" text-anchor="middle">All off</text><rect x="498" y="240" width="56" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="527" y="253" text-anchor="middle">End test</text></svg>
+  <p class="note">The sketch only shows how the page is laid out (the values are examples). Column groups: <b>Strip</b> (the strip itself), <b>HID mode (game)</b>, <b>Keyboard mode</b>. For the rows marked <b>U</b> see page 36. <span class="uv">[unverified]</span> This page has not been tested against a real board.</p>
+  <ol class="mdl"><li><b>Connect board</b> → choose the board's serial port. Once connected, the page reads the board's current settings.</li><li>Change values. Changed rows are highlighted.</li><li><b>Send</b> = apply at once (lost at power-off). <b>Save</b> = keep over power-off. <b>Read from board</b> = read the board's values again.</li></ol>
+  <div class="sec"><h3>Per strip</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th>Meaning</th></tr></thead><tbody><tr><td>LED count</td><td>number of LEDs on the strip (1 to 180). Defaults 16, 16, 44, 40, 18, 28, 22</td></tr><tr><td>Direction</td><td>Forward / Reverse: change it if the pattern runs the wrong way</td></tr><tr><td>Effect, Colour (Keyboard mode)</td><td>what the strip shows in keyboard mode when no game is running. Off / Solid colour / Breathe / Rainbow flow / React to buttons (dim, bright while held: D1 follows the red pop-kun, D2 the blue one, the others any of the nine buttons). The colour field is used by Solid colour, Breathe and React. Defaults: D1, D2 = React (red / blue), D3 to D7 = Rainbow flow</td></tr><tr><td>From Top LED</td><td>on: when the game sends no pattern for the strip, it follows the Top LED colour, flowing along the strip. Off: dark in that case (D1, D2: their pop-kun colour). A strip the game sends a pattern for shows the pattern either way</td></tr><tr><td>Max brightness</td><td>0 to 255 (default 128 = 50 %)</td></tr><tr><td>Colour order</td><td>GRB (WS2815, default) / RGB: change it if red and green look swapped</td></tr><tr><td>Gamma</td><td>Off / 2.2: evens out the dark end</td></tr></tbody></table></div><p class="mdp">The first row, <b>Top LED (top unit)</b>, is the cabinet's own top LED unit (M10, fixed at 32 cells). Only its direction can be changed.</p></div>
+  <span class="pg">34</span>
+</section>
+
+<section class="sheet" id="ledcfg2">
+  <h2>Setup <b>LED strip settings page — Current limits · Test</b></h2>
+  <div class="sec"><h3>Current limits</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Item</th><th>Range</th><th>Default</th></tr></thead><tbody><tr><td>Current budget at 24 V (mA)</td><td>100 to 2600</td><td>2000</td></tr><tr><td>Rail A limit (mA)</td><td>100 to 3000</td><td>3000</td></tr><tr><td>Rail B limit (mA)</td><td>100 to 3000</td><td>3000</td></tr><tr><td>Current per LED, white (µA)</td><td>1000 to 30000</td><td>25000</td></tr><tr><td>Current per LED, off (µA)</td><td>0 to 5000</td><td>1000</td></tr><tr><td>Input voltage (V)</td><td>19 to 24</td><td>24</td></tr></tbody></table></div><ul class="mdl"><li>With a 19 V adapter set Input voltage to 19. With a small adapter lower the budget.</li><li>Do not raise the budget above 2000 (see 9.2).</li></ul></div>
+  <div class="sec"><h3>Test</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>Button</th><th>Does</th></tr></thead><tbody><tr><td>Strips in turn R·G·B</td><td>RGB buttons → D1 → … → D7 in turn, 3 s per strip (red, green, blue, 1 s each). One round takes 24 s</td></tr><tr><td>All white</td><td>everything white (only the current limit applies)</td></tr><tr><td>All off</td><td>everything off</td></tr><tr><td>End test</td><td>ends the test</td></tr></tbody></table></div><p class="mdp">A test keeps running until you press "End test", and no game pattern is shown meanwhile.</p></div>
+  <span class="pg">35</span>
+</section>
+
+<!-- ================= game region, keyboard mode ================= -->
+<section class="sheet" id="region">
+  <h2>Setup <b>Game region and strips D4 to D7 · Keyboard mode</b></h2>
+  <div class="sec"><h3>Game region and strips D4 to D7</h3><p class="mdp">What the game sends to the strips depends on its region.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Strip</th><th>Region U</th><th>Region not U</th></tr></thead><tbody><tr><td>D1 PK L, D2 PK R, D3 TOP, top LED unit</td><td>game pattern</td><td>game pattern</td></tr><tr><td><b>D4 SPK, D5 MON, D6 PANEL, D7 CAB</b></td><td>game pattern</td><td><b>the game sends nothing</b></td></tr></tbody></table></div><ul class="mdl"><li>When the region is not U, D4 to D7 get no pattern from the game. To light them, <b>leave From Top LED on</b> on the settings page (it is on by default). They then follow the Top LED colour.</li><li>The rows marked <b>U</b> on the settings page are these four strips.</li><li>The game's region is the dest value in <code>prop/ea3-config.xml</code>.</li><li>The per-LED game pattern itself reaches the board only through a spice2x with the patch of 10.3.</li></ul></div>
+  <div class="sec"><h3>Keyboard mode</h3><p class="mdp">With the switch on <b>KBD</b> the board sends keys as a keyboard on the same USB device (status LED blue). This is for programs that cannot use a gamepad. There is no limit on simultaneous keys.</p></div>
+  <div class="cols">
+    <div><div class="tblwrap"><table class="tbl"><thead><tr><th>Input</th><th>Key</th></tr></thead><tbody><tr><td>buttons 1, 3, 5, 7, 9 (lower row)</td><td>Z, X, C, V, B</td></tr><tr><td>buttons 2, 4, 6, 8 (upper row)</td><td>S, D, F, G</td></tr><tr><td>TEST</td><td>F1</td></tr><tr><td>SERVICE</td><td>F2</td></tr><tr><td>coin</td><td>F3</td></tr><tr><td>left (red) pop-kun</td><td>Q</td></tr><tr><td>right (blue) pop-kun</td><td>T</td></tr></tbody></table></div></div>
+    <div class="sec"><h3>Lights in keyboard mode</h3><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Behaviour</th></tr></thead><tbody><tr><td>Button lamps, woofer</td><td>the game output if there is one; otherwise the pressed buttons light</td></tr><tr><td>Top LED unit</td><td>the position of each pressed button lights, with a new colour on every press (one colour for the whole unit)</td></tr><tr><td>RGB buttons (D0) <span class="uv">[unverified]</span></td><td>lit in their own colours (white, yellow, green, blue, red, blue, green, yellow, white), brighter when pressed</td></tr><tr><td>Pop-kun strips (D1, D2) <span class="uv">[unverified]</span></td><td>default: dim red / blue, brighter when pressed</td></tr><tr><td>Strips D3 to D7 <span class="uv">[unverified]</span></td><td>default: a flowing pattern of sky blue → purple → pink → pale yellow</td></tr></tbody></table></div></div>
+  </div>
+  <p class="mdp">What each strip shows in keyboard mode can be changed per strip in the Keyboard mode columns (Effect, Colour) of the settings page (chapter 11). It is independent of the game-side setting (From Top LED), so a strip can be lit in one mode only. The dim level is Idle brightness.</p>
+  <p class="mdp">In spicecfg use the "popnio-ts2ppm (Keyboard)" preset.</p>
+  <span class="pg">36</span>
+</section>
+
+<!-- ================= I/O check ================= -->
+<section class="sheet" id="iocheck">
+  <h2>Check <b>I/O check</b></h2>
+  <p class="mdp">Check each item in the game's test menu (I/O CHECK).</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>Item</th><th>Check</th><th>If not</th><th>✓</th></tr></thead><tbody><tr><td class="p">1</td><td>Buttons 1 to 9</td><td>the right number shows for each press</td><td>wrong order = Dupont order in the plug. None work = GND on M3 pins 10, 11</td><td><span class="chk"></span></td></tr><tr><td class="p">2</td><td>TEST, SERVICE, COIN</td><td>M6 pins 1, 2, 3. Coin → credit +1 and the counter clicks (M7)</td><td></td><td><span class="chk"></span></td></tr><tr><td class="p">3</td><td>Lamps 1 to 9</td><td>all nine, in order</td><td>+12 V on M4 pin 1; bulb polarity</td><td><span class="chk"></span></td></tr><tr><td class="p">4</td><td>Woofer RGB</td><td>red, green, blue</td><td>M9 pins 3, 4, 5</td><td><span class="chk"></span></td></tr><tr><td class="p">5</td><td>Pop-kun L / R</td><td>Red / Blue Pop-Kun under Buttons</td><td>which header the PKL / PKR plugs are in</td><td><span class="chk"></span></td></tr><tr><td class="p">6</td><td>Top LED unit</td><td>lights up and the status LED stops its 1 Hz blink</td><td>M10 cable, order of pins 5 and 6</td><td><span class="chk"></span></td></tr><tr><td class="p">7</td><td>Status LED</td><td>steady green during the game</td><td>table in chapter 6</td><td><span class="chk"></span></td></tr><tr><td class="p">8</td><td>(extend) RGB buttons, strips</td><td>test patterns on the settings page</td><td>9.3</td><td><span class="chk"></span></td></tr></tbody></table></div>
+  <p class="mdp">To check without the game, move the switch to KBD: the lamp of each pressed button lights, and the counter moves when the coin switch closes (24 V must be present for the lamps).</p>
+  <span class="pg">37</span>
+</section>
+
+<!-- ================= troubleshooting ================= -->
+<section class="sheet" id="trouble">
+  <h2>Help <b>Troubleshooting</b></h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Symptom</th><th>Look at (in this order)</th></tr></thead><tbody><tr><td>Status LED off</td><td>On UPD, white staying on while red blinks is normal. On HID / KBD and off = no firmware (flash the UF2 again) or no USB power</td></tr><tr><td>Fast blink (4 Hz)</td><td>Is the USB cable a data cable; does the PC see the device</td></tr><tr><td>Slow blink (1 Hz)</td><td>Top LED unit not answering: M10 cable, is 24 V present</td></tr><tr><td><code>RPI-RP2</code> does not appear</td><td>Switch on UPD? Data cable? Leave the switch on UPD and replug USB</td></tr><tr><td>Still in the bootloader after updating</td><td>Normal while the switch is on UPD. Move it to HID and the board resets</td></tr><tr><td>Buttons give the wrong numbers</td><td>Order of the Dupont pins in the cabinet plug (plug hole n ↔ XH pin n)</td></tr><tr><td>One button reads as held down</td><td>(extend) the SW BUS cable is not 1:1</td></tr><tr><td>No lamp lights</td><td>Is 24 V present → is there +12 V on M4 pin 1 → if the fuse has tripped, switch off, let it cool, find the short</td></tr><tr><td>One lamp does not light</td><td>LED bulb polarity (turn it 180°) → is that pin's Dupont fully in</td></tr><tr><td>No 12V OUT (title LED, fan)</td><td>wire not fully in the terminal, + / − order, fuse</td></tr><tr><td>One connector drops out now and then</td><td>a Dupont pin not fully in the plug, wires under tension</td></tr><tr><td>All outputs suddenly off</td><td>a fuse tripped or the over-voltage cut-off acted. Switch 24 V off and find the short on that line</td></tr><tr><td>spicecfg shows only "Output …" names</td><td>remove popnio-ts2ppm in Device Manager (delete the driver) and replug</td></tr><tr><td>(extend) 12V A / 12V B LEDs stay off</td><td>USB plugged into the main pcb? 24 V present? Is the 20-pin cable 1:1 (flipped, EN meets GND and nothing switches on)</td></tr><tr><td>(extend) a strip stays dark</td><td>Does the game send that strip a pattern (chapter 12)? From Top LED, LED count, is it a 12 V strip, the DI hole</td></tr><tr><td>(extend) red and green swapped</td><td>set Colour order to RGB on the settings page</td></tr><tr><td>(extend) strips dim down</td><td>the current limit is acting. Reduce LED count or Max brightness</td></tr><tr><td>(extend) LEDs freeze lit</td><td>The PC's motherboard may keep USB 5 V on when it shuts down. Unplugging USB switches them off</td></tr><tr><td>Buttons stop responding during a game</td><td>try another USB cable or port. The firmware has a USB self-recovery, but it is <span class="uv">[unverified]</span></td></tr></tbody></table></div>
+  <span class="pg">38</span>
+</section>
+
+<!-- ================= safety ================= -->
+<section class="sheet" id="safety">
+  <h2>Safety <b>Safety</b></h2>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><ul class="mdl"><li><b>Never plug or unplug a connector with power on.</b> Switch the cabinet off and unplug USB first. This matters most for 12V OUT, M10 and Extend-LED: 24 V off.</li><li><b>Do not cut or modify the cabinet harness.</b></li><li>Only 24 V (or regulated 19 V) into the 24 V input. Never 12 to 17 V, never above 36 V.</li><li>No external 12 V into 12V OUT or the cabinet's 12 V lines.</li><li>LED bulbs only in the button lamps.</li><li>12 V strips only on the extend pcb's strip terminals. Connect and test one strip at a time.</li><li>Never put a pop-kun plug into M7 (M7 pin 1 is +12 V).</li><li>Do not touch the back (component side) of a powered board with probes or metal, and do not rest the board on metal.</li><li>If all lamps go out, or there is smoke or a smell, switch 24 V off at once.</li><li>On first power follow chapter 4 and section 5.4 in order, and move on only when a step checks out.</li><li>Stay with the machine the first time you use anything marked [unverified].</li></ul></div></div>
+  <span class="pg">39</span>
+</section>
+
+<!-- ================= serial commands ================= -->
+<section class="sheet" id="serial">
+  <h2>Appendix <b>Appendix: serial commands</b></h2>
+  <p class="mdp">Open the board's COM port (TinyUSB Serial) in a terminal (any baud rate; DTR must be on to see replies). Commands that start with <code>l</code> run only when <b>ended with Enter</b>. Everything the settings page does can also be done with these commands.</p>
+  <div class="tblwrap"><table class="tbl cmd"><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>?</code></td><td>current settings and help</td></tr><tr><td><code>l</code></td><td>LED bus settings, current estimate, status</td></tr><tr><td><code>l&lt;1-7&gt; src= n= fx= max= ord= gam= rev= col= kfx= kcol=</code></td><td>strip settings (only the ones you need). Example: <code>l3 n=44 max=128</code></td></tr><tr><td></td><td><code>src</code> colour source: 0 off, 1 Top, 2 Speakers, 3 Monitor, 4 Control Panel, 5 Cabinet, 6 Red Pop-Kun, 7 Blue Pop-Kun, 8 fixed colour (<code>col=rrggbb</code>)</td></tr><tr><td></td><td><code>n</code> LED count 1 to 180; <code>fx</code> 0 solid, 1 flowing, 2 breathing; <code>max</code> 0 to 255; <code>ord</code> 0 GRB, 1 RGB; <code>gam</code> 1 = gamma 2.2; <code>rev</code> 1 = reversed</td></tr><tr><td></td><td><code>kfx</code> keyboard mode effect: 0 off, 1 solid, 2 breathing, 3 rainbow flow, 4 react to buttons; <code>kcol=rrggbb</code> its colour</td></tr><tr><td><code>l0 max= ord= gam=</code></td><td>RGB buttons (D0)</td></tr><tr><td><code>lg budget= raila= railb= led= ledq= vin= idle= loop= btn= topflip=</code></td><td>global settings. <code>idle</code> = idle brightness in keyboard mode, 0 to 255; <code>loop</code> = flow time in ms (100 to 4000)</td></tr><tr><td></td><td><code>btn</code> button light: 0 = old lamps (M4) + RGB buttons, 1 = M4 only, 2 = RGB buttons only</td></tr><tr><td></td><td><code>topflip</code> 1 = the game pattern on the top LED unit is flipped left to right</td></tr><tr><td><code>ls</code></td><td>save (kept over power-off)</td></tr><tr><td><code>ld</code></td><td>back to defaults (save with <code>ls</code>)</td></tr><tr><td><code>lt&lt;0-3&gt;</code></td><td>test pattern: 0 end, 1 all off, 2 red / green / blue in turn, 3 all white</td></tr><tr><td><code>l?</code></td><td>LED bus help</td></tr><tr><td><code>r&lt;0|1&gt; [ms]</code></td><td>rail on the top LED unit: 0 = one colour, 1 = colour per cell (default). The number is the step interval, 10 to 500 ms (default 30). Not saved</td></tr><tr><td><code>b&lt;0-127&gt;</code></td><td>brightness of the rail on the top LED unit. Not saved</td></tr></tbody></table></div>
+  <p class="mdp">A line with an out-of-range value or an unknown item is ignored as a whole, and the reason is printed.</p>
+  <span class="pg">40</span>
+</section>
+
+</main>
+<script>
+/* print / PDF: one sheet = one A4 page; a sheet that is too long is scaled down in proportion (no effect on screen) */
+(function () {
+  var PW = 794, PH = 1122;   // A4 at 96 dpi
+  function fit() {
+    document.body.classList.add('pdf');
+    document.querySelectorAll('.sheet').forEach(function (s) {
+      s.style.zoom = ''; s.style.height = 'auto'; s.style.width = PW + 'px'; s.style.margin = '0 auto';
+      var z = Math.min(1, PH / s.scrollHeight);
+      s.style.zoom = z;
+      s.style.height = (PH / z) + 'px';
+      s.setAttribute('data-zoom', z.toFixed(3));
+    });
+  }
+  function unfit() {
+    document.body.classList.remove('pdf');
+    document.querySelectorAll('.sheet').forEach(function (s) { s.style.zoom = ''; s.style.width = ''; s.style.height = ''; s.style.margin = ''; });
+  }
+  window.addEventListener('beforeprint', fit);
+  window.addEventListener('afterprint', unfit);
+  if (/[?&]pdf/.test(location.search)) { window.addEventListener('load', fit); }
+})();
+</script>
+</body>
+</html>

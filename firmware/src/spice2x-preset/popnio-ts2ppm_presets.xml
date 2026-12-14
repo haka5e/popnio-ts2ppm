@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <!-- popnio-ts2ppm (RP2040 IO 보드) 버튼 프리셋. spicecfg → Buttons → Presets → 적용할 때 "popnio-ts2ppm" 라벨에 popnio-ts2ppm 장치를 고른다.
+         vkey = 게임패드 버튼 번호 - 1 (firmware/popnio-ts2ppm/hid2.cpp 입력 리포트: 1~9 팝픈, 10 TEST, 11 SERVICE, 12 COIN, 13 JOYL, 14 JOYR).
+         램프는 Lights → Auto Match Lights (이름으로 묶임). -->
+    <template name="popnio-ts2ppm (HID)" game="Pop'n Music">
+        <buttons>
+            <button name="Button 1" vkey="0" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 2" vkey="1" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 3" vkey="2" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 4" vkey="3" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 5" vkey="4" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 6" vkey="5" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 7" vkey="6" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 8" vkey="7" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 9" vkey="8" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Test" vkey="9" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Service" vkey="10" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Coin Mech" vkey="11" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Red Pop-Kun" vkey="12" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Blue Pop-Kun" vkey="13" analogtype="0" devid="popnio-ts2ppm" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+        </buttons>
+    </template>
+    <!-- 키보드 모드(3단 스위치 KBD 칸) 용. 장치 선택 없음 (일반 키보드 키). vkey = Windows 가상 키 코드.
+         Z S X D C F V G B = 1~9, F1 TEST, F2 SERVICE, F3 COIN, Q 빨강 팝군, T 파랑 팝군 (popnio-ts2ppm.ino KEY_*) -->
+    <template name="popnio-ts2ppm (Keyboard)" game="Pop'n Music">
+        <buttons>
+            <button name="Button 1" vkey="90" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 2" vkey="83" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 3" vkey="88" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 4" vkey="68" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 5" vkey="67" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 6" vkey="70" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 7" vkey="86" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 8" vkey="71" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Button 9" vkey="66" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Test" vkey="112" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Service" vkey="113" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Coin Mech" vkey="114" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Red Pop-Kun" vkey="81" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+            <button name="Blue Pop-Kun" vkey="84" analogtype="0" devid="" invert="false" debounce_up="0" debounce_down="0" velocity_threshold="0"/>
+        </buttons>
+    </template>
+</templates>

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "popnio-ts2ppm")(type "KiCad")(uri "${KIPRJMOD}/popnio-ts2ppm.pretty")(options "")(descr "popnio-ts2ppm project footprints (JST VL)"))
+)

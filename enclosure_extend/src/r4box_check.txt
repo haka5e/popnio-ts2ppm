@@ -1,0 +1,137 @@
+# rev 4 enclosure check (r4box_build.py)
+
+[main] tray / lid outside 162 x 106, floor top z -16.0, rim top z -2.5, lid plate z 3.5..5.5, legs 4 x 25
+ok   rim top z -2.5 is just under the board bottom z -1.6
+ok   board edge to the tray lip (top z -0.5): x 7.1, y 1.6 mm
+ok   tallest back part C_24V1 10.6 mm: bottom z -12.2, floor + leg screw head z -13.8, gap 1.6
+ok   boss H1 Ø7 (3.5, 91.3) to back part F_TOP1 12.91 mm
+ok   boss H2 Ø7 (136.5, 91.5) to back part R_OVPH1 1.74 mm
+ok   boss H3 Ø7 (3.5, 38.0) to back part R_UPD1 4.73 mm
+ok   boss H4 Ø7 (136.5, 38.0) to back part D_FW5 2.32 mm
+ok   boss H5 Ø7 (3.5, 3.5) to back part R13 15.16 mm
+ok   boss H6 Ø7 (136.5, 3.5) to back part C_232_5 12.04 mm
+ok   post Ø5 (126.0, 53.5): 0.58 mm from the nearest back part / pin
+ok   post Ø5 (135.5, 64.5): 0.71 mm from the nearest back part / pin
+ok   post Ø5 (3.5, 49.5): 0.84 mm from the nearest back part / pin
+ok   post Ø4 (75.5, 90.5): 0.68 mm from the nearest back part / pin
+ok   post Ø4 (98.0, 81.0): 0.52 mm from the nearest back part / pin
+ok   post Ø5 (131.5, 19.0): 0.68 mm from the nearest back part / pin
+ok   post Ø5 (17.0, 11.5): 0.53 mm from the nearest back part / pin
+ok   post Ø5 (43.5, 9.0): 0.55 mm from the nearest back part / pin
+ok   post Ø4 (63.0, 3.5): 0.64 mm from the nearest back part / pin
+ok   post Ø5 (79.5, 9.0): 0.55 mm from the nearest back part / pin
+ok   post Ø5 (126.0, 11.5): 0.90 mm from the nearest back part / pin
+ok   post Ø5 (100.0, 11.5): 0.85 mm from the nearest back part / pin
+ok   post Ø5 (53.5, 85.5): 0.57 mm from the nearest back part / pin
+ok   post Ø5 (14.0, 80.0): 0.50 mm from the nearest back part / pin
+ok   post Ø5 (110.5, 85.5): 0.56 mm from the nearest back part / pin
+ok   every connector end within 15 mm of a screw or post (worst J_LEDBUS1 12.3)
+ok   board screw M3x10: 8.4 into the boss, hole 12 deep ends z -13.6 (floor bottom z -19.0)
+ok   leg screw M3x10: 8.8 mm into the leg, hole 10.5 deep
+ok   leg (11.5, 23.0): screw centre to the nearest boss / post foot 3.9 (head radius 3.0)
+ok   leg (12, 23): screw head under back part FB1 (1.3 high) clear
+ok   leg (126.0, 16.0): screw centre to the nearest boss / post foot 12.3 (head radius 3.0)
+ok   leg (126, 16): screw head under back part L2 (2.9 high) clear
+ok   leg (12.5, 76.5): screw centre to the nearest boss / post foot 3.8 (head radius 3.0)
+ok   leg (12, 76): screw head under back part Q_BOOT1 (1.3 high) clear
+ok   leg (123.0, 75.5): screw centre to the nearest boss / post foot 4.0 (head radius 3.0)
+ok   leg (123, 76): screw head under back part U_232 (1.8 high) clear
+ok   lid plate bottom z 3.5 over the screw heads 2.4 + 1
+ok   J_12V1 (tb) 11.7 high: 6.2 above the lid top
+ok   J_DCIN1 (jack) 10.7 high: 5.2 above the lid top
+ok   J_LEDBUS1 (phd) 9.0 high: 3.5 above the lid top
+ok   J_M10 (xh) 7.0 high: 1.5 above the lid top
+ok   J_M11 (xh) 7.0 high: 1.5 above the lid top
+ok   J_M3 (xh) 7.0 high: 1.5 above the lid top
+ok   J_M4 (xh) 7.0 high: 1.5 above the lid top
+ok   J_M6 (xh) 7.0 high: 1.5 above the lid top
+ok   J_M7 (xh) 7.0 high: 1.5 above the lid top
+ok   J_M9 (xh) 7.0 high: 1.5 above the lid top
+ok   J_PKL1 (xh) 7.0 high: 1.5 above the lid top
+ok   J_PKR1 (xh) 7.0 high: 1.5 above the lid top
+ok   J_PWR24 (vl) 10.4 high: 4.9 above the lid top
+ok   J_SWBUS1 (phd) 9.0 high: 3.5 above the lid top
+ok   SW_MODE1 handle 3.2 above the lid top
+ok   magnet column (-6.0, -0.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, -0.5) R4.3: 1.7 mm from the board
+ok   magnet column (-6.0, 95.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, 95.5) R4.3: 1.7 mm from the board
+ok   magnet pocket Ø6.2: wall 1.90 at the corner, 1.20 around
+ok   USB plug (13.4 x 7.5 around y 66.9, z -3.2): tray slot y 59.6..74.2 from z -9.5, lid wall open up to z 1.6
+ok   jack / USB on the board <-> JACK_CUT / USB_SLOT set in the scad file
+ok   pin marks beside the push-in terminals: 6 marks for 6 terminal pins, every one on a pin of the right net
+ok   barrel plug notch y 41.7..55.7 around a Ø13 grip at y 48.7 (= the jack's centre pins y 48.69)
+ok   tray + lid 162 x 106 each: both on one P1S plate
+[main] python: 61 checks, 0 failed
+ok   [main] check_tray intersection empty
+ok   [main] check_lid intersection empty
+ok   [main] check_lid_tray intersection empty
+ok   [main] check_ctrl intersection not empty (1807541 bytes)  (control: must not be empty)
+ok   [main] check_knob intersection empty
+
+[ext] tray / lid outside 162 x 106, floor top z -14.5, rim top z -2.5, lid plate z 3.5..5.5, legs none
+ok   rim top z -2.5 is just under the board bottom z -1.6
+ok   board edge to the tray lip (top z -0.5): x 7.1, y 1.6 mm
+ok   tallest back part C_BULK1 10.6 mm: bottom z -12.2, floor z -14.5, gap 2.3
+ok   boss H1 Ø7 (3.5, 91.5) to back part F_T7 19.47 mm
+ok   boss H2 Ø7 (136.5, 91.5) to back part C_INP1 18.71 mm
+ok   boss H3 Ø6 (3.5, 12.0) to back part R_W1 0.89 mm
+ok   boss H4 Ø6 (136.5, 12.0) to back part U_W9 0.88 mm
+ok   boss H5 Ø7 (60.0, 22.0) to back part C_5VO1 3.23 mm
+ok   boss H6 Ø7 (48.0, 91.5) to back part R_PD0 9.96 mm
+ok   post Ø5 (19.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (37.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (52.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (67.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (82.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (97.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (112.5, 7.5): 0.79 mm from the nearest back part / pin
+ok   post Ø5 (136.0, 7.5): 0.85 mm from the nearest back part / pin
+ok   post Ø5 (67.0, 79.5): 0.56 mm from the nearest back part / pin
+ok   post Ø5 (56.0, 90.5): 0.92 mm from the nearest back part / pin
+ok   post Ø5 (82.0, 90.5): 0.92 mm from the nearest back part / pin
+ok   post Ø5 (15.0, 28.0): 0.76 mm from the nearest back part / pin
+ok   post Ø5 (10.0, 38.0): 0.75 mm from the nearest back part / pin
+ok   post Ø5 (134.5, 36.5): 0.65 mm from the nearest back part / pin
+ok   post Ø5 (102.0, 90.5): 0.92 mm from the nearest back part / pin
+ok   post Ø5 (10.0, 55.0): 0.75 mm from the nearest back part / pin
+ok   post Ø5 (134.5, 53.5): 0.65 mm from the nearest back part / pin
+ok   post Ø5 (10.0, 72.0): 0.75 mm from the nearest back part / pin
+ok   post Ø5 (134.5, 70.5): 0.65 mm from the nearest back part / pin
+ok   post Ø5 (10.5, 89.5): 0.75 mm from the nearest back part / pin
+ok   every connector end within 15 mm of a screw or post (worst J_BUS1 11.1)
+ok   board screw M3x10: 8.4 into the boss, hole 12 deep ends z -13.6 (floor bottom z -17.5)
+ok   lid plate bottom z 3.5 over the screw heads 2.4 + 1
+ok   J_B1 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B2 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B3 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B4 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B5 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B6 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B7 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B8 (ph) 6.0 high: 0.5 above the lid top
+ok   J_B9 (ph) 6.0 high: 0.5 above the lid top
+ok   J_BUS1 (phd) 9.0 high: 3.5 above the lid top
+ok   J_PKL1 (tb) 11.7 high: 6.2 above the lid top
+ok   J_PKR1 (tb) 11.7 high: 6.2 above the lid top
+ok   J_SWOUT1 (phd) 9.0 high: 3.5 above the lid top
+ok   J_T3 (tb) 11.7 high: 6.2 above the lid top
+ok   J_T4 (tb) 11.7 high: 6.2 above the lid top
+ok   J_T5 (tb) 11.7 high: 6.2 above the lid top
+ok   J_T6 (tb) 11.7 high: 6.2 above the lid top
+ok   J_T7 (tb) 11.7 high: 6.2 above the lid top
+ok   magnet column (-6.0, -0.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, -0.5) R4.3: 1.7 mm from the board
+ok   magnet column (-6.0, 95.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, 95.5) R4.3: 1.7 mm from the board
+ok   magnet pocket Ø6.2: wall 1.90 at the corner, 1.20 around
+ok   jack / USB on the board <-> JACK_CUT / USB_SLOT set in the scad file
+ok   pin marks beside the push-in terminals: 32 marks for 32 terminal pins, every one on a pin of the right net
+ok   tray + lid 162 x 106 each: both on one P1S plate
+[ext] python: 58 checks, 0 failed
+ok   [ext] check_tray intersection empty
+ok   [ext] check_lid intersection empty
+ok   [ext] check_lid_tray intersection empty
+ok   [ext] check_ctrl intersection not empty (2332277 bytes)  (control: must not be empty)  WARNING: Object may not be a valid 2-manifold and may need repair! | EXPORT-WARNING: Exported object may not be a valid 2-manifold and may need repair
+
+failed in total: 0

@@ -1,0 +1,212 @@
+﻿Ref,Value,Footprint,LCSC,Tier,Note,Placed
+C_5VI1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_5VO1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_5VO2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BOOTA1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BOOTB1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BULK1,100u/50V,CP_Elec_8x10.5,C3352,extended,high. Honor RVT1H101M0810 100µF 50V 8×10.2 → CP_Elec_8x10.5,yes
+C_COMPA1,2.2n,C_0603_1608Metric,C16033,extended,10-03 확인: C1594 는 150pF 라 틀림 → Samsung CL10B222KB8NNNC 2.2nF 50V X7R,yes
+C_COMPA2,47p,C_0603_1608Metric,C1671,basic,high. Samsung CL10C470JB8NNNC,yes
+C_COMPB1,2.2n,C_0603_1608Metric,C16033,extended,10-03 확인: C1594 는 150pF 라 틀림 → Samsung CL10B222KB8NNNC 2.2nF 50V X7R,yes
+C_COMPB2,47p,C_0603_1608Metric,C1671,basic,high. Samsung CL10C470JB8NNNC,yes
+C_EN1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_H1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_H2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_H3,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_H4,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_INA0,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_INA1,10u/50V,C_1206_3216Metric,C13585,basic,high. Samsung CL31A106KBHNNNE 10µF 50V X5R 1206 (4.7µF/50V C51205 는 extended),yes
+C_INA2,10u/50V,C_1206_3216Metric,C13585,basic,high. Samsung CL31A106KBHNNNE 10µF 50V X5R 1206 (4.7µF/50V C51205 는 extended),yes
+C_INB0,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_INB1,10u/50V,C_1206_3216Metric,C13585,basic,high. Samsung CL31A106KBHNNNE 10µF 50V X5R 1206 (4.7µF/50V C51205 는 extended),yes
+C_INB2,10u/50V,C_1206_3216Metric,C13585,basic,high. Samsung CL31A106KBHNNNE 10µF 50V X5R 1206 (4.7µF/50V C51205 는 extended),yes
+C_ING1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_ING2,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_INP1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_OA1,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_OA2,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_OA3,100u/25V,CP_Elec_6.3x7.7,C3338,extended,high. Honor RVT1E101M0607 100µF 25V 6.3×7.7,yes
+C_OB1,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_OB2,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_OB3,100u/25V,CP_Elec_6.3x7.7,C3338,extended,high. Honor RVT1E101M0607 100µF 25V 6.3×7.7,yes
+C_OPA1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_OPB1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_OVRA1,100p,C_0603_1608Metric,C14858,basic,11-21: Samsung CL10C101JB8NNNC 100pF 50V C0G,yes
+C_OVRB1,100p,C_0603_1608Metric,C14858,basic,11-21: Samsung CL10C101JB8NNNC 100pF 50V C0G,yes
+C_W1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W2,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W3,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W4,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W5,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W6,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W7,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W8,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_W9,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+DZ_5V1,BZT52C6V2,D_SOD-123,C397931,extended,"11-22: Diodes BZT52C6V2-7-F SOD-123 5.8-6.6 V 370 mW, 재고 1.2만. 대안 C173405 (MDD)",yes
+DZ_ING1,BZT52C15,D_SOD-123,C19077412,preferred,11-20 jlcsearch: BZT52C15 SOD-123 15V 350mW (R+O) (12 V 과전압 기준 / 게이트 클램프),yes
+DZ_OVGA1,BZT52C15,D_SOD-123,C19077412,preferred,11-20 jlcsearch: BZT52C15 SOD-123 15V 350mW (R+O) (12 V 과전압 기준 / 게이트 클램프),yes
+DZ_OVGB1,BZT52C15,D_SOD-123,C19077412,preferred,11-20 jlcsearch: BZT52C15 SOD-123 15V 350mW (R+O) (12 V 과전압 기준 / 게이트 클램프),yes
+D_5V1,BAV70,SOT-23,C68978,basic,"11-22: CJ BAV70 SOT-23 common cathode pair (1 A, 2 A, 3 K), 재고 54만",yes
+D_CATA1,SS56B,D_SMB,C18199180,preferred,11-20 jlcsearch: SS56B SMB 5A 60V (입력 OR · 12 V 벅 캐치 다이오드: SMA 는 1.5 W 에서 너무 뜨거움),yes
+D_CATB1,SS56B,D_SMB,C18199180,preferred,11-20 jlcsearch: SS56B SMB 5A 60V (입력 OR · 12 V 벅 캐치 다이오드: SMA 는 1.5 W 에서 너무 뜨거움),yes
+D_CL1,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_CL2,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_CL3,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_CL4,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_CL5,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_CL6,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_CL7,BAT54S,SOT-23,C47546,extended,"11-22: Nexperia BAT54S,215 SOT-23 series pair 30 V 200 mA (1 A, 2 K, 3 common), 재고 43만",yes
+D_FWA1,SS34,D_SMA,C8678,basic,11-20 jlcsearch: SS34 SMA 3A 40V (12 V / M10 차단 뒤 역전압 클램프),yes
+D_FWB1,SS34,D_SMA,C8678,basic,11-20 jlcsearch: SS34 SMA 3A 40V (12 V / M10 차단 뒤 역전압 클램프),yes
+D_PA1,green,LED_0805_2012Metric,C2297,basic,"11-22: KENTO KT-0805G green 0805, 재고 300만 (no basic green 0603 ; C72043 재고 0)",yes
+D_PB1,green,LED_0805_2012Metric,C2297,basic,"11-22: KENTO KT-0805G green 0805, 재고 300만 (no basic green 0603 ; C72043 재고 0)",yes
+D_TVSA1,SMBJ15A,D_SMB,C435932,extended,10-03 확인: C1980355 품절 → Vishay SMBJ15A-E3/52 (재고 ~2.6k). 대안 C135046(Diodes),yes
+D_TVSB1,SMBJ15A,D_SMB,C435932,extended,10-03 확인: C1980355 품절 → Vishay SMBJ15A-E3/52 (재고 ~2.6k). 대안 C135046(Diodes),yes
+D_TVSI1,SMBJ33A,D_SMB,C435842,extended,10-03 확인: C2446123 품절 → Vishay SMBJ33A-E3/52 (재고 ~5.8k). 대안 C78419(Brightking),yes
+F_BTN1,PTC 0.75A,Fuse_1812_4532Metric,C19078723,extended,"11-22: LUTE 1812L075/33GR 1812, hold 0.75 A, trip 1.5 A, 33 V, 재고 5.7만 (extend pcb: nine button lamps)",yes
+F_IN1,PTC 3A/30V,Fuse_2920_7451Metric,C19108405,extended,"10-28 최종점검: TECHFUSE SMD300L-30V 2920, Ih 3A It 6A Vmax 30V Imax 40A (이전 Littelfuse 2920L330/24MR C720183 은 Vmax 24V = 공급 전압이라 여유 0). 재고는 주문 화면에서",yes
+F_PKL1,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+F_PKR1,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+F_T3,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+F_T4,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+F_T5,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+F_T6,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+F_T7,PTC 1.5A,Fuse_1812_4532Metric,C18198333,extended,"11-22: LUTE 1812L150/33GR 1812, hold 1.5 A, trip 3.0 A, 33 V, 0.04-0.16 ohm, 재고 13만 (extend pcb: each strip terminal)",yes
+H1,M3,MountingHole_3.2mm_M3,,,,no
+H2,M3,MountingHole_3.2mm_M3,,,,no
+H3,M3,MountingHole_3.2mm_M3,,,,no
+H4,M3,MountingHole_3.2mm_M3,,,,no
+H5,M3,MountingHole_3.2mm_M3,,,,no
+H6,M3,MountingHole_3.2mm_M3,,,,no
+J_B1,B1,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B2,B2,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B3,B3,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B4,B4,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B5,B5,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B6,B6,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B7,B7,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B8,B8,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_B9,B9,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,extended,"11-22: JST B6B-PH-K-S(LF)(SN) PH 2.0 6P top entry, 재고 7만. EasyEDA footprint = KiCad JST_PH_B6B-PH-K turned 180",yes
+J_BUS1,LED BUS,JST_PHD_B20B-PHDSS_2x10_P2.00mm_Vertical,C158017,extended,"11-20: JST B20B-PHDSS-B(LF)(SN) 2x10 2 mm 상단 진입, 재고 ~7.8k. 대안 C471521 (B20B-PHDSS)",yes
+J_PKL1,D1 PK L,TerminalBlock_Degson_DG250-3.5-06P_1x06_P3.50mm_45Degree,C475158,extended,"10-28 최종점검: Cixi Kefa KF250-3.5-6P-**1** 푸시인 단자대 6P 3.5mm 5A 22–18AWG 피복 8–9mm. EasyEDA 풋프린트로 확인: -1 은 홀수 핀이 뒷줄(2.2) = KiCad Degson DG250 패턴과 같음. -2 (C475167) 는 거울상이라 홀에 안 들어감 — 쓰지 말 것. JLC: Extended, 웨이브, Economic/Standard 가능. 재고는 주문 화면에서",yes
+J_PKR1,D2 PK R,TerminalBlock_Degson_DG250-3.5-06P_1x06_P3.50mm_45Degree,C475158,extended,"10-28 최종점검: Cixi Kefa KF250-3.5-6P-**1** 푸시인 단자대 6P 3.5mm 5A 22–18AWG 피복 8–9mm. EasyEDA 풋프린트로 확인: -1 은 홀수 핀이 뒷줄(2.2) = KiCad Degson DG250 패턴과 같음. -2 (C475167) 는 거울상이라 홀에 안 들어감 — 쓰지 말 것. JLC: Extended, 웨이브, Economic/Standard 가능. 재고는 주문 화면에서",yes
+J_SWOUT1,SW BUS,JST_PHD_B12B-PHDSS_2x06_P2.00mm_Vertical,C158030,extended,"11-20: JST B12B-PHDSS-B(LF)(SN) 2x6, 재고 ~6.1k. 대안 C265113 (B12B-PHDSS)",yes
+J_T3,D3 TOP,TerminalBlock_Degson_DG250-3.5-04P_1x04_P3.50mm_45Degree,C475156,extended,"11-22: Cixi Kefa KF250-3.5-4P-1 push-in 4P 3.5 mm (same pattern as the 6P C475158 shortened = KiCad DG250-3.5-04P, 0 deg), 재고 3.3k. -2 (C475165) is another variant: do not use",yes
+J_T4,D4 SPK,TerminalBlock_Degson_DG250-3.5-04P_1x04_P3.50mm_45Degree,C475156,extended,"11-22: Cixi Kefa KF250-3.5-4P-1 push-in 4P 3.5 mm (same pattern as the 6P C475158 shortened = KiCad DG250-3.5-04P, 0 deg), 재고 3.3k. -2 (C475165) is another variant: do not use",yes
+J_T5,D5 MON,TerminalBlock_Degson_DG250-3.5-04P_1x04_P3.50mm_45Degree,C475156,extended,"11-22: Cixi Kefa KF250-3.5-4P-1 push-in 4P 3.5 mm (same pattern as the 6P C475158 shortened = KiCad DG250-3.5-04P, 0 deg), 재고 3.3k. -2 (C475165) is another variant: do not use",yes
+J_T6,D6 PANEL,TerminalBlock_Degson_DG250-3.5-04P_1x04_P3.50mm_45Degree,C475156,extended,"11-22: Cixi Kefa KF250-3.5-4P-1 push-in 4P 3.5 mm (same pattern as the 6P C475158 shortened = KiCad DG250-3.5-04P, 0 deg), 재고 3.3k. -2 (C475165) is another variant: do not use",yes
+J_T7,D7 CAB,TerminalBlock_Degson_DG250-3.5-04P_1x04_P3.50mm_45Degree,C475156,extended,"11-22: Cixi Kefa KF250-3.5-4P-1 push-in 4P 3.5 mm (same pattern as the 6P C475158 shortened = KiCad DG250-3.5-04P, 0 deg), 재고 3.3k. -2 (C475165) is another variant: do not use",yes
+L_A1,10uH/5A,L_Sunlord_MWSA1004S,C408487,extended,high. Sunlord MWSA1004S-100MT 10µH Isat 8.5A Irms 7.8A 30mΩ 11×10mm. 8×8 SWPA8040S100MT C37429 는 3.3A 라 미달,yes
+L_B1,10uH/5A,L_Sunlord_MWSA1004S,C408487,extended,high. Sunlord MWSA1004S-100MT 10µH Isat 8.5A Irms 7.8A 30mΩ 11×10mm. 8×8 SWPA8040S100MT C37429 는 3.3A 라 미달,yes
+Q_EN1,MMBT3904,SOT-23,C20526,basic,"11-21: JSCJ MMBT3904 NPN SOT-23 40V (JLC symbol: 1 B, 2 E, 3 C). Pulls the 12 V switch gate low",yes
+Q_ENA1,MMBT3904,SOT-23,C20526,basic,"11-21: JSCJ MMBT3904 NPN SOT-23 40V (JLC symbol: 1 B, 2 E, 3 C). Pulls the 12 V switch gate low",yes
+Q_ENB1,MMBT3904,SOT-23,C20526,basic,"11-21: JSCJ MMBT3904 NPN SOT-23 40V (JLC symbol: 1 B, 2 E, 3 C). Pulls the 12 V switch gate low",yes
+Q_IN1,AOD409,TO-252-2,C36220,extended,"11-22: AOS AOD409 TO-252, -60 V, 40 mOhm max at -10 V, Vgs +-20 V (1 G, 3 S, tab D), 재고 26만. extend pcb input soft start",yes
+Q_OVNA1,MMBT3904,SOT-23,C20526,basic,"11-21: JSCJ MMBT3904 NPN SOT-23 40V (JLC symbol: 1 B, 2 E, 3 C). Pulls the 12 V switch gate low",yes
+Q_OVNB1,MMBT3904,SOT-23,C20526,basic,"11-21: JSCJ MMBT3904 NPN SOT-23 40V (JLC symbol: 1 B, 2 E, 3 C). Pulls the 12 V switch gate low",yes
+Q_OVPA1,MMBT5401,SOT-23,C8326,basic,11-20 jlcsearch: MMBT5401 PNP SOT-23 150V 600mA (M10 과전압 감시),yes
+Q_OVPB1,MMBT5401,SOT-23,C8326,basic,11-20 jlcsearch: MMBT5401 PNP SOT-23 150V 600mA (M10 과전압 감시),yes
+Q_SWA1,AO4406A,SOIC-8_3.9x4.9mm_P1.27mm,C2944312,extended,"11-21: UMW AO4406A N-MOSFET SOP-8 30V 12A 10mOhm@10V (JLC symbol: 1-3 S, 4 G, 5-8 D). 12 V cut-off switch, gate fed from 24 V",yes
+Q_SWB1,AO4406A,SOIC-8_3.9x4.9mm_P1.27mm,C2944312,extended,"11-21: UMW AO4406A N-MOSFET SOP-8 30V 12A 10mOhm@10V (JLC symbol: 1-3 S, 4 G, 5-8 D). 12 V cut-off switch, gate fed from 24 V",yes
+R_BLA1,2.2k,R_0603_1608Metric,C4190,basic,11-20 jlcsearch: UNI-ROYAL 0603WAF2201T5E 2.2k 1% (M10 차단 TL431 베이스 저항),yes
+R_BLB1,2.2k,R_0603_1608Metric,C4190,basic,11-20 jlcsearch: UNI-ROYAL 0603WAF2201T5E 2.2k 1% (M10 차단 TL431 베이스 저항),yes
+R_BLD1,22k,R_0603_1608Metric,C31850,basic,11-21: 0603WAF2202T5E 22k 1%,yes
+R_BLD2,22k,R_0603_1608Metric,C31850,basic,11-21: 0603WAF2202T5E 22k 1%,yes
+R_COMPA1,20k,R_0603_1608Metric,C4184,basic,high. 20k 1%,yes
+R_COMPB1,20k,R_0603_1608Metric,C4184,basic,high. 20k 1%,yes
+R_ENB1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_ENBE1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_ENPD1,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_ENQA1,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_ENQB1,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_ENS1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_ENX1,220k,R_0603_1608Metric,C22961,basic,11-20 jlcsearch: 0603WAF2203T5E 220k 1% (M10 차단 히스테리시스),yes
+R_FBA1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_FBA2,3.6k,R_0603_1608Metric,C22980,basic,10-03 값 확인(UNI-ROYAL 0603WAF3601T5E 3.6k 1%). ※ C22979 는 3.3Ω. basic 아니면 3.3k C22978 / 3.9k C23018 (12V 출력이 11.9/12.5V 로 바뀜),yes
+R_FBB1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_FBB2,3.6k,R_0603_1608Metric,C22980,basic,10-03 값 확인(UNI-ROYAL 0603WAF3601T5E 3.6k 1%). ※ C22979 는 3.3Ω. basic 아니면 3.3k C22978 / 3.9k C23018 (12V 출력이 11.9/12.5V 로 바뀜),yes
+R_ING1,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_ING2,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_LGA1,10,R_0603_1608Metric,C22859,basic,11-22: 0603WAF100JT5E 10R 1% (extend pcb: thin feed of the 5 V regulator / rail LED from each 12 V rail),yes
+R_LGB1,10,R_0603_1608Metric,C22859,basic,11-22: 0603WAF100JT5E 10R 1% (extend pcb: thin feed of the 5 V regulator / rail LED from each 12 V rail),yes
+R_O0,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_O1,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_O2,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_O3,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_O4,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_O5,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_O6,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_O7,330,R_2512_6332Metric,C19866,extended,"11-22: UNI-ROYAL 25121WJ0331T4E 330R 5% 2512 1 W, 재고 8.6만 (extend pcb strip data series: survives 12 V on the data hole)",yes
+R_OVBEA1,470,R_0603_1608Metric,C23179,basic,11-20: UNI-ROYAL 0603WAF4700T5E 470Ω 1% (main pcb 과전압 감시 바이어스),yes
+R_OVBEB1,470,R_0603_1608Metric,C23179,basic,11-20: UNI-ROYAL 0603WAF4700T5E 470Ω 1% (main pcb 과전압 감시 바이어스),yes
+R_OVDA1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVDB1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVGA1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_OVGB1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_OVHA1,2.2M,R_0603_1608Metric,C22938,preferred,"11-22: 0603WAF2204T5E 2.2M 1%, 재고 16만 (extend pcb cut-off hysteresis)",yes
+R_OVHB1,2.2M,R_0603_1608Metric,C22938,preferred,"11-22: 0603WAF2204T5E 2.2M 1%, 재고 16만 (extend pcb cut-off hysteresis)",yes
+R_OVKA1,6.8k,R_0603_1608Metric,C23212,basic,11-21 jlcsearch: 0603WAF6801T5E 6.8k 1%,yes
+R_OVKB1,6.8k,R_0603_1608Metric,C23212,basic,11-21 jlcsearch: 0603WAF6801T5E 6.8k 1%,yes
+R_OVNA1,22k,R_0603_1608Metric,C31850,basic,11-21: 0603WAF2202T5E 22k 1%,yes
+R_OVNA2,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVNB1,22k,R_0603_1608Metric,C31850,basic,11-21: 0603WAF2202T5E 22k 1%,yes
+R_OVNB2,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVTA1,41.2k,R_0603_1608Metric,C23166,extended,"11-22: 0603WAF4122T5E 41.2k 1%, 재고 17만 (extend pcb 12 V cut-off divider top: trip ~12.8 V)",yes
+R_OVTB1,41.2k,R_0603_1608Metric,C23166,extended,"11-22: 0603WAF4122T5E 41.2k 1%, 재고 17만 (extend pcb 12 V cut-off divider top: trip ~12.8 V)",yes
+R_OVXA1,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R_OVXB1,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R_PA1,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_PB1,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_PD0,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD1,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD2,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD3,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD4,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD5,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD6,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_PD7,100k,R_0603_1608Metric,C25803,basic,11-22: 0603WAF1003T5E 100k 1%,yes
+R_RTA1,240k,R_0603_1608Metric,C4197,preferred,10-03 값 확인(UNI-ROYAL 0603WAF2403T5E 240k 1%). ※ C22974 는 29.4k. basic 아니면 220k C22961 (fsw≈435kHz) / 270k C22966 (≈360kHz),yes
+R_RTB1,240k,R_0603_1608Metric,C4197,preferred,10-03 값 확인(UNI-ROYAL 0603WAF2403T5E 240k 1%). ※ C22974 는 29.4k. basic 아니면 220k C22961 (fsw≈435kHz) / 270k C22966 (≈360kHz),yes
+R_S0,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S1,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S2,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S3,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S4,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S5,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S6,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_S7,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_SNSA1,0,R_0603_1608Metric,C21189,basic,high. UNI-ROYAL 0603WAF0000T5E,yes
+R_SNSB1,0,R_0603_1608Metric,C21189,basic,high. UNI-ROYAL 0603WAF0000T5E,yes
+R_UVA1,470k,R_0603_1608Metric,C23178,basic,10-28 확인: UNI-ROYAL 0603WAF4703T5E 470k 1% Basic (※ C23179 는 470Ω),yes
+R_UVA2,39k,R_0603_1608Metric,C23153,basic,11-20 jlcsearch: 0603WAF3902T5E 39k 1% (12 V 벅 UVLO 아래),yes
+R_UVB1,470k,R_0603_1608Metric,C23178,basic,10-28 확인: UNI-ROYAL 0603WAF4703T5E 470k 1% Basic (※ C23179 는 470Ω),yes
+R_UVB2,39k,R_0603_1608Metric,C23153,basic,11-20 jlcsearch: 0603WAF3902T5E 39k 1% (12 V 벅 UVLO 아래),yes
+R_W1,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W2,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W3,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W4,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W5,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W6,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W7,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W8,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_W9,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+TP1,TP 12VA,TestPoint_THTPad_D2.0mm_Drill1.0mm,,,,no
+TP2,TP 12VB,TestPoint_THTPad_D2.0mm_Drill1.0mm,,,,no
+U_5V1,78L05,SOT-89-3,C2079,extended,"11-22: JSCJ CJ78L05 SOT-89-3L, 1 OUT 2 GND 3 IN (datasheet), Vi max 30 V, 재고 13.6만",yes
+U_BKA1,TPS54560DDA,Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm,C31966,extended,high. TI TPS54560DDAR HSOP-8 PowerPAD. B 버전 TPS54560BDDAR = C1850354. 재고는 JLC 429 로 못 읽음,yes
+U_BKB1,TPS54560DDA,Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm,C31966,extended,high. TI TPS54560DDAR HSOP-8 PowerPAD. B 버전 TPS54560BDDAR = C1850354. 재고는 JLC 429 로 못 읽음,yes
+U_H1,74HCT14,SOIC-14_3.9x8.7mm_P1.27mm,C6769,extended,"11-22: TI SN74HCT14DR SOIC-14, 재고 5.1만 (extend pcb data buffers: TTL-level Schmitt inputs ; the bus high level can be as low as 3.8 V). 대안 C5967 (Nexperia 74HCT14D)",yes
+U_H2,74HCT14,SOIC-14_3.9x8.7mm_P1.27mm,C6769,extended,"11-22: TI SN74HCT14DR SOIC-14, 재고 5.1만 (extend pcb data buffers: TTL-level Schmitt inputs ; the bus high level can be as low as 3.8 V). 대안 C5967 (Nexperia 74HCT14D)",yes
+U_H3,74HCT14,SOIC-14_3.9x8.7mm_P1.27mm,C6769,extended,"11-22: TI SN74HCT14DR SOIC-14, 재고 5.1만 (extend pcb data buffers: TTL-level Schmitt inputs ; the bus high level can be as low as 3.8 V). 대안 C5967 (Nexperia 74HCT14D)",yes
+U_H4,74HCT14,SOIC-14_3.9x8.7mm_P1.27mm,C6769,extended,"11-22: TI SN74HCT14DR SOIC-14, 재고 5.1만 (extend pcb data buffers: TTL-level Schmitt inputs ; the bus high level can be as low as 3.8 V). 대안 C5967 (Nexperia 74HCT14D)",yes
+U_OVA1,CJ431,SOT-23,C3113,basic,"JSCJ CJ431 SOT-23 2.5 V shunt reference, 0.5 %. PIN ORDER 1 = REF, 2 = CATHODE, 3 = ANODE (datasheet picture, JLC symbol) = KiCad TL432DBZ, NOT the TI TL431DBZ order. The CD431 (C77811) has the TI order",yes
+U_OVB1,CJ431,SOT-23,C3113,basic,"JSCJ CJ431 SOT-23 2.5 V shunt reference, 0.5 %. PIN ORDER 1 = REF, 2 = CATHODE, 3 = ANODE (datasheet picture, JLC symbol) = KiCad TL432DBZ, NOT the TI TL431DBZ order. The CD431 (C77811) has the TI order",yes
+U_W1,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W2,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W3,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W4,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W5,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W6,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W7,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W8,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes
+U_W9,WS2811,SOIC-8_3.9x4.9mm_P1.27mm,C114581,extended,"11-22: Worldsemi WS2811 SOP-8 (datasheet V2.2, 2024-08): 1 OUTR 2 OUTG 3 OUTB 4 GND 5 DO 6 DIN 7 NC 8 VDD, outputs 20 V 16 mA (14-18), VDD 5 V via 150R + 1 uF, T1H 0.58-1.0 us (same window as WS2815), 재고 12만. extend pcb button drivers",yes

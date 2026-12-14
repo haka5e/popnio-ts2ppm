@@ -1,0 +1,276 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --table: #d9d7d2;
+  --paper: #ffffff;
+  --ink: #1b1b1b;
+  --ink-2: #555555;
+  --rule: #cfcfcf;
+  --tint: #f1f1f1;
+  --no: #1b1b1b;
+  --shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.08);
+  --num: "Archivo", "Arial Black", system-ui, sans-serif;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --table: #2a2a2c; --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); color-scheme: dark; }
+}
+:root[data-theme="dark"] { --table: #2a2a2c; --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--table); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; overflow-x: hidden; }
+.book { max-width: 920px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 28px; }
+
+/* one sheet = one side of paper (the paper stays white in a dark theme: the line art has a white ground) */
+.sheet { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); padding: 36px 40px 34px; position: relative; display: flex; flex-direction: column; gap: 22px; }
+.sheet > .pg { position: absolute; bottom: 12px; right: 18px; font: 500 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sheet h2 { margin: 0; font: 800 13px var(--num); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.sheet h2 b { color: var(--ink); font-family: var(--body); letter-spacing: 0; text-transform: none; font-size: 17px; margin-left: 8px; }
+img { max-width: 100%; height: auto; display: block; }
+p { margin: 0; max-width: 66ch; }
+code { font: 500 .92em var(--mono); overflow-wrap: anywhere; }
+.note { font-size: 12.5px; color: var(--ink-2); }
+
+/* cover */
+.cover { padding: 48px 40px 36px; gap: 18px; }
+.cover .brand { font: 900 clamp(48px, 11vw, 104px)/.9 var(--num); letter-spacing: -.02em; margin: 0; }
+.cover .sub { font: 500 15px var(--body); color: var(--ink-2); display: flex; gap: 18px; flex-wrap: wrap; }
+.cover .sub span { font-family: var(--mono); font-size: 13px; }
+.cover .art { margin-block: 12px; }
+.cover .meta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; }
+.cover .meta div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.cover .meta svg { width: 34px; height: 34px; }
+
+/* contents */
+.toc { columns: 2; column-gap: 34px; margin: 0; padding: 0; list-style: none; }
+.toc li { display: flex; gap: 10px; align-items: baseline; break-inside: avoid; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 13.5px; }
+.toc li .tn { font: 800 13px var(--num); min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.toc li .ts { flex: 1; }
+.toc li .tg { font: 500 11px var(--mono); color: var(--ink-2); }
+.toc li a { color: inherit; text-decoration: none; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; font-size: 12.5px; }
+.legend div { display: flex; gap: 8px; align-items: center; }
+.legend svg { width: 26px; height: 26px; flex: none; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 34px; }
+.steps.one { grid-template-columns: minmax(0, 1fr); }
+.step { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 12px; align-content: start; min-width: 0; }
+.step .n { font: 900 54px/0.85 var(--num); font-variant-numeric: tabular-nums; grid-row: 1 / span 1; }
+.step .need { display: flex; flex-wrap: wrap; gap: 8px; align-self: center; min-width: 0; }
+.step .art { grid-column: 1 / -1; display: flex; justify-content: center; min-width: 0; }
+.step .art img { max-height: 380px; width: auto; }
+.step .cap { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink); min-width: 0; }
+.step .cap b { font-weight: 700; }
+.step .cap ol, .step .cap ul { margin: 6px 0 0; padding-left: 20px; }
+.step .cap li { margin: 2px 0; }
+.step.wide { grid-column: 1 / -1; }
+
+/* count badge: icon + xN */
+.qty { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px 3px 5px; background: var(--paper); white-space: nowrap; }
+.qty svg { width: 30px; height: 30px; }
+.qty em { font: 800 15px var(--num); font-style: normal; font-variant-numeric: tabular-nums; }
+.qty small { font-size: 11px; color: var(--ink-2); }
+
+/* do / do not */
+.dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+.dd { border: 1.5px solid var(--ink); padding: 14px 12px 10px; display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; }
+.dd .mark { position: absolute; top: -13px; left: 10px; width: 26px; height: 26px; background: var(--paper); }
+.dd svg.pic { width: 100%; height: 120px; }
+.dd img { margin: 0 auto; max-height: 170px; width: auto; }
+.dd p { font-size: 12.5px; }
+
+/* parts */
+.inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.inv > div { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 10px 10px 8px; display: grid; grid-template-rows: 78px auto auto; gap: 4px; position: relative; }
+.inv .pic { display: flex; align-items: center; justify-content: center; }
+.inv .pic svg { width: 66px; height: 66px; }
+.inv .pic img { max-height: 76px; width: auto; }
+.inv .c { font: 800 20px var(--num); font-variant-numeric: tabular-nums; }
+.inv .l { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+.inv .l code { font: 500 11px var(--mono); color: var(--ink); }
+.inv .st { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; }
+.inv .buy { background: var(--tint); }
+
+.prints { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.prints > div { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 12px; display: grid; grid-template-rows: 210px auto auto auto; gap: 4px; }
+.prints .pic { display: flex; align-items: center; justify-content: center; }
+.prints .pic img { max-height: 206px; width: auto; }
+.prints .c { font: 800 22px var(--num); }
+.prints .f { font: 500 12px var(--mono); word-break: break-all; }
+.prints .l { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 18px 24px; }
+.tools div { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; text-align: center; font-size: 12px; line-height: 1.35; }
+.tools svg { width: 64px; height: 64px; }
+.tools small { color: var(--ink-2); }
+
+.rule-box { border: 1.5px solid var(--ink); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
+.rule-box svg { width: 40px; height: 40px; flex: none; }
+.rule-box p { font-size: 13.5px; }
+.rule-box.warn { border-width: 2.5px; }
+
+.wire { width: 100%; height: auto; }
+.wire text { font-family: var(--body); font-size: 12px; fill: var(--ink); }
+.wire .m { font-family: var(--mono); font-size: 11px; }
+.wire .s { font-size: 10px; fill: var(--ink-2); }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th { text-align: left; font: 800 11px var(--num); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding: 4px 6px; }
+.tbl td { border-bottom: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; }
+.tbl td.p { font: 800 14px var(--num); width: 2.4em; font-variant-numeric: tabular-nums; }
+.tbl td code { font-size: 11.5px; white-space: nowrap; }
+.tbl tr.gnd td { color: var(--ink-2); }
+.tbl tr.pwr td code { font-weight: 700; }
+.tbl tr.nc td { color: #9a9a9a; }
+.tbl .sw { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--ink); vertical-align: -1px; margin-right: 5px; }
+.tblwrap { overflow-x: auto; max-width: 100%; }
+.chk { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink); vertical-align: -2px; }
+
+/* marks over a board picture */
+.ov { position: relative; display: inline-block; max-width: 100%; }
+.ov img { max-height: none !important; width: 100% !important; }
+.ov .mk { position: absolute; transform: translate(-50%, -50%); min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--paper); border: 1.6px solid var(--ink); font: 800 11px/17px var(--num); text-align: center; white-space: nowrap; }
+.ov .mk.b { background: var(--ink); color: var(--paper); }
+.ov .mk.t { border-radius: 3px; font: 700 10.5px/16px var(--body); height: 18px; }
+.ov .dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); transform: translate(-50%, -50%); }
+.ov .bx { position: absolute; border: 2px dashed var(--ink); }
+.ov .bx.s { border-style: solid; }
+.ov .edge { position: absolute; font: 700 11px var(--body); color: var(--ink-2); white-space: nowrap; transform: translate(-50%, -50%); background: var(--paper); padding: 0 4px; }
+.cap .key { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 3px 16px; margin-top: 6px; font-size: 12.5px; }
+.cap .key span b { font-family: var(--num); display: inline-block; min-width: 2.8em; }
+
+.foot { color: var(--ink-2); font-size: 12px; text-align: center; }
+.foot code { font-family: var(--mono); }
+
+@media (max-width: 720px) {
+  .sheet { padding: 26px 16px 34px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .dodont { grid-template-columns: minmax(0, 1fr); }
+  .step .n { font-size: 44px; }
+  .toc { columns: 1; }
+  .ov .mk { min-width: 15px; height: 15px; font-size: 8.5px; line-height: 12px; padding: 0 2px; border-width: 1.2px; }
+  .ov .mk.t { font-size: 8px; line-height: 12px; height: 14px; }
+  .ov .edge { font-size: 9px; }
+  .tbl { font-size: 11.5px; }
+}
+@media print {
+  @page { size: 210mm 297mm; margin: 0; }
+  html, body { background: #fff; }
+  .book { max-width: none; padding: 0; gap: 0; }
+  .sheet { box-shadow: none; break-after: page; break-inside: avoid; overflow: hidden; }
+  .sheet:last-of-type { break-after: auto; }
+  .foot { display: none; }
+}
+body.pdf { background: #fff; }
+body.pdf .book { max-width: none; padding: 0; gap: 0; }
+body.pdf .sheet { box-shadow: none; overflow: hidden; }
+
+/* additions for the rev.4 manual */
+.cover .brand span { font-size: .42em; vertical-align: top; letter-spacing: 0; }
+.uv { display: inline-block; font: 700 .86em var(--body); border: 1.4px solid var(--ink); border-radius: 3px; padding: 0 4px; margin-right: 2px; white-space: nowrap; background: var(--tint); }
+.mdp { max-width: none; font-size: 13.5px; }
+.mdp.note { font-size: 12.5px; color: var(--ink-2); }
+.mdl { margin: 0; padding-left: 20px; font-size: 13.5px; }
+.mdl li { margin: 3px 0; }
+.rule-box > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rule-box .mdp, .rule-box .mdl { font-size: 13px; }
+.sec { display: flex; flex-direction: column; gap: 10px; }
+.sec > h3 { margin: 0; font: 700 14.5px var(--body); border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; align-items: start; }
+.cols > * { min-width: 0; }
+.fig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fig img { max-height: 330px; width: auto; }
+.fig figcaption, .fig .fc { font-size: 12.5px; color: var(--ink-2); text-align: center; max-width: 60ch; }
+figure { margin: 0; }
+.tbl.cmd td:first-child { white-space: nowrap; }
+.tbl.cmd td:first-child code { font-size: 11px; }
+.tbl td.p2 { font: 800 13px var(--num); white-space: nowrap; }
+.tbl td small { color: var(--ink-2); }
+.inv .c.s { font-size: 12.5px; line-height: 1.25; align-self: end; }
+.inv.opt > div { background: var(--paper); }
+.inv .l b { color: var(--ink); }
+.prints.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prints.three > div { grid-template-rows: 170px auto auto auto; }
+.prints.three .pic img { max-height: 166px; }
+.prints .c { font-size: 16px; }
+.ov .mk.t { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ov .mk.w { background: var(--paper); color: var(--ink); }
+.ui { width: 100%; height: auto; }
+.ui text { font-family: var(--body); font-size: 11px; fill: var(--ink); }
+.ui .m { font-family: var(--mono); font-size: 10px; }
+.ui .h { font-weight: 700; }
+.step .cap .mdl, .step .cap .mdp { font-size: 13.5px; }
+.step .cap > * + * { margin-top: 6px; }
+.tools div { width: 150px; }
+.keyl { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 3px 16px; font-size: 12.5px; }
+.keyl span b { font-family: var(--num); display: inline-block; min-width: 1.6em; }
+</style>
+
+<!-- line icons (1.6 to 2 px black strokes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="13" y="3" width="14" height="8" rx="1"/><path d="M17 6h6"/><rect x="16" y="11" width="8" height="26"/><path d="M16 15l8 2M16 19l8 2M16 23l8 2M16 27l8 2M16 31l8 2"/></g></symbol>
+    <symbol id="i-bolt-s" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M12 12q8-9 16 0z"/><path d="M17 8h6"/><rect x="16" y="12" width="8" height="12"/><path d="M16 15l8 2M16 19l8 2"/></g></symbol>
+    <symbol id="i-wood" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M12 9q8-7 16 0z"/><path d="M16 9v20l4 7 4-7V9"/><path d="M16 13l8 3M16 18l8 3M16 23l8 3"/></g></symbol>
+    <symbol id="i-magnet" viewBox="0 0 40 40"><g stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="20" cy="16" rx="12" ry="5" fill="#fff"/><path d="M8 16v8a12 5 0 0 0 24 0v-8" fill="#fff"/><path d="M20 11v10" /><text x="12" y="19" font-size="6" font-family="Archivo" stroke="none" fill="#1b1b1b">N</text><text x="24" y="19" font-size="6" font-family="Archivo" stroke="none" fill="#1b1b1b">S</text></g></symbol>
+    <symbol id="i-pcb" viewBox="0 0 40 40"><g fill="#e6e6e6" stroke="#1b1b1b" stroke-width="1.6"><rect x="4" y="8" width="32" height="24" rx="1"/><rect x="16" y="15" width="8" height="8" fill="#fff"/><circle cx="7.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="32.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="7.5" cy="28.5" r="1.4" fill="#fff"/><circle cx="32.5" cy="28.5" r="1.4" fill="#fff"/><path d="M11 8v4h9V8M24 8v4h6V8" fill="#fff"/></g></symbol>
+    <symbol id="i-xh" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="12" width="30" height="14"/><path d="M8 12v-4h3v4M29 12v-4h3v4"/><path d="M10 16h20"/><path d="M11 26v7M17 26v7M23 26v7M29 26v7"/></g></symbol>
+    <symbol id="i-vh" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="9" y="8" width="22" height="20"/><rect x="12" y="11" width="16" height="14" fill="#efefef"/><path d="M13 5h14v3H13z"/><rect x="15" y="15" width="3" height="5"/><rect x="22" y="15" width="3" height="5"/><path d="M16 28v7M24 28v7"/></g></symbol>
+    <symbol id="i-ph" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="3" y="20" width="34" height="5"/><path d="M7 20V8M13 20V8M19 20V8M25 20V8M31 20V8M7 25v8M13 25v8M19 25v8M25 25v8M31 25v8"/></g></symbol>
+    <symbol id="i-xhp" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="16" width="26" height="14"/><rect x="10" y="20" width="3" height="4"/><rect x="16" y="20" width="3" height="4"/><rect x="22" y="20" width="3" height="4"/><rect x="28" y="20" width="3" height="4" fill="#fff"/><path d="M11.5 16V5M17.5 16V5M23.5 16V5"/></g></symbol>
+    <symbol id="i-xmr" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M5 14h30v8h3v8H2v-8h3z"/><rect x="8" y="22" width="2.4" height="4"/><rect x="14" y="22" width="2.4" height="4"/><rect x="20" y="22" width="2.4" height="4"/><rect x="26" y="22" width="2.4" height="4"/><path d="M12 14V6M18 14V6M24 14V6"/></g></symbol>
+    <symbol id="i-yl" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="12" width="28" height="20"/><path d="M15 12V8h10v4"/><rect x="10" y="16" width="4" height="4"/><rect x="18" y="16" width="4" height="4"/><rect x="26" y="16" width="4" height="4"/><rect x="10" y="24" width="4" height="4"/><rect x="18" y="24" width="4" height="4"/><rect x="26" y="24" width="4" height="4"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20h9"/><rect x="13" y="16" width="10" height="8"/><path d="M23 18h4v4h-4M27 17h6v6h-6"/><path d="M33 20h5" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-sock" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="15" width="16" height="10"/><path d="M6 15v-2h6v2"/><path d="M19 18h4v4h-4M23 17h6v6h-6"/><path d="M29 20h8" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-ret" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="5" y="16" width="30" height="7"/><path d="M9 23v4M15 23v4M21 23v4M27 23v4M31 16v-4"/></g></symbol>
+    <symbol id="i-wire" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="14" cy="20" rx="9" ry="13" fill="#fff"/><ellipse cx="14" cy="20" rx="3" ry="5"/><path d="M14 7h12M14 33h12M26 7a9 13 0 0 1 0 26"/><path d="M26 33c6 0 8 2 12 2"/></g></symbol>
+    <symbol id="i-shrink" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="4" y="9" width="32" height="5" rx="2.5"/><rect x="4" y="18" width="32" height="5" rx="2.5" fill="#e6e6e6"/><rect x="4" y="27" width="32" height="5" rx="2.5"/></g></symbol>
+    <symbol id="i-label" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20h10"/><path d="M14 13h20v14H14z"/><text x="17" y="24" font-family="Archivo" font-size="9" font-weight="800" stroke="none" fill="#1b1b1b">M3</text><path d="M34 20h4"/></g></symbol>
+    <symbol id="i-gland" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M13 6h14l2 9H11z"/><path d="M8 15h24v5H8z"/><path d="M12 20h16v6H12z"/><path d="M14 22h12M14 25h12"/><path d="M9 26h22v5H9z"/><path d="M20 6V1M20 31v8"/></g></symbol>
+    <symbol id="i-led" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M14 18v-6a6 6 0 0 1 12 0v6z"/><rect x="10" y="18" width="20" height="4"/><path d="M12 22h16v5H12z"/><path d="M17 27v11M23 27v8"/></g></symbol>
+    <symbol id="i-usbc" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="3" y="15" width="9" height="10" rx="4"/><rect x="12" y="12" width="12" height="16" rx="2"/><path d="M24 20c8 0 6 12 14 12" fill="none"/></g></symbol>
+    <symbol id="i-db9" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 12h32l-4 16H8z"/><circle cx="12" cy="17" r="1"/><circle cx="17" cy="17" r="1"/><circle cx="22" cy="17" r="1"/><circle cx="27" cy="17" r="1"/><circle cx="14.5" cy="23" r="1"/><circle cx="19.5" cy="23" r="1"/><circle cx="24.5" cy="23" r="1"/></g></symbol>
+    <symbol id="i-case" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 18l18-8 14 6-18 8z"/><path d="M4 18v9l14 6v-9M18 33l18-8v-9"/><circle cx="10" cy="24.5" r="1.5"/><circle cx="14" cy="26.5" r="1.5"/></g></symbol>
+    <symbol id="i-lid" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 22l18-8 14 6-18 8z"/><path d="M4 22v3l14 6v-3M18 31l18-8v-3"/><path d="M14 19l8-4 6 3M14 19v-5l8-4 6 3v5"/></g></symbol>
+    <symbol id="i-handle" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M6 30V16a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v14h-6V18H12v12z"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><path d="M12 10h16v22H12z"/><ellipse cx="20" cy="10" rx="8" ry="3"/><path d="M15 32v6M25 32v4"/></g></symbol>
+    <symbol id="i-popkun" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="20" cy="28" rx="16" ry="6"/><path d="M6 26q14-24 28 0"/><circle cx="15" cy="20" r="2"/><circle cx="25" cy="20" r="2"/></g></symbol>
+    <symbol id="i-jumper" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6"><path d="M6 30V12" stroke-width="2.6"/><path d="M6 12c0-6 10-6 14 4s12 14 16 14"/><rect x="31" y="27" width="6" height="5" fill="#fff"/></g></symbol>
+    <symbol id="i-plug24" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="14" width="24" height="14"/><rect x="12" y="18" width="5" height="6"/><rect x="23" y="18" width="5" height="6"/><path d="M14.5 14V4M25.5 14V4"/><text x="12" y="36" font-family="Archivo" font-size="7" font-weight="800" stroke="none" fill="#1b1b1b">+ −</text></g></symbol>
+
+    <symbol id="t-iron" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M10 50l14-14 6 6-14 14z"/><path d="M24 36l8-8 6 6-8 8"/><path d="M32 28l14-14 4 4-14 14"/><path d="M46 14l8-8" /><path d="M8 58c-4-2-2-6 2-8" fill="none"/></g></symbol>
+    <symbol id="t-solder" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="24" cy="34" r="16"/><circle cx="24" cy="34" r="6"/><path d="M40 34c8 0 10-12 18-14" fill="none"/></g></symbol>
+    <symbol id="t-hex" viewBox="0 0 64 64"><g fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round"><path d="M18 10v38a4 4 0 0 0 4 4h26"/><path d="M28 10v30a4 4 0 0 0 4 4h16" stroke-width="1.8"/></g></symbol>
+    <symbol id="t-driver" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M8 56l4-14 8-8 10 10-8 8z"/><path d="M25 39l25-25"/><path d="M47 11l6-3-3 6z"/></g></symbol>
+    <symbol id="t-nip" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M30 8l-6 20 4 4 8-22z"/><path d="M34 8l6 20-4 4-8-22z" /><circle cx="32" cy="32" r="3"/><path d="M28 34l-14 22 6 2 12-22M36 34l14 22-6 2-12-22"/></g></symbol>
+    <symbol id="t-glue" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="20" y="26" width="24" height="30" rx="3"/><path d="M26 26v-8h12v8"/><path d="M30 18l2-12 2 12"/></g></symbol>
+    <symbol id="t-pc" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="12" y="14" width="40" height="26" rx="2"/><path d="M6 46h52l-4-6H10z"/></g></symbol>
+    <symbol id="t-printer" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="48" height="48" rx="3"/><rect x="14" y="44" width="36" height="6"/><path d="M14 18h36M32 18v12"/><path d="M28 30h8l-4 6z"/></g></symbol>
+    <symbol id="t-meter" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="16" y="6" width="32" height="46" rx="4"/><rect x="21" y="11" width="22" height="11" fill="#efefef"/><circle cx="32" cy="34" r="7"/><path d="M32 34l4-4"/><circle cx="25" cy="47" r="1.8"/><circle cx="39" cy="47" r="1.8"/><path d="M25 52c-2 6-8 6-12 8M39 52c2 6 8 6 12 8" fill="none"/></g></symbol>
+    <symbol id="t-crimp" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M22 6h20v16H22z"/><path d="M26 22v4h12v-4"/><path d="M27 12h4v4h-4zM33 12h4v4h-4z"/><path d="M28 26l-12 32 6 1 10-31M36 26l12 32-6 1-10-31"/></g></symbol>
+    <symbol id="t-strip" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M10 54l20-28 4 3-18 28z"/><path d="M54 54L34 26l-4 3 18 28z"/><path d="M28 10h8l2 16h-12z"/><path d="M29 16h6M29 20h6"/></g></symbol>
+    <symbol id="t-heat" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M8 20h34l6 4v8l-6 4H8z"/><path d="M48 24h8v8h-8"/><path d="M14 36l-4 20h12l2-20"/><path d="M58 18c3 3 3 6 0 9M58 29c3 3 3 6 0 9" fill="none"/></g></symbol>
+    <symbol id="t-psu" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="2"/><rect x="11" y="19" width="26" height="12" fill="#efefef"/><text x="13" y="28" font-family="IBM Plex Mono" font-size="8" stroke="none" fill="#1b1b1b">24.0V</text><circle cx="16" cy="41" r="4"/><circle cx="28" cy="41" r="4"/><circle cx="45" cy="25" r="3.5"/><circle cx="45" cy="40" r="3.5" fill="#1b1b1b"/></g></symbol>
+    <symbol id="t-esd" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M32 6l26 46H6z"/><path d="M34 18l-8 16h8l-4 12 10-18h-8l4-10z" fill="#1b1b1b"/></g></symbol>
+    <symbol id="t-tape" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="28" cy="32" r="18"/><circle cx="28" cy="32" r="7"/><path d="M46 32h12v8H46"/></g></symbol>
+    <symbol id="t-mag" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="26" cy="26" r="15"/><path d="M37 37l17 17" stroke-width="5"/></g></symbol>
+    <symbol id="t-cutter" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M6 40l32-16 6 6-32 16z"/><path d="M38 24l16-10 4 4-14 12"/></g></symbol>
+
+    <symbol id="m-ok" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><path d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-no" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#1b1b1b"/><path d="M8.5 8.5l9 9M17.5 8.5l-9 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="m-warn" viewBox="0 0 26 26"><path d="M13 2l11.5 21h-23z" fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 9v7" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="19.5" r="1.4" fill="#1b1b1b"/></symbol>
+    <symbol id="m-info" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><path d="M13 11.5v7" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="7.6" r="1.5" fill="#1b1b1b"/></symbol>
+    <symbol id="s-have" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-buy" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#1b1b1b"/><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 6h2.5l2 9h8.5l1.8-6.5H8"/></g><circle cx="10" cy="18" r="1.3" fill="#fff"/><circle cx="16.5" cy="18" r="1.3" fill="#fff"/></symbol>
+    <symbol id="s-ask" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-dasharray="3 2"/><text x="12" y="17" text-anchor="middle" font-family="Archivo" font-size="14" font-weight="900" fill="#1b1b1b">?</text></symbol>
+  </defs>
+</svg>

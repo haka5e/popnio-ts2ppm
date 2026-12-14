@@ -1,0 +1,52 @@
+** Drc report for ts2ppm-r4-main.kicad_pcb **
+** Created on 2026-11-22T13:00:16 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 8 DRC violations **
+[track_not_centered_on_via]: Track endpoint not centered on via
+    Local override; warning
+    @(70.6169 mm, 46.6186 mm): Track [/SW7] on B.Cu, length 2.1384 mm
+    @(72.7553 mm, 46.6187 mm): Via [/SW7] on F.Cu - B.Cu
+[track_not_centered_on_via]: Track endpoint not centered on via
+    Local override; warning
+    @(87.8330 mm, 14.7750 mm): Track [/SERVICE] on B.Cu, length 1.0032 mm
+    @(87.1235 mm, 14.0655 mm): Via [/SERVICE] on F.Cu - B.Cu
+[track_not_centered_on_via]: Track endpoint not centered on via
+    Local override; warning
+    @(48.6833 mm, 47.4317 mm): Track [/SW7_IN] on F.Cu, length 0.8517 mm
+    @(48.7029 mm, 46.5604 mm): Via [/SW7_IN] on F.Cu - B.Cu
+[track_not_centered_on_via]: Track endpoint not centered on via
+    Local override; warning
+    @(89.9840 mm, 61.2434 mm): Track [/OVP12_B] on B.Cu, length 0.3335 mm
+    @(90.3175 mm, 61.2435 mm): Via [/OVP12_B] on F.Cu - B.Cu
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(128.4627 mm, 85.5225 mm): Segment of R_OVPX1 on B.Silkscreen
+    @(127.2950 mm, 84.3450 mm): Rectangle on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(127.2950 mm, 84.3450 mm): Rectangle on B.Silkscreen
+    @(128.4627 mm, 84.4775 mm): Segment of R_OVPX1 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(96.6950 mm, 53.6450 mm): Rectangle on B.Silkscreen
+    @(97.8627 mm, 53.7775 mm): Segment of R_OVP12X1 on B.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: 기판 구성 제약 실크; warning
+    @(96.6950 mm, 53.6450 mm): Rectangle on B.Silkscreen
+    @(97.8627 mm, 54.8225 mm): Segment of R_OVP12X1 on B.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clipped by board edge
+    - Footprint component type doesn't match footprint pads
+    - Footprint not found in libraries
+    - Footprint doesn't match copy in library
+
+** End of Report **

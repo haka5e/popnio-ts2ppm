@@ -1,0 +1,178 @@
+# pin tables of the rev.4 manual (_assemble.py): model = kicad4m/gen/model4m.py, kicad4e/gen/model4e.py ; pcb = pad nets of the public board files
+
+pages: 1 cover, 2 toc, 3 boards, 4 tools, 5 parts-main, 6 parts-ext, 7 prints, 8 order, 9 main-top, 10 switch, 11 precheck, 12 ovp, 13 power, 14 v12out, 15 firstpower, 16 firmware, 17 case1, 18 case2, 19 harness, 20 cable-m3m4, 21 cable-m6m7, 22 cable-m9m11, 23 cable-m10pk, 24 guide1, 25 guide2, 26 ext-top, 27 ext-cables, 28 ext-check, 29 ext-btn, 30 ext-strip, 31 ext-case, 32 spice, 33 patch, 34 ledcfg, 35 ledcfg2, 36 region, 37 iocheck, 38 trouble, 39 safety, 40 serial
+
+lettered marks on the main pcb top view:
+  A = J_PWR24 pad 1  net +24V_RAW   (10.80, 84.55)  model: 24V IN +24V_RAW
+  B = J_PWR24 pad 2  net GND        (17.00, 84.55)  model: 24V IN GND
+  C = J_12V1 pad 1  net +12V_OUT   (129.75, 63.60)  model: 12V OUT +12V_OUT
+  D = J_12V1 pad 4  net GND        (134.75, 53.10)  model: 12V OUT GND
+  E = J_LEDBUS1 pad 1  net +24V_BUS   (96.76, 91.45)  model: LED BUS +24V_BUS
+  F = TP2 pad 1  net +5V_S      (123.00, 91.60)  model: TP 5V +5V_S
+  G = TP1 pad 1  net +12V_S     (82.50, 57.00)  model: TP 12V +12V_S
+  H = J_M10 pad 1  net +5V_M10    (135.65, 28.26)  model: M10 +5V_M10
+  I = J_M10 pad 3  net GND        (135.65, 23.26)  model: M10 GND
+
+J_12V1  (12V OUT, 6 positions)   silk = the + / - text beside each position on the board
+  1  +12V_OUT  pcb=+12V_OUT  silk=+  y=63.60
+  2  +12V_OUT  pcb=+12V_OUT  silk=+  y=60.10
+  3  +12V_OUT  pcb=+12V_OUT  silk=+  y=56.60
+  4  GND       pcb=GND       silk=−  y=53.10
+  5  GND       pcb=GND       silk=−  y=49.60
+  6  GND       pcb=GND       silk=−  y=46.10
+
+J_M3  (M3, 12 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  SW1        pcb=SW1                    초   button 1
+   2  SW2        pcb=SW2                    파   button 2
+   3  SW3        pcb=SW3                    보라  button 3
+   4  SW4        pcb=SW4                    회   button 4
+   5  SW5        pcb=SW5                    흰   button 5
+   6  SW6        pcb=SW6                    초   button 6
+   7  SW7        pcb=SW7                    파   button 7
+   8  SW8        pcb=SW8                    보라  button 8
+   9  SW9        pcb=SW9                    회   button 9
+  10  GND        pcb=GND                    검   GND
+  11  GND        pcb=GND                    검   GND
+  12  -          pcb=unconnected-(J_M3-Pin_12-Pad12) —   (not connected)
+
+J_M4  (M4, 11 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  +12V_CAB   pcb=+12V_CAB               노   +12 V (lamp common)
+   2  -          pcb=unconnected-(J_M4-Pin_2-Pad2) —   (not connected)
+   3  LAMP1      pcb=LAMP1                  초   lamp 1 −
+   4  LAMP2      pcb=LAMP2                  파   lamp 2 −
+   5  LAMP3      pcb=LAMP3                  보라  lamp 3 −
+   6  LAMP4      pcb=LAMP4                  회   lamp 4 −
+   7  LAMP5      pcb=LAMP5                  흰   lamp 5 −
+   8  LAMP6      pcb=LAMP6                  초   lamp 6 −
+   9  LAMP7      pcb=LAMP7                  파   lamp 7 −
+  10  LAMP8      pcb=LAMP8                  보라  lamp 8 −
+  11  LAMP9      pcb=LAMP9                  회   lamp 9 −
+
+J_M6  (M6, 5 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  TEST       pcb=TEST                   보라  TEST
+   2  SERVICE    pcb=SERVICE                회   SERVICE
+   3  COIN_SW    pcb=COIN_SW                초   coin switch
+   4  GND        pcb=GND                    검   GND
+   5  GND        pcb=GND                    검   GND
+
+J_M7  (M7, 2 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  +12V_CAB   pcb=+12V_CAB               노   +12 V
+   2  COUNTER    pcb=COUNTER                흰   counter −
+
+J_M9  (M9, 9 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  +12V_CAB   pcb=+12V_CAB               노   +12 V
+   2  -          pcb=unconnected-(J_M9-Pin_2-Pad2) —   (not connected)
+   3  WOOFER_R   pcb=WOOFER_R               보라  woofer R −
+   4  WOOFER_G   pcb=WOOFER_G               초   woofer G −
+   5  WOOFER_B   pcb=WOOFER_B               파   woofer B −
+   6  -          pcb=unconnected-(J_M9-Pin_6-Pad6) —   (not connected)
+   7  -          pcb=unconnected-(J_M9-Pin_7-Pad7) —   (not connected)
+   8  -          pcb=unconnected-(J_M9-Pin_8-Pad8) —   (not connected)
+   9  -          pcb=unconnected-(J_M9-Pin_9-Pad9) —   (not connected)
+
+J_M11  (M11, 3 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  BLOCKER    pcb=BLOCKER                파   blocker channel output (−)
+   2  +12V_CAB   pcb=+12V_CAB               노   +12 V (always on)
+   3  +12V_CAB   pcb=+12V_CAB               노   +12 V (always on)
+
+J_M10  (M10, 7 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  +5V_M10    pcb=+5V_M10                빨   +5 V
+   2  +5V_M10    pcb=+5V_M10                빨   +5 V
+   3  GND        pcb=GND                    검   GND
+   4  GND        pcb=GND                    검   GND
+   5  UNIT_TXD   pcb=UNIT_TXD               파   unit TXD (unit → board)
+   6  UNIT_RXD   pcb=UNIT_RXD               초   unit RXD (board → unit)
+   7  GND        pcb=GND                    검   GND
+
+J_PKL1  (PKL, 2 pins)   model = model4m.CONN_MAP, pcb = pads of the public board file
+   1  JOYL       pcb=JOYL                       pop-kun switch (GND when pressed)
+   2  GND        pcb=GND                        GND
+
+J_LEDBUS1 (main, Extend-LED)  <->  J_BUS1 (extend, LED BUS), 20 pins, 1:1
+   1  +24 V  main=+24V_BUS  pcb=+24V_BUS  extend=+24V_IN  pcb=+24V_IN 
+   2  +24 V  main=+24V_BUS  pcb=+24V_BUS  extend=+24V_IN  pcb=+24V_IN 
+   3  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+   4  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+   5  D0     main=LBR0      pcb=LBR0      extend=DI0      pcb=DI0     
+   6  D1     main=LBR1      pcb=LBR1      extend=DI1      pcb=DI1     
+   7  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+   8  EN     main=LB_EN     pcb=LB_EN     extend=LB_EN    pcb=LB_EN   
+   9  D2     main=LBR2      pcb=LBR2      extend=DI2      pcb=DI2     
+  10  D3     main=LBR3      pcb=LBR3      extend=DI3      pcb=DI3     
+  11  D4     main=LBR4      pcb=LBR4      extend=DI4      pcb=DI4     
+  12  D5     main=LBR5      pcb=LBR5      extend=DI5      pcb=DI5     
+  13  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+  14  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+  15  D6     main=LBR6      pcb=LBR6      extend=DI6      pcb=DI6     
+  16  D7     main=LBR7      pcb=LBR7      extend=DI7      pcb=DI7     
+  17  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+  18  GND    main=GND       pcb=GND       extend=GND      pcb=GND     
+  19  +24 V  main=+24V_BUS  pcb=+24V_BUS  extend=+24V_IN  pcb=+24V_IN 
+  20  +24 V  main=+24V_BUS  pcb=+24V_BUS  extend=+24V_IN  pcb=+24V_IN 
+
+J_SWBUS1 (main, Extend-Key)  <->  J_SWOUT1 (extend, SW BUS), 12 pins, 1:1
+   1  main=SW1   pcb=SW1   extend=SW1   pcb=SW1  
+   2  main=SW2   pcb=SW2   extend=SW2   pcb=SW2  
+   3  main=SW3   pcb=SW3   extend=SW3   pcb=SW3  
+   4  main=SW4   pcb=SW4   extend=SW4   pcb=SW4  
+   5  main=SW5   pcb=SW5   extend=SW5   pcb=SW5  
+   6  main=SW6   pcb=SW6   extend=SW6   pcb=SW6  
+   7  main=SW7   pcb=SW7   extend=SW7   pcb=SW7  
+   8  main=SW8   pcb=SW8   extend=SW8   pcb=SW8  
+   9  main=SW9   pcb=SW9   extend=SW9   pcb=SW9  
+  10  main=JOYL  pcb=JOYL  extend=JOYL  pcb=JOYL 
+  11  main=JOYR  pcb=JOYR  extend=JOYR  pcb=JOYR 
+  12  main=GND   pcb=GND   extend=GND   pcb=GND  
+
+J_B1 .. J_B9 (extend, B1 .. B9), JST PH 6 pins
+  1  GND       (the same on all nine, n = button number)
+  2  SW        (the same on all nine, n = button number)
+  3  +12V_BTN  (the same on all nine, n = button number)
+  4  R         (the same on all nine, n = button number)
+  5  G         (the same on all nine, n = button number)
+  6  B         (the same on all nine, n = button number)
+
+strip terminals D1 .. D7: rail from model4e.TERM, name from the board silkscreen, hole 1 side from the pad coordinates
+  D1  D1 PK L   rail A  pad 1 net +12V_PKL  hole 1 at top    text manual: D1 | D1 PK L | pop-kun left | A | 16
+  D2  D2 PK R   rail B  pad 1 net +12V_PKR  hole 1 at bottom text manual: D2 | D2 PK R | pop-kun right | B | 16
+  D3  D3 TOP    rail A  pad 1 net +12V_T3   hole 1 at top    text manual: D3 | D3 TOP | title (top) | A | 44
+  D4  D4 SPK    rail B  pad 1 net +12V_T4   hole 1 at bottom text manual: D4 | D4 SPK | speakers | B | 40
+  D5  D5 MON    rail A  pad 1 net +12V_T5   hole 1 at top    text manual: D5 | D5 MON | monitor | A | 18
+  D6  D6 PANEL  rail B  pad 1 net +12V_T6   hole 1 at bottom text manual: D6 | D6 PANEL | control panel | B | 28
+  D7  D7 CAB    rail A  pad 1 net +12V_T7   hole 1 at left   text manual: D7 | D7 CAB | cabinet | A | 22
+
+strip terminals (extend): hole = pad number, silk = text beside the hole on the board
+  D1 J_PKL1  hole 1  model=+12V_PKL  pcb=+12V_PKL  silk=+12V
+  D1 J_PKL1  hole 2  model=DO1       pcb=DO1       silk=DI  
+  D1 J_PKL1  hole 3  model=GND       pcb=GND       silk=BI  
+  D1 J_PKL1  hole 4  model=GND       pcb=GND       silk=GND 
+  D1 J_PKL1  hole 5  model=JOYL      pcb=JOYL      silk=SW  
+  D1 J_PKL1  hole 6  model=GND       pcb=GND       silk=SW  
+  D2 J_PKR1  hole 1  model=+12V_PKR  pcb=+12V_PKR  silk=+12V
+  D2 J_PKR1  hole 2  model=DO2       pcb=DO2       silk=DI  
+  D2 J_PKR1  hole 3  model=GND       pcb=GND       silk=BI  
+  D2 J_PKR1  hole 4  model=GND       pcb=GND       silk=GND 
+  D2 J_PKR1  hole 5  model=JOYR      pcb=JOYR      silk=SW  
+  D2 J_PKR1  hole 6  model=GND       pcb=GND       silk=SW  
+  D3 J_T3    hole 1  model=+12V_T3   pcb=+12V_T3   silk=+12V
+  D3 J_T3    hole 2  model=DO3       pcb=DO3       silk=DI  
+  D3 J_T3    hole 3  model=GND       pcb=GND       silk=BI  
+  D3 J_T3    hole 4  model=GND       pcb=GND       silk=GND 
+  D4 J_T4    hole 1  model=+12V_T4   pcb=+12V_T4   silk=+12V
+  D4 J_T4    hole 2  model=DO4       pcb=DO4       silk=DI  
+  D4 J_T4    hole 3  model=GND       pcb=GND       silk=BI  
+  D4 J_T4    hole 4  model=GND       pcb=GND       silk=GND 
+  D5 J_T5    hole 1  model=+12V_T5   pcb=+12V_T5   silk=+12V
+  D5 J_T5    hole 2  model=DO5       pcb=DO5       silk=DI  
+  D5 J_T5    hole 3  model=GND       pcb=GND       silk=BI  
+  D5 J_T5    hole 4  model=GND       pcb=GND       silk=GND 
+  D6 J_T6    hole 1  model=+12V_T6   pcb=+12V_T6   silk=+12V
+  D6 J_T6    hole 2  model=DO6       pcb=DO6       silk=DI  
+  D6 J_T6    hole 3  model=GND       pcb=GND       silk=BI  
+  D6 J_T6    hole 4  model=GND       pcb=GND       silk=GND 
+  D7 J_T7    hole 1  model=+12V_T7   pcb=+12V_T7   silk=+12V
+  D7 J_T7    hole 2  model=DO7       pcb=DO7       silk=DI  
+  D7 J_T7    hole 3  model=GND       pcb=GND       silk=BI  
+  D7 J_T7    hole 4  model=GND       pcb=GND       silk=GND 
+
+settings page sketch: groups ['Strip', 'HID mode (game)', 'Keyboard mode'], columns ['LED count', 'Direction', 'Max brightness', 'Colour order', 'Gamma', 'From Top LED', 'Effect', 'Colour'], buttons ['Connect board', 'Disconnect', 'Read from board', 'Send', 'Save', 'Strips in turn R·G·B', 'All white', 'All off', 'End test'] (read from firmware/html/ledbus-config.html)

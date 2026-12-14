@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED strip settings</title>
+<style>
+:root { --bg: #f6f6f4; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #dcdcd6; --accent: #2f6fd6; --accent-text: #fff; --ok: #1f8a4c; --bad: #c2392b; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #212120; --text: #ececea; --muted: #a3a39e; --line: #3a3a37; --accent: #5b8ff0; --accent-text: #0e0e0d; --ok: #4cc27f; --bad: #f07565; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Malgun Gothic", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { font-size: 22px; margin: 0 0 14px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, input, select { font: inherit; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+#status { color: var(--muted); } #status.ok { color: var(--ok); } #status.bad { color: var(--bad); }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-size: 13px; }
+td input[type=number] { width: 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.grid label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+h2 { font-size: 16px; margin: 0 0 10px; }
+tbody tr.changed td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+tr.uonly td:first-child { border-left: 4px solid #d9930d; padding-left: 8px; }
+tr.uonly td { background: color-mix(in srgb, #d9930d 9%, transparent); }
+.ubadge { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #d9930d; border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+th.grp { text-align: center; border-bottom: 2px solid var(--line); color: var(--text); }
+th.kbd, td.kbd { background: color-mix(in srgb, #7b5bd6 8%, transparent); }
+th.hid, td.hid { background: color-mix(in srgb, #2f9e6b 8%, transparent); text-align: center; }
+td input[type=color] { width: 44px; height: 30px; padding: 1px; }
+.note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LED strip settings</h1>
+
+  <section>
+    <div class="row">
+      <button id="connect" class="primary">Connect board</button>
+      <button id="disconnect" disabled>Disconnect</button>
+      <span id="status">Not connected</span>
+    </div>
+    <p class="note" id="noserial" hidden>This browser has no serial support (Web Serial). Open the page in Chrome or Edge.</p>
+  </section>
+
+  <section>
+    <div style="overflow-x:auto"><table>
+      <thead>
+        <tr><th rowspan="2">Strip</th><th colspan="5" class="grp">Strip</th><th class="grp hid">HID mode (game)</th><th colspan="2" class="grp kbd">Keyboard mode</th></tr>
+        <tr><th>LED count</th><th>Direction</th><th>Max brightness</th><th>Colour order</th><th>Gamma</th><th class="hid">From Top LED</th><th class="kbd">Effect</th><th class="kbd">Colour</th></tr>
+      </thead>
+      <tbody id="chans"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:12px">
+      <button id="read">Read from board</button>
+      <button id="apply" class="primary">Send</button>
+      <button id="save">Save</button>
+    </div>
+    <p class="note">"Send" takes effect at once but is lost at power-off. Press "Save" to keep it.</p>
+    <p class="note"><span class="ubadge" style="margin-left:0">U</span> Strips with this mark (D4 Speaker · D5 Monitor · D6 Panel · D7 Cabinet) get a pattern from the game only when the game region is U. When the region is not U the game sends them nothing, so they stay dark unless From Top LED is on. D1 · D2 · D3 and the Top LED get the game pattern in every region.</p>
+    <p class="note"><b>From Top LED</b>: when the game sends no pattern for the strip, it follows the Top LED colour, flowing along the strip. Off = dark in that case (D1 · D2: their pop-kun colour). A strip the game does send a pattern for shows the game pattern either way.</p>
+    <p class="note"><b>Keyboard mode</b> (switch at KBD, no game running): each strip shows its own effect. <b>Solid colour</b> / <b>Breathe</b> use the colour next to it. <b>Rainbow flow</b> ignores the colour. <b>React to buttons</b>: the colour stays dim and goes bright while a button is held (D1 follows the red pop-kun, D2 the blue one, the other strips any of the nine buttons). The RGB buttons always show their own colours, dim and bright when pressed. Needs firmware build 1214a or later.</p>
+    <div class="grid" id="kbdglobals" style="margin-top:8px"></div>
+    <p class="note"><b>Max brightness</b> 0–255 (default 128 = 50 %). <b>Colour order</b>: change it if red and green look swapped. <b>Gamma</b>: evens out the dark end.</p>
+  </section>
+
+  <section>
+    <h2>Current limits</h2>
+    <div class="grid" id="globals"></div>
+    <p class="note">Sent and saved with the "Send" · "Save" buttons above.</p>
+  </section>
+
+  <section>
+    <h2>Test</h2>
+    <div class="row">
+      <button data-test="2">Strips in turn R·G·B</button>
+      <button data-test="3">All white</button>
+      <button data-test="1">All off</button>
+      <button data-test="0" class="primary">End test</button>
+      <span id="teststate" class="note" style="margin:0"></span>
+    </div>
+    <p class="note">"In turn" lights one strip at a time: RGB buttons → D1 → … → D7, 3 s per strip (red · green · blue, 1 s each), 24 s per round. So the strip you are watching is lit for 3 s out of every 24 s. A test keeps running until you press "End test", and no game pattern is shown meanwhile.</p>
+  </section>
+</main>
+
+<script>
+const NAMES = [null, "D1 Pop-kun left", "D2 Pop-kun right", "D3 Title", "D4 Speaker", "D5 Monitor", "D6 Panel", "D7 Cabinet"];
+const KFX = ["Off", "Solid colour", "Breathe", "Rainbow flow", "React to buttons"];   // firmware kfx 0-4 (build 1214a)
+const DEF_N = [0, 16, 16, 44, 40, 18, 28, 22];   // firmware default LED counts (the game's own)
+let port = null, reader = null, writer = null, buf = "";
+const board = Array.from({length: 8}, () => ({}));   // last values read from the board
+const $ = id => document.getElementById(id);
+const setStatus = (s, cls) => { $("status").textContent = s; $("status").className = cls || ""; };
+
+for (let ch = 1; ch < 8; ch++) {
+  const tr = document.createElement("tr"); tr.id = "row" + ch;
+  if (ch >= 4) tr.className = "uonly";   // the game sends these four strips data only when its region is U
+  tr.innerHTML = `<td>${NAMES[ch]}${ch >= 4 ? '<span class="ubadge">U</span>' : ""}</td>
+    <td><input type="number" data-k="n" min="1" max="180" value="${DEF_N[ch]}"></td>
+    <td><select data-k="rev"><option value="0">Forward</option><option value="1">Reverse</option></select></td>
+    <td><input type="number" data-k="max" min="0" max="255" value="128"></td>
+    <td><select data-k="ord"><option value="0">GRB</option><option value="1">RGB</option></select></td>
+    <td><select data-k="gam"><option value="0">Off</option><option value="1">2.2</option></select></td>
+    <td class="hid"><input type="checkbox" data-top></td>
+    <td class="kbd"><select data-k="kfx">${KFX.map((o, i) => `<option value="${i}">${o}</option>`).join("")}</select></td>
+    <td class="kbd"><input type="color" data-k="kcol" value="#ffffff"></td>`;
+  tr.addEventListener("input", () => mark(ch));
+  $("chans").appendChild(tr);
+}
+{ // top LED unit on the main board (M10): 32 cells fixed, direction = lg topflip
+  const tr = document.createElement("tr"); tr.id = "rowtop";
+  tr.innerHTML = `<td>Top LED (top unit)</td><td>32 (fixed)</td>
+    <td><select id="topflip"><option value="0">Forward</option><option value="1">Reverse</option></select></td><td>—</td><td>—</td><td>—</td><td class="hid">—</td><td class="kbd">—</td><td class="kbd">—</td>`;
+  tr.addEventListener("input", markTop);
+  $("chans").prepend(tr);
+}
+const GLOBALS = [   // key, label, min, max, firmware default
+  ["budget", "Current budget at 24 V (mA)", 100, 2600, 2000],
+  ["raila", "Rail A limit (mA)", 100, 3000, 3000],
+  ["railb", "Rail B limit (mA)", 100, 3000, 3000],
+  ["led", "Current per LED, white (µA)", 1000, 30000, 25000],
+  ["ledq", "Current per LED, off (µA)", 0, 5000, 1000],
+  ["vin", "Input voltage (V)", 19, 24, 24],
+];
+// keyboard mode: brightness of buttons and "react" strips while nothing is pressed
+{ const l = document.createElement("label");
+  l.innerHTML = `Idle brightness (0–255)<input type="number" data-g="idle" min="0" max="255" value="128">`;
+  $("kbdglobals").appendChild(l); }
+for (const [k, label, lo, hi, def] of GLOBALS) {
+  const l = document.createElement("label");
+  l.innerHTML = `${label}<input type="number" data-g="${k}" min="${lo}" max="${hi}" value="${def}">`;
+  $("globals").appendChild(l);
+}
+const boardG = {};
+let boardTop;
+function markTop() { $("rowtop").classList.toggle("changed", boardTop !== undefined && boardTop !== $("topflip").value); }
+
+function values(ch) {
+  const v = {};
+  for (const el of $("row" + ch).querySelectorAll("[data-k]")) v[el.dataset.k] = el.dataset.k === "kcol" ? el.value.replace("#", "").toLowerCase() : String(parseInt(el.value, 10));
+  return v;
+}
+// "From Top LED": without game data the strip follows the top LED colour, flowing along it (src=1 fx=1); off = D1/D2 back to their pop-kun colour (src=6/7), the others a fixed black (src=8 col=000000) so a game pattern still shows. src=0 is never used: it would keep the strip dark even when the game sends a pattern
+const topBox = ch => $("row" + ch).querySelector("[data-top]");
+const topChanged = ch => board[ch].src !== undefined && (topBox(ch).checked !== (board[ch].src === "1") || board[ch].src === "0");
+function mark(ch) {
+  const v = values(ch);
+  $("row" + ch).classList.toggle("changed", Object.keys(v).some(k => board[ch][k] !== undefined && board[ch][k] !== v[k]) || topChanged(ch));
+}
+
+// board prints one line per channel:  "  3 src=1 n=44 fx=1 max=128 ord=0 gam=0 rev=0 col=000000   (...)"
+function parseLine(line) {
+  const g = line.match(/^\s+g\s+(.*)$/);
+  if (g) {
+    for (const [, k, v] of g[1].matchAll(/(\w+)=(\d+)/g)) boardG[k] = v;
+    for (const el of document.querySelectorAll("[data-g]")) if (boardG[el.dataset.g] !== undefined) el.value = boardG[el.dataset.g];
+    if (boardG.topflip !== undefined) { boardTop = boardG.topflip; $("topflip").value = boardTop; markTop(); }
+    return;
+  }
+  const t = line.match(/^LED bus: test mode (\d)/);
+  if (t) { $("teststate").textContent = ["", "Test running: all off", "Test running: strips in turn", "Test running: all white"][+t[1]] || ""; return; }
+  const m = line.match(/^\s+([1-7])\s+((?:\w+=[0-9a-f]+\s*)+)/);
+  if (!m) return;
+  const ch = +m[1];
+  for (const [, k, v] of m[2].matchAll(/(\w+)=([0-9a-f]+)/g)) board[ch][k] = v;
+  for (const el of $("row" + ch).querySelectorAll("[data-k]")) if (board[ch][el.dataset.k] !== undefined) el.value = (el.dataset.k === "kcol" ? "#" : "") + board[ch][el.dataset.k];
+  for (const el of $("row" + ch).querySelectorAll(".kbd select, .kbd input")) el.disabled = board[ch].kfx === undefined;   // firmware before 1214a has no keyboard-mode items
+  if (board[ch].src !== undefined) topBox(ch).checked = board[ch].src === "1";
+  mark(ch);
+}
+
+async function readLoop() {
+  const dec = new TextDecoderStream();
+  port.readable.pipeTo(dec.writable).catch(() => {});
+  reader = dec.readable.getReader();
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) { parseLine(buf.slice(0, i).replace(/\r$/, "")); buf = buf.slice(i + 1); }
+    }
+  } catch (e) {}
+}
+async function send(cmd) {
+  if (!writer) { setStatus("Not connected", "bad"); return; }
+  await writer.write(new TextEncoder().encode(cmd + "\n"));
+  await new Promise(r => setTimeout(r, 120));
+}
+async function connect() {
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    port.setSignals && await port.setSignals({ dataTerminalReady: true }).catch(() => {});
+    writer = port.writable.getWriter();
+    readLoop();
+    setStatus("Connected", "ok");
+    $("connect").disabled = true; $("disconnect").disabled = false;
+    await send("l");
+  } catch (e) { setStatus("Connect failed: " + e.message, "bad"); port = null; writer = null; }
+}
+async function disconnect() {
+  try { reader && await reader.cancel(); } catch (e) {}
+  try { writer && writer.releaseLock(); } catch (e) {}
+  try { port && await port.close(); } catch (e) {}
+  port = reader = writer = null;
+  setStatus("Not connected")
+; $("connect").disabled = false; $("disconnect").disabled = true;
+}
+async function apply() {
+  // build every command first: the board prints the whole config back after each one, and that refills the boxes
+  const cmds = [], gp = [];
+  if (boardTop !== undefined && boardTop !== $("topflip").value) gp.push(`topflip=${$("topflip").value}`);
+  for (const el of document.querySelectorAll("[data-g]")) {
+    const v = String(parseInt(el.value, 10));
+    if (v !== "NaN" && boardG[el.dataset.g] !== undefined && boardG[el.dataset.g] !== v) gp.push(`${el.dataset.g}=${v}`);
+  }
+  if (gp.length) cmds.push(`lg ${gp.join(" ")}`);
+  for (let ch = 1; ch < 8; ch++) {
+    if (board[ch].n === undefined) continue;   // row not read from the board yet: do not push page defaults over it
+    const v = values(ch);
+    const parts = Object.keys(v).filter(k => v[k] !== "NaN" && board[ch][k] !== undefined && board[ch][k] !== v[k]).map(k => `${k}=${v[k]}`);
+    if (topChanged(ch)) parts.push(topBox(ch).checked ? "src=1 fx=1" : ch === 1 ? "src=6 fx=0" : ch === 2 ? "src=7 fx=0" : "src=8 fx=0 col=000000");
+    if (parts.length) cmds.push(`l${ch} ${parts.join(" ")}`);
+  }
+  for (const c of cmds) await send(c);
+}
+
+if (!("serial" in navigator)) { $("noserial").hidden = false; $("connect").disabled = true; }
+$("connect").onclick = connect;
+$("disconnect").onclick = disconnect;
+$("read").onclick = () => send("l");
+$("apply").onclick = apply;
+$("save").onclick = () => send("ls");
+for (const b of document.querySelectorAll("[data-test]")) b.onclick = () => send("lt" + b.dataset.test);
+</script>
+</body>
+</html>

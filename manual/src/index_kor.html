@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>popnio ts2ppm rev.4 조립 · 설치 설명서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --table: #d9d7d2;
+  --paper: #ffffff;
+  --ink: #1b1b1b;
+  --ink-2: #555555;
+  --rule: #cfcfcf;
+  --tint: #f1f1f1;
+  --no: #1b1b1b;
+  --shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.08);
+  --num: "Archivo", "Arial Black", system-ui, sans-serif;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --table: #2a2a2c; --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); color-scheme: dark; }
+}
+:root[data-theme="dark"] { --table: #2a2a2c; --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--table); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; overflow-x: hidden; }
+.book { max-width: 920px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 28px; }
+
+/* one sheet = one side of paper (the paper stays white in a dark theme: the line art has a white ground) */
+.sheet { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); padding: 36px 40px 34px; position: relative; display: flex; flex-direction: column; gap: 22px; }
+.sheet > .pg { position: absolute; bottom: 12px; right: 18px; font: 500 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sheet h2 { margin: 0; font: 800 13px var(--num); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.sheet h2 b { color: var(--ink); font-family: var(--body); letter-spacing: 0; text-transform: none; font-size: 17px; margin-left: 8px; }
+img { max-width: 100%; height: auto; display: block; }
+p { margin: 0; max-width: 66ch; }
+code { font: 500 .92em var(--mono); overflow-wrap: anywhere; }
+.note { font-size: 12.5px; color: var(--ink-2); }
+
+/* cover */
+.cover { padding: 48px 40px 36px; gap: 18px; }
+.cover .brand { font: 900 clamp(48px, 11vw, 104px)/.9 var(--num); letter-spacing: -.02em; margin: 0; }
+.cover .sub { font: 500 15px var(--body); color: var(--ink-2); display: flex; gap: 18px; flex-wrap: wrap; }
+.cover .sub span { font-family: var(--mono); font-size: 13px; }
+.cover .art { margin-block: 12px; }
+.cover .meta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 14px; }
+.cover .meta div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.cover .meta svg { width: 34px; height: 34px; }
+
+/* contents */
+.toc { columns: 2; column-gap: 34px; margin: 0; padding: 0; list-style: none; }
+.toc li { display: flex; gap: 10px; align-items: baseline; break-inside: avoid; padding: 3px 0; border-bottom: 1px dotted var(--rule); font-size: 13.5px; }
+.toc li .tn { font: 800 13px var(--num); min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.toc li .ts { flex: 1; }
+.toc li .tg { font: 500 11px var(--mono); color: var(--ink-2); }
+.toc li a { color: inherit; text-decoration: none; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; font-size: 12.5px; }
+.legend div { display: flex; gap: 8px; align-items: center; }
+.legend svg { width: 26px; height: 26px; flex: none; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 34px; }
+.steps.one { grid-template-columns: minmax(0, 1fr); }
+.step { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 12px; align-content: start; min-width: 0; }
+.step .n { font: 900 54px/0.85 var(--num); font-variant-numeric: tabular-nums; grid-row: 1 / span 1; }
+.step .need { display: flex; flex-wrap: wrap; gap: 8px; align-self: center; min-width: 0; }
+.step .art { grid-column: 1 / -1; display: flex; justify-content: center; min-width: 0; }
+.step .art img { max-height: 380px; width: auto; }
+.step .cap { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink); min-width: 0; }
+.step .cap b { font-weight: 700; }
+.step .cap ol, .step .cap ul { margin: 6px 0 0; padding-left: 20px; }
+.step .cap li { margin: 2px 0; }
+.step.wide { grid-column: 1 / -1; }
+
+/* count badge: icon + xN */
+.qty { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px 3px 5px; background: var(--paper); white-space: nowrap; }
+.qty svg { width: 30px; height: 30px; }
+.qty em { font: 800 15px var(--num); font-style: normal; font-variant-numeric: tabular-nums; }
+.qty small { font-size: 11px; color: var(--ink-2); }
+
+/* do / do not */
+.dodont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+.dd { border: 1.5px solid var(--ink); padding: 14px 12px 10px; display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; }
+.dd .mark { position: absolute; top: -13px; left: 10px; width: 26px; height: 26px; background: var(--paper); }
+.dd svg.pic { width: 100%; height: 120px; }
+.dd img { margin: 0 auto; max-height: 170px; width: auto; }
+.dd p { font-size: 12.5px; }
+
+/* parts */
+.inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.inv > div { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 10px 10px 8px; display: grid; grid-template-rows: 78px auto auto; gap: 4px; position: relative; }
+.inv .pic { display: flex; align-items: center; justify-content: center; }
+.inv .pic svg { width: 66px; height: 66px; }
+.inv .pic img { max-height: 76px; width: auto; }
+.inv .c { font: 800 20px var(--num); font-variant-numeric: tabular-nums; }
+.inv .l { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+.inv .l code { font: 500 11px var(--mono); color: var(--ink); }
+.inv .st { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; }
+.inv .buy { background: var(--tint); }
+
+.prints { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.prints > div { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 12px; display: grid; grid-template-rows: 210px auto auto auto; gap: 4px; }
+.prints .pic { display: flex; align-items: center; justify-content: center; }
+.prints .pic img { max-height: 206px; width: auto; }
+.prints .c { font: 800 22px var(--num); }
+.prints .f { font: 500 12px var(--mono); word-break: break-all; }
+.prints .l { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 18px 24px; }
+.tools div { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; text-align: center; font-size: 12px; line-height: 1.35; }
+.tools svg { width: 64px; height: 64px; }
+.tools small { color: var(--ink-2); }
+
+.rule-box { border: 1.5px solid var(--ink); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
+.rule-box svg { width: 40px; height: 40px; flex: none; }
+.rule-box p { font-size: 13.5px; }
+.rule-box.warn { border-width: 2.5px; }
+
+.wire { width: 100%; height: auto; }
+.wire text { font-family: var(--body); font-size: 12px; fill: var(--ink); }
+.wire .m { font-family: var(--mono); font-size: 11px; }
+.wire .s { font-size: 10px; fill: var(--ink-2); }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th { text-align: left; font: 800 11px var(--num); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding: 4px 6px; }
+.tbl td { border-bottom: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; }
+.tbl td.p { font: 800 14px var(--num); width: 2.4em; font-variant-numeric: tabular-nums; }
+.tbl td code { font-size: 11.5px; white-space: nowrap; }
+.tbl tr.gnd td { color: var(--ink-2); }
+.tbl tr.pwr td code { font-weight: 700; }
+.tbl tr.nc td { color: #9a9a9a; }
+.tbl .sw { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--ink); vertical-align: -1px; margin-right: 5px; }
+.tblwrap { overflow-x: auto; max-width: 100%; }
+.chk { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--ink); vertical-align: -2px; }
+
+/* marks over a board picture */
+.ov { position: relative; display: inline-block; max-width: 100%; }
+.ov img { max-height: none !important; width: 100% !important; }
+.ov .mk { position: absolute; transform: translate(-50%, -50%); min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--paper); border: 1.6px solid var(--ink); font: 800 11px/17px var(--num); text-align: center; white-space: nowrap; }
+.ov .mk.b { background: var(--ink); color: var(--paper); }
+.ov .mk.t { border-radius: 3px; font: 700 10.5px/16px var(--body); height: 18px; }
+.ov .dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); transform: translate(-50%, -50%); }
+.ov .bx { position: absolute; border: 2px dashed var(--ink); }
+.ov .bx.s { border-style: solid; }
+.ov .edge { position: absolute; font: 700 11px var(--body); color: var(--ink-2); white-space: nowrap; transform: translate(-50%, -50%); background: var(--paper); padding: 0 4px; }
+.cap .key { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 3px 16px; margin-top: 6px; font-size: 12.5px; }
+.cap .key span b { font-family: var(--num); display: inline-block; min-width: 2.8em; }
+
+.foot { color: var(--ink-2); font-size: 12px; text-align: center; }
+.foot code { font-family: var(--mono); }
+
+@media (max-width: 720px) {
+  .sheet { padding: 26px 16px 34px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .dodont { grid-template-columns: minmax(0, 1fr); }
+  .step .n { font-size: 44px; }
+  .toc { columns: 1; }
+  .ov .mk { min-width: 15px; height: 15px; font-size: 8.5px; line-height: 12px; padding: 0 2px; border-width: 1.2px; }
+  .ov .mk.t { font-size: 8px; line-height: 12px; height: 14px; }
+  .ov .edge { font-size: 9px; }
+  .tbl { font-size: 11.5px; }
+}
+@media print {
+  @page { size: 210mm 297mm; margin: 0; }
+  html, body { background: #fff; }
+  .book { max-width: none; padding: 0; gap: 0; }
+  .sheet { box-shadow: none; break-after: page; break-inside: avoid; overflow: hidden; }
+  .sheet:last-of-type { break-after: auto; }
+  .foot { display: none; }
+}
+body.pdf { background: #fff; }
+body.pdf .book { max-width: none; padding: 0; gap: 0; }
+body.pdf .sheet { box-shadow: none; overflow: hidden; }
+
+/* additions for the rev.4 manual */
+.cover .brand span { font-size: .42em; vertical-align: top; letter-spacing: 0; }
+.uv { display: inline-block; font: 700 .86em var(--body); border: 1.4px solid var(--ink); border-radius: 3px; padding: 0 4px; margin-right: 2px; white-space: nowrap; background: var(--tint); }
+.mdp { max-width: none; font-size: 13.5px; }
+.mdp.note { font-size: 12.5px; color: var(--ink-2); }
+.mdl { margin: 0; padding-left: 20px; font-size: 13.5px; }
+.mdl li { margin: 3px 0; }
+.rule-box > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rule-box .mdp, .rule-box .mdl { font-size: 13px; }
+.sec { display: flex; flex-direction: column; gap: 10px; }
+.sec > h3 { margin: 0; font: 700 14.5px var(--body); border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; align-items: start; }
+.cols > * { min-width: 0; }
+.fig { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fig img { max-height: 330px; width: auto; }
+.fig figcaption, .fig .fc { font-size: 12.5px; color: var(--ink-2); text-align: center; max-width: 60ch; }
+figure { margin: 0; }
+.tbl.cmd td:first-child { white-space: nowrap; }
+.tbl.cmd td:first-child code { font-size: 11px; }
+.tbl td.p2 { font: 800 13px var(--num); white-space: nowrap; }
+.tbl td small { color: var(--ink-2); }
+.inv .c.s { font-size: 12.5px; line-height: 1.25; align-self: end; }
+.inv.opt > div { background: var(--paper); }
+.inv .l b { color: var(--ink); }
+.prints.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prints.three > div { grid-template-rows: 170px auto auto auto; }
+.prints.three .pic img { max-height: 166px; }
+.prints .c { font-size: 16px; }
+.ov .mk.t { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ov .mk.w { background: var(--paper); color: var(--ink); }
+.ui { width: 100%; height: auto; }
+.ui text { font-family: var(--body); font-size: 11px; fill: var(--ink); }
+.ui .m { font-family: var(--mono); font-size: 10px; }
+.ui .h { font-weight: 700; }
+.step .cap .mdl, .step .cap .mdp { font-size: 13.5px; }
+.step .cap > * + * { margin-top: 6px; }
+.tools div { width: 150px; }
+.keyl { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 3px 16px; font-size: 12.5px; }
+.keyl span b { font-family: var(--num); display: inline-block; min-width: 1.6em; }
+</style>
+
+<!-- line icons (1.6 to 2 px black strokes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="13" y="3" width="14" height="8" rx="1"/><path d="M17 6h6"/><rect x="16" y="11" width="8" height="26"/><path d="M16 15l8 2M16 19l8 2M16 23l8 2M16 27l8 2M16 31l8 2"/></g></symbol>
+    <symbol id="i-bolt-s" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M12 12q8-9 16 0z"/><path d="M17 8h6"/><rect x="16" y="12" width="8" height="12"/><path d="M16 15l8 2M16 19l8 2"/></g></symbol>
+    <symbol id="i-wood" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M12 9q8-7 16 0z"/><path d="M16 9v20l4 7 4-7V9"/><path d="M16 13l8 3M16 18l8 3M16 23l8 3"/></g></symbol>
+    <symbol id="i-magnet" viewBox="0 0 40 40"><g stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="20" cy="16" rx="12" ry="5" fill="#fff"/><path d="M8 16v8a12 5 0 0 0 24 0v-8" fill="#fff"/><path d="M20 11v10" /><text x="12" y="19" font-size="6" font-family="Archivo" stroke="none" fill="#1b1b1b">N</text><text x="24" y="19" font-size="6" font-family="Archivo" stroke="none" fill="#1b1b1b">S</text></g></symbol>
+    <symbol id="i-pcb" viewBox="0 0 40 40"><g fill="#e6e6e6" stroke="#1b1b1b" stroke-width="1.6"><rect x="4" y="8" width="32" height="24" rx="1"/><rect x="16" y="15" width="8" height="8" fill="#fff"/><circle cx="7.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="32.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="7.5" cy="28.5" r="1.4" fill="#fff"/><circle cx="32.5" cy="28.5" r="1.4" fill="#fff"/><path d="M11 8v4h9V8M24 8v4h6V8" fill="#fff"/></g></symbol>
+    <symbol id="i-xh" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="12" width="30" height="14"/><path d="M8 12v-4h3v4M29 12v-4h3v4"/><path d="M10 16h20"/><path d="M11 26v7M17 26v7M23 26v7M29 26v7"/></g></symbol>
+    <symbol id="i-vh" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="9" y="8" width="22" height="20"/><rect x="12" y="11" width="16" height="14" fill="#efefef"/><path d="M13 5h14v3H13z"/><rect x="15" y="15" width="3" height="5"/><rect x="22" y="15" width="3" height="5"/><path d="M16 28v7M24 28v7"/></g></symbol>
+    <symbol id="i-ph" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="3" y="20" width="34" height="5"/><path d="M7 20V8M13 20V8M19 20V8M25 20V8M31 20V8M7 25v8M13 25v8M19 25v8M25 25v8M31 25v8"/></g></symbol>
+    <symbol id="i-xhp" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="16" width="26" height="14"/><rect x="10" y="20" width="3" height="4"/><rect x="16" y="20" width="3" height="4"/><rect x="22" y="20" width="3" height="4"/><rect x="28" y="20" width="3" height="4" fill="#fff"/><path d="M11.5 16V5M17.5 16V5M23.5 16V5"/></g></symbol>
+    <symbol id="i-xmr" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M5 14h30v8h3v8H2v-8h3z"/><rect x="8" y="22" width="2.4" height="4"/><rect x="14" y="22" width="2.4" height="4"/><rect x="20" y="22" width="2.4" height="4"/><rect x="26" y="22" width="2.4" height="4"/><path d="M12 14V6M18 14V6M24 14V6"/></g></symbol>
+    <symbol id="i-yl" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="12" width="28" height="20"/><path d="M15 12V8h10v4"/><rect x="10" y="16" width="4" height="4"/><rect x="18" y="16" width="4" height="4"/><rect x="26" y="16" width="4" height="4"/><rect x="10" y="24" width="4" height="4"/><rect x="18" y="24" width="4" height="4"/><rect x="26" y="24" width="4" height="4"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20h9"/><rect x="13" y="16" width="10" height="8"/><path d="M23 18h4v4h-4M27 17h6v6h-6"/><path d="M33 20h5" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-sock" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="15" width="16" height="10"/><path d="M6 15v-2h6v2"/><path d="M19 18h4v4h-4M23 17h6v6h-6"/><path d="M29 20h8" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-ret" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="5" y="16" width="30" height="7"/><path d="M9 23v4M15 23v4M21 23v4M27 23v4M31 16v-4"/></g></symbol>
+    <symbol id="i-wire" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="14" cy="20" rx="9" ry="13" fill="#fff"/><ellipse cx="14" cy="20" rx="3" ry="5"/><path d="M14 7h12M14 33h12M26 7a9 13 0 0 1 0 26"/><path d="M26 33c6 0 8 2 12 2"/></g></symbol>
+    <symbol id="i-shrink" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="4" y="9" width="32" height="5" rx="2.5"/><rect x="4" y="18" width="32" height="5" rx="2.5" fill="#e6e6e6"/><rect x="4" y="27" width="32" height="5" rx="2.5"/></g></symbol>
+    <symbol id="i-label" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20h10"/><path d="M14 13h20v14H14z"/><text x="17" y="24" font-family="Archivo" font-size="9" font-weight="800" stroke="none" fill="#1b1b1b">M3</text><path d="M34 20h4"/></g></symbol>
+    <symbol id="i-gland" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M13 6h14l2 9H11z"/><path d="M8 15h24v5H8z"/><path d="M12 20h16v6H12z"/><path d="M14 22h12M14 25h12"/><path d="M9 26h22v5H9z"/><path d="M20 6V1M20 31v8"/></g></symbol>
+    <symbol id="i-led" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M14 18v-6a6 6 0 0 1 12 0v6z"/><rect x="10" y="18" width="20" height="4"/><path d="M12 22h16v5H12z"/><path d="M17 27v11M23 27v8"/></g></symbol>
+    <symbol id="i-usbc" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><rect x="3" y="15" width="9" height="10" rx="4"/><rect x="12" y="12" width="12" height="16" rx="2"/><path d="M24 20c8 0 6 12 14 12" fill="none"/></g></symbol>
+    <symbol id="i-db9" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 12h32l-4 16H8z"/><circle cx="12" cy="17" r="1"/><circle cx="17" cy="17" r="1"/><circle cx="22" cy="17" r="1"/><circle cx="27" cy="17" r="1"/><circle cx="14.5" cy="23" r="1"/><circle cx="19.5" cy="23" r="1"/><circle cx="24.5" cy="23" r="1"/></g></symbol>
+    <symbol id="i-case" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 18l18-8 14 6-18 8z"/><path d="M4 18v9l14 6v-9M18 33l18-8v-9"/><circle cx="10" cy="24.5" r="1.5"/><circle cx="14" cy="26.5" r="1.5"/></g></symbol>
+    <symbol id="i-lid" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M4 22l18-8 14 6-18 8z"/><path d="M4 22v3l14 6v-3M18 31l18-8v-3"/><path d="M14 19l8-4 6 3M14 19v-5l8-4 6 3v5"/></g></symbol>
+    <symbol id="i-handle" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><path d="M6 30V16a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v14h-6V18H12v12z"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><path d="M12 10h16v22H12z"/><ellipse cx="20" cy="10" rx="8" ry="3"/><path d="M15 32v6M25 32v4"/></g></symbol>
+    <symbol id="i-popkun" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="20" cy="28" rx="16" ry="6"/><path d="M6 26q14-24 28 0"/><circle cx="15" cy="20" r="2"/><circle cx="25" cy="20" r="2"/></g></symbol>
+    <symbol id="i-jumper" viewBox="0 0 40 40"><g fill="none" stroke="#1b1b1b" stroke-width="1.6"><path d="M6 30V12" stroke-width="2.6"/><path d="M6 12c0-6 10-6 14 4s12 14 16 14"/><rect x="31" y="27" width="6" height="5" fill="#fff"/></g></symbol>
+    <symbol id="i-plug24" viewBox="0 0 40 40"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="14" width="24" height="14"/><rect x="12" y="18" width="5" height="6"/><rect x="23" y="18" width="5" height="6"/><path d="M14.5 14V4M25.5 14V4"/><text x="12" y="36" font-family="Archivo" font-size="7" font-weight="800" stroke="none" fill="#1b1b1b">+ −</text></g></symbol>
+
+    <symbol id="t-iron" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M10 50l14-14 6 6-14 14z"/><path d="M24 36l8-8 6 6-8 8"/><path d="M32 28l14-14 4 4-14 14"/><path d="M46 14l8-8" /><path d="M8 58c-4-2-2-6 2-8" fill="none"/></g></symbol>
+    <symbol id="t-solder" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="24" cy="34" r="16"/><circle cx="24" cy="34" r="6"/><path d="M40 34c8 0 10-12 18-14" fill="none"/></g></symbol>
+    <symbol id="t-hex" viewBox="0 0 64 64"><g fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round"><path d="M18 10v38a4 4 0 0 0 4 4h26"/><path d="M28 10v30a4 4 0 0 0 4 4h16" stroke-width="1.8"/></g></symbol>
+    <symbol id="t-driver" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M8 56l4-14 8-8 10 10-8 8z"/><path d="M25 39l25-25"/><path d="M47 11l6-3-3 6z"/></g></symbol>
+    <symbol id="t-nip" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M30 8l-6 20 4 4 8-22z"/><path d="M34 8l6 20-4 4-8-22z" /><circle cx="32" cy="32" r="3"/><path d="M28 34l-14 22 6 2 12-22M36 34l14 22-6 2-12-22"/></g></symbol>
+    <symbol id="t-glue" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="20" y="26" width="24" height="30" rx="3"/><path d="M26 26v-8h12v8"/><path d="M30 18l2-12 2 12"/></g></symbol>
+    <symbol id="t-pc" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="12" y="14" width="40" height="26" rx="2"/><path d="M6 46h52l-4-6H10z"/></g></symbol>
+    <symbol id="t-printer" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="48" height="48" rx="3"/><rect x="14" y="44" width="36" height="6"/><path d="M14 18h36M32 18v12"/><path d="M28 30h8l-4 6z"/></g></symbol>
+    <symbol id="t-meter" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="16" y="6" width="32" height="46" rx="4"/><rect x="21" y="11" width="22" height="11" fill="#efefef"/><circle cx="32" cy="34" r="7"/><path d="M32 34l4-4"/><circle cx="25" cy="47" r="1.8"/><circle cx="39" cy="47" r="1.8"/><path d="M25 52c-2 6-8 6-12 8M39 52c2 6 8 6 12 8" fill="none"/></g></symbol>
+    <symbol id="t-crimp" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M22 6h20v16H22z"/><path d="M26 22v4h12v-4"/><path d="M27 12h4v4h-4zM33 12h4v4h-4z"/><path d="M28 26l-12 32 6 1 10-31M36 26l12 32-6 1-10-31"/></g></symbol>
+    <symbol id="t-strip" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M10 54l20-28 4 3-18 28z"/><path d="M54 54L34 26l-4 3 18 28z"/><path d="M28 10h8l2 16h-12z"/><path d="M29 16h6M29 20h6"/></g></symbol>
+    <symbol id="t-heat" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M8 20h34l6 4v8l-6 4H8z"/><path d="M48 24h8v8h-8"/><path d="M14 36l-4 20h12l2-20"/><path d="M58 18c3 3 3 6 0 9M58 29c3 3 3 6 0 9" fill="none"/></g></symbol>
+    <symbol id="t-psu" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="2"/><rect x="11" y="19" width="26" height="12" fill="#efefef"/><text x="13" y="28" font-family="IBM Plex Mono" font-size="8" stroke="none" fill="#1b1b1b">24.0V</text><circle cx="16" cy="41" r="4"/><circle cx="28" cy="41" r="4"/><circle cx="45" cy="25" r="3.5"/><circle cx="45" cy="40" r="3.5" fill="#1b1b1b"/></g></symbol>
+    <symbol id="t-esd" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M32 6l26 46H6z"/><path d="M34 18l-8 16h8l-4 12 10-18h-8l4-10z" fill="#1b1b1b"/></g></symbol>
+    <symbol id="t-tape" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="28" cy="32" r="18"/><circle cx="28" cy="32" r="7"/><path d="M46 32h12v8H46"/></g></symbol>
+    <symbol id="t-mag" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="26" cy="26" r="15"/><path d="M37 37l17 17" stroke-width="5"/></g></symbol>
+    <symbol id="t-cutter" viewBox="0 0 64 64"><g fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"><path d="M6 40l32-16 6 6-32 16z"/><path d="M38 24l16-10 4 4-14 12"/></g></symbol>
+
+    <symbol id="m-ok" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><path d="M7.5 13.5l3.8 3.8 7.4-8" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-no" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#1b1b1b"/><path d="M8.5 8.5l9 9M17.5 8.5l-9 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="m-warn" viewBox="0 0 26 26"><path d="M13 2l11.5 21h-23z" fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 9v7" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="19.5" r="1.4" fill="#1b1b1b"/></symbol>
+    <symbol id="m-info" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.8"/><path d="M13 11.5v7" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="7.6" r="1.5" fill="#1b1b1b"/></symbol>
+    <symbol id="s-have" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-buy" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#1b1b1b"/><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 6h2.5l2 9h8.5l1.8-6.5H8"/></g><circle cx="10" cy="18" r="1.3" fill="#fff"/><circle cx="16.5" cy="18" r="1.3" fill="#fff"/></symbol>
+    <symbol id="s-ask" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.6" stroke-dasharray="3 2"/><text x="12" y="17" text-anchor="middle" font-family="Archivo" font-size="14" font-weight="900" fill="#1b1b1b">?</text></symbol>
+  </defs>
+</svg>
+
+</head>
+<body>
+<main class="book">
+
+<!-- ================= cover ================= -->
+<section class="sheet cover" id="cover">
+  <h1 class="brand">POPNIO TS2PPM <span>rev.4</span></h1>
+  <div class="sub">pnm HD 캐비닛 I/O 기판 · 조립 · 설치 설명서 <span>main pcb 140 × 95 · extend pcb 140 × 95 (선택)</span></div>
+  <div class="art"><img src="img/cover.png" alt="케이스에 든 main pcb. 뚜껑 창으로 꽂은 케이블 7개의 끝이 캐비닛 플러그와 끼움 가이드로 이어짐" width="1061" height="773"></div>
+  <div class="meta">
+    <div><svg><use href="#t-printer"/></svg>출력 3판 (PLA, 서포트 없음)</div>
+    <div><svg><use href="#t-driver"/></svg>M3×10 나사 · 자석 Ø6×3 · 케이블 타이</div>
+    <div><svg><use href="#t-pc"/></svg>PC (UF2 · spicecfg)</div>
+    <div style="margin-left:auto;font-family:var(--mono)">납땜 없음 · 하네스는 그대로</div>
+  </div>
+  <span class="pg">1</span>
+</section>
+
+<!-- ================= contents ================= -->
+<section class="sheet" id="toc">
+  <h2>Contents <b>차례 · 보는 법</b></h2>
+  <ol class="toc"><li><span class="tn">3</span><span class="ts"><a href="#boards">기판 소개</a></span><span class="tg">Boards</span></li><li><span class="tn">4</span><span class="ts"><a href="#tools">공구</a></span><span class="tg">Tools</span></li><li><span class="tn">5</span><span class="ts"><a href="#parts-main">살 것 — main pcb</a></span><span class="tg">Parts</span></li><li><span class="tn">6</span><span class="ts"><a href="#parts-ext">살 것 — extend pcb (쓸 때만)</a></span><span class="tg">Parts</span></li><li><span class="tn">7</span><span class="ts"><a href="#prints">출력물</a></span><span class="tg">Print</span></li><li><span class="tn">8</span><span class="ts"><a href="#order">기판 주문</a></span><span class="tg">Order</span></li><li><span class="tn">9</span><span class="ts"><a href="#main-top">main pcb 앞면 — 커넥터 이름</a></span><span class="tg">Main</span></li><li><span class="tn">10</span><span class="ts"><a href="#switch">모드 스위치 · 상태 LED</a></span><span class="tg">Main</span></li><li><span class="tn">11</span><span class="ts"><a href="#precheck">멀티미터로 (main pcb, 다이오드 칸)</a></span><span class="tg">Check</span></li><li><span class="tn">12</span><span class="ts"><a href="#ovp">(선택) 보호 회로 시험 — 실험실 전원이 있을 때</a></span><span class="tg">Check</span></li><li><span class="tn">13</span><span class="ts"><a href="#power">24 V 입력</a></span><span class="tg">Power</span></li><li><span class="tn">14</span><span class="ts"><a href="#v12out">12V OUT 단자 (푸시인 6극, 오른쪽 변)</a></span><span class="tg">Power</span></li><li><span class="tn">15</span><span class="ts"><a href="#firstpower">첫 전원</a></span><span class="tg">Power</span></li><li><span class="tn">16</span><span class="ts"><a href="#firmware">펌웨어 올리기</a></span><span class="tg">Firmware</span></li><li><span class="tn">17</span><span class="ts"><a href="#case1">main pcb 케이스 조립 ①</a></span><span class="tg">Case</span></li><li><span class="tn">18</span><span class="ts"><a href="#case2">main pcb 케이스 조립 ②</a></span><span class="tg">Case</span></li><li><span class="tn">19</span><span class="ts"><a href="#harness">캐비닛 하네스 연결</a></span><span class="tg">Harness</span></li><li><span class="tn">20</span><span class="ts"><a href="#cable-m3m4">M3 · M4</a></span><span class="tg">Harness</span></li><li><span class="tn">21</span><span class="ts"><a href="#cable-m6m7">M6 · M7</a></span><span class="tg">Harness</span></li><li><span class="tn">22</span><span class="ts"><a href="#cable-m9m11">M9 · M11</a></span><span class="tg">Harness</span></li><li><span class="tn">23</span><span class="ts"><a href="#cable-m10pk">M10 · PKL · PKR</a></span><span class="tg">Harness</span></li><li><span class="tn">24</span><span class="ts"><a href="#guide1">끼움 가이드 ① 듀폰 꽂기 · 아래 조각</a></span><span class="tg">Guide</span></li><li><span class="tn">25</span><span class="ts"><a href="#guide2">끼움 가이드 ② 위 조각 · 고정</a></span><span class="tg">Guide</span></li><li><span class="tn">26</span><span class="ts"><a href="#ext-top">extend pcb 앞면 — 단자 이름</a></span><span class="tg">Extend</span></li><li><span class="tn">27</span><span class="ts"><a href="#ext-cables">main pcb 와 잇는 케이블 2개</a></span><span class="tg">Extend</span></li><li><span class="tn">28</span><span class="ts"><a href="#ext-check">첫 확인 (버튼 · 띠를 꽂기 전에)</a></span><span class="tg">Extend</span></li><li><span class="tn">29</span><span class="ts"><a href="#ext-btn">RGB 버튼 — D0, 단자 B1~B9 (JST PH 6핀)</a></span><span class="tg">Extend</span></li><li><span class="tn">30</span><span class="ts"><a href="#ext-strip">띠 단자 D1~D7 (푸시인) — 구멍 순서 (기판 실크에 적혀 있음)</a></span><span class="tg">Extend</span></li><li><span class="tn">31</span><span class="ts"><a href="#ext-case">extend 케이스</a></span><span class="tg">Extend</span></li><li><span class="tn">32</span><span class="ts"><a href="#spice">spice2x 설정</a></span><span class="tg">Setup</span></li><li><span class="tn">33</span><span class="ts"><a href="#patch">패치 없이 되는 것 / 칸별 띠 패치</a></span><span class="tg">Setup</span></li><li><span class="tn">34</span><span class="ts"><a href="#ledcfg">LED 띠 설정 페이지</a></span><span class="tg">Setup</span></li><li><span class="tn">35</span><span class="ts"><a href="#ledcfg2">LED 띠 설정 페이지 — Current limits · Test</a></span><span class="tg">Setup</span></li><li><span class="tn">36</span><span class="ts"><a href="#region">지역 코드와 띠 D4~D7 · 키보드 모드</a></span><span class="tg">Setup</span></li><li><span class="tn">37</span><span class="ts"><a href="#iocheck">I/O 확인</a></span><span class="tg">Check</span></li><li><span class="tn">38</span><span class="ts"><a href="#trouble">문제 해결</a></span><span class="tg">Help</span></li><li><span class="tn">39</span><span class="ts"><a href="#safety">안전 수칙</a></span><span class="tg">Safety</span></li><li><span class="tn">40</span><span class="ts"><a href="#serial">부록: 시리얼 명령</a></span><span class="tg">Appendix</span></li></ol>
+  <div class="legend">
+    <div><span class="qty"><svg><use href="#i-xh"/></svg><em>4</em></span> 이 단계에 쓰는 부품과 수량</div>
+    <div><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg> 꼭 지킬 것</div>
+    <div><svg viewBox="0 0 26 26"><use href="#m-info"/></svg> 알아 둘 것</div>
+    <div><span class="uv">[미확인]</span> 실물에서 확인하지 않은 내용</div>
+    <div><span class="chk"></span>&nbsp; 확인하고 표시</div>
+    <div><b style="font-family:var(--num)">진한 그림</b>&nbsp;= 이번 단계에 새로 넣는 것</div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">pnm HD 캐비닛용 자작 I/O 기판 <b>main pcb</b> 와 선택 사항인 <b>extend pcb</b> 를 주문해서 캐비닛에 넣고 게임에서 쓰기까지의 순서입니다.</p><ul class="mdl"><li>캐비닛 하네스는 <b>자르거나 고치지 않습니다.</b> 원래 I/O 상자에서 뺀 플러그를 그대로 씁니다.</li><li>납땜은 없습니다. 압착은 main ↔ extend 케이블 2개를 직접 만들 때만 필요합니다.</li><li><span class="uv">[미확인]</span> 표시가 붙은 내용은 설계 · 계산 · 에뮬레이터 시험까지만 된 것으로, <b>아직 실물에서 확인하지 않았습니다.</b> rev.4 에서 새로 들어간 부분(extend pcb 전체, LED 버스, 보호 회로, 케이스)이 대부분 여기에 해당합니다. 그런 단계는 값을 재 가며 천천히 진행하십시오.</li><li>파일 경로는 모두 이 저장소 안의 경로입니다.</li></ul></div></div>
+  <p class="note">그림은 설계 파일(기판 · 케이스 · 끼움 가이드)을 그대로 그린 선화이고, 핀 표는 기판 설계 데이터에서 만든 것입니다. 기판 그림은 모두 <b>커넥터 면을 위에서</b> 본 모습입니다 (위 변 = M3 · M4 · M9 · M6 줄). 캐비닛 선 색은 참고용입니다 — 다르면 핀 번호를 따릅니다.</p>
+  <span class="pg">2</span>
+</section>
+
+<!-- ================= the boards ================= -->
+<section class="sheet" id="boards">
+  <h2>Boards <b>기판 소개</b></h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>main pcb</th><th>extend pcb (선택)</th></tr></thead><tbody><tr><td>크기</td><td>140 × 95 mm, 4층</td><td>140 × 95 mm, 4층</td></tr><tr><td>두는 곳</td><td>캐비닛 바닥 (원래 I/O 상자 자리 근처)</td><td>조작 패널 밑</td></tr><tr><td>하는 일</td><td>캐비닛 하네스(M3 · M4 · M6 · M7 · M9 · M10 · M11 · 12V OUT)를 받아 PC 에 USB HID 장치로 보임</td><td>RGB 버튼 9개(D0)와 12 V 주소형 LED 띠 7줄(D1~D7)을 켬</td></tr><tr><td>MCU</td><td>RP2040</td><td>없음 (펌웨어 없음 — main pcb 가 전부 제어)</td></tr><tr><td>전원</td><td>24 V 입력 → 기판에서 12 V · 5 V 를 만듦. 로직은 USB 전원</td><td>main pcb 가 넘겨 주는 24 V 로 12 V 레일 2개를 만듦</td></tr></tbody></table></div>
+  <div class="sec"><h3>어떤 구성이 필요한가</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>상황</th><th>필요한 것</th></tr></thead><tbody><tr><td>HD 캐비닛을 그대로 (I/O 상자에 DC 24 V 가 들어오는 기체)</td><td>main pcb 하나. 캐비닛의 24 V 플러그를 24 V 단자에 꽂음</td></tr><tr><td>캐비닛 쪽에 DC 24 V 선이 없는 기체</td><td>main pcb + 24 V 어댑터 (24 V 잭). <span class="uv">[미확인]</span> 이 기체의 커넥터 핀 배치가 아래 표와 같은지, 버튼 램프가 LED 인지는 확인된 적이 없습니다. 꽂기 전에 그 기체의 배선도와 핀 표를 직접 대조하십시오</td></tr><tr><td>버튼을 RGB 로</td><td>위 + extend pcb + RGB 버튼 9개</td></tr><tr><td>LED 띠를 달고 싶을 때</td><td>위 + extend pcb + 12 V 주소형 LED 띠</td></tr></tbody></table></div><ul class="mdl"><li>RGB 버튼과 LED 띠는 같이 써도 되고 하나만 써도 됩니다.</li><li>extend pcb 를 달아도 옛 버튼 램프(M4)와 옛 버튼 스위치(M3)는 그대로 동작합니다. 버튼을 몇 개만 RGB 로 바꿔 섞어 쓸 수 있습니다.</li><li>BIO3 가 내장된 신형 기체는 대상이 아닙니다.</li></ul></div>
+  <span class="pg">3</span>
+</section>
+
+<!-- ================= tools ================= -->
+<section class="sheet" id="tools">
+  <h2>Tools <b>공구</b></h2>
+  <div class="tools"><div><svg><use href="#t-meter"/></svg>멀티미터 (다이오드 칸 · DC V · 도통)<br><small>전원 넣기 전 확인, 케이블 확인</small></div><div><svg><use href="#t-driver"/></svg>십자 드라이버<br><small>M3 나사</small></div><div><svg><use href="#t-pc"/></svg>PC + USB-C <b>데이터</b> 케이블 (1 m 이상)<br><small>펌웨어, 게임 PC 연결</small></div><div><svg><use href="#t-printer"/></svg>3D 프린터 (PLA)<br><small>케이스</small></div><div><svg><use href="#t-glue"/></svg>순간접착제<br><small>뚜껑 자석</small></div><div><svg><use href="#t-tape"/></svg>이름표 · 펜<br><small>케이블 · 커넥터 이름</small></div><div><svg><use href="#t-crimp"/></svg>(extend 케이블을 직접 만들 때) 래칫식 압착기<br><small>JST PHD 단자</small></div><div><svg><use href="#t-psu"/></svg>(선택) 전류 제한이 되는 실험실 전원<br><small>보호 회로 시험</small></div></div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><b>전원이 들어온 채로 커넥터를 꽂거나 뽑지 않습니다.</b> 캐비닛을 끄고 USB 를 뽑은 뒤 작업합니다. 12V OUT · M10 · Extend-LED 는 특히 24 V 를 끈 채로.</p><p class="mdp"><b>캐비닛 하네스를 자르거나 고치지 않습니다.</b></p><p class="mdp">전원이 들어온 기판의 뒷면(부품 면)에 프로브나 금속을 대지 않습니다. 기판은 금속 위에 올려놓지 않습니다.</p></div></div>
+  <span class="pg">4</span>
+</section>
+
+<!-- ================= parts ================= -->
+<section class="sheet" id="parts-main">
+  <h2>Parts <b>살 것 — main pcb</b></h2>
+  <div class="inv"><div><div class="pic"><svg><use href="#i-pcb"/></svg></div><div class="c">1</div><div class="l"><b>main pcb (JLCPCB 조립)</b> — 3장 참조</div></div><div><div class="pic"><svg><use href="#i-xhp"/></svg></div><div class="c s">12P · 11P · 9P · 7P · 5P · 3P · 2P 각 1</div><div class="l"><b>XH 2.54 암 – 듀폰 수 1P 완제품 케이블 (약 15 cm)</b> — M3 · M4 · M9 · M10 · M6 · M11 · M7 용. 듀폰 수 핀이 캐비닛 플러그(XM) 구멍에 꽂힘</div></div><div><div class="pic"><svg><use href="#i-yl"/></svg></div><div class="c">1</div><div class="l"><b>JST YL 6P 피그테일 (YLR 리셉터클 쪽, 선 6가닥)</b> — 12V OUT 용. 캐비닛의 DC 12 V 플러그(YLP)가 그대로 꽂힘</div></div><div><div class="pic"><svg><use href="#i-xh"/></svg></div><div class="c">2</div><div class="l"><b>XH 2P 한쪽 커넥터 + 선</b> — 팝군 스위치를 main pcb 의 PKL · PKR 에 꽂을 때</div></div><div><div class="pic"><svg><use href="#i-plug24"/></svg></div><div class="c">1</div><div class="l"><b>24 V 어댑터 (5.5 × 2.1 mm, 센터 +)</b> — 캐비닛에 24 V 선이 없을 때만. LED 없이 3 A, extend 에 띠를 다 달면 5 A</div></div><div><div class="pic"><svg><use href="#i-bolt"/></svg></div><div class="c">10</div><div class="l"><b>M3×10 냄비머리 나사</b> — 기판 6 + 다리 4</div></div><div><div class="pic"><svg><use href="#i-magnet"/></svg></div><div class="c">8</div><div class="l"><b>네오디뮴 자석 Ø6 × 3 mm</b> — 뚜껑 4쌍</div></div><div><div class="pic"><svg><use href="#i-cap"/></svg></div><div class="c">4</div><div class="l"><b>고무 패드 Ø10</b> — 다리 끝</div></div>
+    <div><div class="pic"><svg><use href="#t-tape"/></svg></div><div class="c">14</div><div class="l"><b>케이블 타이, 폭 2.5 mm</b> — 끼움 가이드마다 2개 (커넥터 7개). 다시 묶을 것까지 넉넉히</div></div>
+  </div>
+  <span class="pg">5</span>
+</section>
+
+<section class="sheet" id="parts-ext">
+  <h2>Parts <b>살 것 — extend pcb (쓸 때만)</b></h2>
+  <div class="inv opt"><div><div class="pic"><svg><use href="#i-pcb"/></svg></div><div class="c">1</div><div class="l"><b>extend pcb (JLCPCB 조립)</b> — 3장 참조</div></div><div><div class="pic"><svg><use href="#i-ph"/></svg></div><div class="c">1</div><div class="l"><b>JST PHD 2×10 (20핀) 양끝 케이블, 1:1</b> — Extend-LED ↔ LED BUS. 24AWG</div></div><div><div class="pic"><svg><use href="#i-ph"/></svg></div><div class="c">1</div><div class="l"><b>JST PHD 2×6 (12핀) 양끝 케이블, 1:1</b> — Extend-Key ↔ SW BUS</div></div><div><div class="pic"><svg><use href="#i-led"/></svg></div><div class="c">최대 9</div><div class="l"><b>산와 OBSA-LHS7F2-LED-7-12V</b> — RGB 버튼. <span class="uv">[미확인]</span> HD 패널에 그대로 맞는지, 밝기가 충분한지는 실물로 확인되지 않았습니다. 먼저 1개만 사서 맞춰 보십시오</div></div><div><div class="pic"><svg><use href="#i-xhp"/></svg></div><div class="c s">버튼 수만큼</div><div class="l"><b>JST PH 6핀 양끝 케이블 (PHR-6 – PHR-6, 1:1)</b> — 버튼 ↔ extend B1~B9</div></div><div><div class="pic"><svg><use href="#i-ret"/></svg></div><div class="c s">필요한 만큼</div><div class="l"><b>12 V 주소형 LED 띠 (WS2815, 60 LED/m)</b> — <b>12 V 띠만.</b> 5 V 띠(WS2812B 등)를 꽂으면 띠가 탑니다</div></div><div><div class="pic"><svg><use href="#i-wire"/></svg></div><div class="c"></div><div class="l"><b>띠 연결선 20~22 AWG</b> — 띠 끝 맨선을 푸시인 단자에 바로 꽂음</div></div><div><div class="pic"><svg><use href="#i-bolt"/></svg></div><div class="c">6</div><div class="l"><b>M3×10 냄비머리 나사</b> — 기판</div></div><div><div class="pic"><svg><use href="#i-magnet"/></svg></div><div class="c">8</div><div class="l"><b>네오디뮴 자석 Ø6 × 3 mm</b> — 뚜껑 4쌍</div></div><div><div class="pic"><svg><use href="#t-tape"/></svg></div><div class="c"></div><div class="l"><b>양면테이프 또는 벨크로</b> — 조작 패널 밑 고정</div></div></div>
+  <p class="mdp">바닥에서 조작 패널까지는 2~3 m 가 필요합니다. 이 길이의 PHD 완제품 케이블은 구하기 어려워서, PHD 하우징 · 단자와 24AWG 연선으로 직접 압착해 만듭니다 (9장). 길이가 닿으면 완제품(1:1 결선)을 써도 됩니다.</p>
+  <span class="pg">6</span>
+</section>
+
+<!-- ================= print plates ================= -->
+<section class="sheet" id="prints">
+  <h2>Print <b>출력물</b></h2>
+  <div class="prints three">
+    <div><div class="pic"><img src="img/p_main.png" alt="main 케이스 출력 자세: 받침은 바닥이 베드, 뚜껑은 뒤집어서, 다리 4개는 세워서" width="833" height="568"></div><div class="c">main 케이스</div><div class="f">enclosure_main/print/8_r4_main.3mf</div><div class="l">main 받침 + 뚜껑 + 스위치 손잡이 + 다리 4</div></div>
+    <div><div class="pic"><img src="img/p_ext.png" alt="extend 케이스 출력 자세: 받침은 바닥이 베드, 뚜껑은 뒤집어서" width="799" height="583"></div><div class="c">extend 케이스</div><div class="f">enclosure_extend/print/9_r4_extend.3mf</div><div class="l">extend 받침 + 뚜껑</div></div>
+    <div><div class="pic"><img src="img/p_clips.png" alt="끼움 가이드 7쌍과 C자 집게 14개의 출력 자세" width="993" height="608"></div><div class="c">끼움 가이드 (하네스 어댑터)</div><div class="f">enclosure_adapter/print/11_clips_cclips_rev4.3mf</div><div class="l">M3 · M4 · M6 · M7 · M9 · M10 · M11 마다 가이드 두 쪽 (14쪽) + C자 집게 14개. 맞붙는 면이 위</div></div>
+  </div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>파일</th><th>들어 있는 것</th></tr></thead><tbody><tr><td><code>enclosure_main/print/8_r4_main.3mf</code> (Bambu P1S 용으로 슬라이스한 것은 <code>.gcode.3mf</code>)</td><td>main 받침 + 뚜껑 + 스위치 손잡이 + 다리 4</td></tr><tr><td><code>enclosure_extend/print/9_r4_extend.3mf</code></td><td>extend 받침 + 뚜껑</td></tr><tr><td><code>enclosure_main/stl/</code> · <code>enclosure_extend/stl/</code></td><td>부품별 STL</td></tr></tbody></table></div>
+  <p class="mdp">PLA, 벽 3, 인필 20 %, 서포트 없음. 받침은 바닥이 베드, 뚜껑은 <b>뒤집어서 윗면이 베드</b>입니다.</p>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><span class="uv">[미확인]</span> 케이스는 설계와 간섭 검사까지만 됐습니다. 실제 출력물의 맞춤, 자석 힘, 24 V 플러그 · USB-C 플러그가 홈에 들어가는지는 확인되지 않았습니다.</p></div></div>
+  <span class="pg">7</span>
+</section>
+
+<!-- ================= ordering ================= -->
+<section class="sheet" id="order">
+  <h2>Order <b>기판 주문</b></h2>
+  <p class="mdp">두 기판 모두 JLCPCB PCBA(조립 포함)로 주문합니다. 커넥터까지 전부 붙어서 옵니다.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>main pcb</th><th>extend pcb</th></tr></thead><tbody><tr><td>거버</td><td><code>kicad_main/ts2ppm-r4-main_gerber.zip</code></td><td><code>kicad_extend/ts2ppm-r4-extend_gerber.zip</code></td></tr><tr><td>BOM</td><td><code>kicad_main/ts2ppm-r4-main_bom.csv</code></td><td><code>kicad_extend/ts2ppm-r4-extend_bom.csv</code></td></tr><tr><td>CPL</td><td><code>kicad_main/ts2ppm-r4-main_cpl.csv</code></td><td><code>kicad_extend/ts2ppm-r4-extend_cpl.csv</code></td></tr></tbody></table></div>
+  <div class="cols">
+    <div class="sec"><h3>주문 옵션</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>층 · 크기</td><td>4층, 140 × 95 mm, 단일 기판</td></tr><tr><td>두께</td><td>1.6 mm</td></tr><tr><td>표면 처리</td><td>ENIG</td></tr><tr><td>비아 커버링</td><td>Plugged (4층 기본값 그대로)</td></tr><tr><td>조립</td><td>Standard, <b>양면</b></td></tr><tr><td>레일 · 기준점</td><td>JLCPCB 가 붙이게 함</td></tr><tr><td>Confirm Production file / Confirm Parts Placement</td><td>둘 다 Yes — 공장이 보내는 그림을 확인한 뒤 승인</td></tr></tbody></table></div></div>
+    <div class="sec"><h3>주의할 점</h3><ul class="mdl"><li><b>대체 부품을 받지 마십시오.</b> CPL 의 회전값이 부품번호에 묶여 있습니다. 부품이 모자라면 주문을 멈추십시오. extend pcb 의 버퍼는 74<b>HCT</b>14 여야 합니다 (HC 는 안 됨).</li><li>main pcb 의 레일은 <b>위 · 아래 긴 변에만</b> 붙어야 합니다. 왼쪽 변에는 USB-C 가 기판 밖으로 나와 있습니다. 주문 메모에 적으십시오.</li><li>main pcb 의 Extend-LED(20핀)와 Extend-Key(12핀) 단자는 <b>일부러 서로 반대 방향</b>입니다. 배치 확인 그림에서 "고치지" 마십시오.</li><li>main pcb 의 24 V 단자(VL)는 걸림틀이 기판 안쪽을 향합니다. extend pcb 의 푸시인 단자는 선 구멍이 기판 바깥쪽을 향합니다.</li><li>안쪽 층 순서(main pcb): Inner 1 = 가로로 갈라진 판, Inner 2 = 통짜 GND.</li></ul></div>
+  </div>
+  <p class="mdp">기판을 받으면 긴 변의 레일을 V 홈을 따라 손으로 꺾어 떼어 냅니다.</p>
+  <span class="pg">8</span>
+</section>
+
+<!-- ================= main board top view ================= -->
+<section class="sheet" id="main-top">
+  <h2>Main <b>main pcb 앞면 — 커넥터 이름</b></h2>
+  <figure class="fig" style="max-width:700px;margin:0 auto;width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb 앞면 (커넥터 면), 위에서 본 모습" width="1482" height="1009"><span class="mk t" style="left:19.37%;top:9.10%">M3</span><span class="mk t" style="left:45.44%;top:9.10%">M4</span><span class="mk t" style="left:68.88%;top:9.10%">M9</span><span class="mk t" style="left:87.08%;top:9.10%">M6</span><span class="mk t" style="left:96.48%;top:22.58%">M10</span><span class="mk t" style="left:94.54%;top:58.34%">12V OUT</span><span class="mk t" style="left:96.48%;top:83.26%">M11</span><span class="mk t" style="left:38.61%;top:93.83%">PKL</span><span class="mk t" style="left:48.06%;top:93.83%">PKR</span><span class="mk t" style="left:62.60%;top:94.21%">Extend-LED</span><span class="mk t" style="left:79.39%;top:94.21%">Extend-Key</span><span class="mk t" style="left:91.10%;top:93.83%">M7</span><span class="mk t" style="left:6.81%;top:52.31%">24V IN</span><span class="mk t" style="left:10.89%;top:88.32%">24V</span><span class="mk t" style="left:7.41%;top:20.16%">UPD · HID · KBD</span><span class="mk t w" style="left:18.68%;top:20.16%">상태 LED</span><span class="mk t w" style="left:9.05%;top:70.02%">USB-C (뒷면)</span><span class="mk t w" style="left:4.68%;top:89.43%">FG</span><span class="mk t w" style="left:58.92%;top:65.79%">TP 12V</span><span class="mk t w" style="left:86.42%;top:92.93%">TP 5V</span></div></figure>
+  <p class="mdp">main pcb 앞면(커넥터 면). 위 변: M3 · M4 · M9 · M6 / 오른쪽 변: M10 · 12V OUT · M11 / 아래 변: PKL · PKR · Extend-LED · Extend-Key · M7 / 왼쪽: 모드 스위치(UPD · HID · KBD) · 24 V 잭 · 24 V 단자(VL) · FG 구멍. USB-C 는 뒷면 왼쪽 변에 있습니다. 부품은 전부 뒷면입니다.</p>
+  <div class="cols">
+    <figure class="fig"><img src="img/b_iso.png" alt="main pcb 를 비스듬히 본 모습" width="1026" height="537" style="max-height:230px"></figure>
+    <div class="sec"><p class="mdp">금속을 한 번 만진 뒤 기판 가장자리만 잡습니다. 아무것도 꽂지 않은 상태에서 합니다.</p><h3>눈으로</h3><div class="step" style="row-gap:6px"><div class="n">1</div><div class="need"><span class="qty"><svg><use href="#i-pcb"/></svg><em>1</em><small>main pcb</small></span><span class="qty"><svg><use href="#t-mag"/></svg></span></div><div class="cap"><ul class="mdl"><li>커넥터 · 스위치 · 잭이 다 붙어 있는지, 뒷면에 빠지거나 돌아간 부품이 없는지.</li><li>main pcb 의 24 V 단자(VL): 걸림틀이 기판 안쪽, "24V" 글자가 다 보여야 합니다.</li><li>main pcb 의 Extend-LED · M7 단자 납땜이 바로 옆 뒷면 부품에 붙지 않았는지.</li><li>extend pcb 의 푸시인 단자 7개: 선 구멍이 전부 기판 바깥쪽인지.</li></ul></div></div></div>
+  </div>
+  <span class="pg">9</span>
+</section>
+
+<!-- ================= mode switch, status LED ================= -->
+<section class="sheet" id="switch">
+  <h2>Main <b>모드 스위치 · 상태 LED</b></h2>
+  <div class="cols">
+    <figure class="fig"><img src="img/sw.png" alt="main pcb 왼쪽 위 구석: 모드 스위치, 그 밑 실크 UPD HID KBD, 오른쪽에 상태 LED" width="956" height="620" style="max-height:250px"><div class="fc">스위치 밑 실크: 왼쪽부터 UPD · HID · KBD. 스위치 오른쪽이 상태 LED</div></figure>
+    <div class="sec"><h3>모드 스위치</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>칸</th><th>동작</th><th>상태 LED</th></tr></thead><tbody><tr><td>UPD</td><td>펌웨어 업데이트 (부트로더)</td><td>흰색이 켜진 채 빨강이 깜빡임</td></tr><tr><td>HID</td><td>게임패드 + 램프 출력 (평소)</td><td>초록</td></tr><tr><td>KBD</td><td>키보드 모드 (13장)</td><td>파랑</td></tr></tbody></table></div></div>
+  </div>
+  <ul class="mdl"><li>HID ↔ KBD 는 재부팅 없이 바로 바뀝니다. 버튼 램프 9개가 알려 줍니다: KBD = 짧게 3번, HID = 길게 1번.</li><li>펌웨어가 도는 중에 스위치를 UPD 로 옮기면 0.5초 뒤 램프 · 상판 · LED 버스를 전부 끄고 부트로더로 들어갑니다. <span class="uv">[미확인]</span> 안 되면 스위치를 UPD 에 둔 채 USB 를 뺐다 꽂습니다.</li><li>extend pcb 가 달려 있을 때는 Arduino IDE 의 "업로드" 를 쓰지 말고 스위치로 업데이트합니다 (LED 가 마지막 색으로 굳습니다).</li></ul>
+  <div class="sec"><h3>상태 LED</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>LED</th><th>뜻</th></tr></thead><tbody><tr><td>초록 / 파랑 계속 켜짐</td><td>정상 (초록 = HID, 파랑 = KBD)</td></tr><tr><td>그 색으로 빠르게 깜빡 (4 Hz)</td><td>USB 가 PC 에 잡히지 않음, 또는 출력 칩(PCA9685) 무응답</td></tr><tr><td>그 색으로 느리게 깜빡 (1 Hz)</td><td>상판 LED 유닛(M10) 무응답 — 유닛 없이 켜면 이것이 정상</td></tr><tr><td>흰색이 켜진 채 빨강이 깜빡</td><td>스위치가 UPD 칸</td></tr><tr><td>꺼짐</td><td>펌웨어 없음, 또는 USB 전원 없음</td></tr></tbody></table></div></div>
+  <span class="pg">10</span>
+</section>
+
+<!-- ================= checks before power ================= -->
+<section class="sheet" id="precheck">
+  <h2>Check <b>멀티미터로 (main pcb, 다이오드 칸)</b></h2>
+  <div class="steps one">
+    <div class="step wide">
+      <div class="n">2</div>
+      <div class="need"><span class="qty"><svg><use href="#t-meter"/></svg><small>다이오드 칸</small></span><span style="font-size:13px">아무것도 꽂지 않은 채</span></div>
+      <div class="art" style="max-width:600px;margin:0 auto;width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb 앞면 (커넥터 면), 위에서 본 모습" width="1482" height="1009"><span class="dot" style="left:8.74%;top:88.15%"></span><span class="mk " style="left:5.59%;top:83.52%">A</span><span class="dot" style="left:13.08%;top:88.15%"></span><span class="mk " style="left:16.23%;top:83.52%">B</span><span class="dot" style="left:91.98%;top:66.61%"></span><span class="mk " style="left:87.08%;top:66.61%">C</span><span class="dot" style="left:95.48%;top:55.82%"></span><span class="mk " style="left:90.58%;top:55.82%">D</span><span class="dot" style="left:68.90%;top:95.24%"></span><span class="mk " style="left:68.90%;top:88.56%">E</span><span class="dot" style="left:87.26%;top:95.39%"></span><span class="mk " style="left:87.26%;top:91.28%">F</span><span class="dot" style="left:58.92%;top:59.83%"></span><span class="mk " style="left:58.92%;top:55.72%">G</span><span class="dot" style="left:96.11%;top:30.29%"></span><span class="mk " style="left:91.91%;top:30.29%">H</span><span class="dot" style="left:96.11%;top:25.15%"></span><span class="mk " style="left:91.91%;top:25.15%">I</span></div></div>
+      <div class="cap">
+        <div class="keyl"><span><b>A</b>24 V 단자 "+"</span><span><b>B</b>24 V 단자 "−"</span><span><b>C</b>12V OUT "+" (1번)</span><span><b>D</b>12V OUT "−" (4번)</span><span><b>E</b>Extend-LED 모서리 핀</span><span><b>F</b>TP 5V</span><span><b>G</b>TP 12V</span><span><b>H</b>M10 1번 (+5 V)</span><span><b>I</b>M10 3번 (GND)</span></div>
+        <p class="mdp">핀 번호는 기판에 찍혀 있지 않습니다. <b>12V OUT</b> 은 실크의 "+" 세 칸(M11 쪽, 맨 아래가 1번)이 1~3번, "−" 세 칸(M10 쪽)이 4~6번입니다. <b>M10</b> 은 12V OUT 쪽 끝이 1번입니다.</p>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>빨강 프로브</th><th>검정 프로브</th><th>정상</th><th>멈출 때</th><th>✓</th></tr></thead><tbody><tr><td>24 V 단자 "+"</td><td>24 V 단자 "−"</td><td>1~3초 뒤 OL</td><td>1 V 아래 값이 계속 나옴</td><td><span class="chk"></span></td></tr><tr><td>24 V 단자 "−"</td><td>24 V 단자 "+"</td><td>OL</td><td>1 V 아래 값이 계속 나옴</td><td><span class="chk"></span></td></tr><tr><td>12V OUT "−" (4번)</td><td>Extend-LED 모서리 핀</td><td>0.4~0.8 V, 반대로 대면 OL</td><td>반대로 나옴</td><td><span class="chk"></span></td></tr><tr><td>12V OUT "−" (4번)</td><td>12V OUT "+" (1번)</td><td>0.1~0.3 V</td><td>—</td><td><span class="chk"></span></td></tr><tr><td>12V OUT "+" (1번)</td><td>12V OUT "−" (4번)</td><td>(낮은 값이 계속 나오면 안 됨)</td><td>낮은 값이 계속 나옴</td><td><span class="chk"></span></td></tr><tr><td>USB 금속 껍데기</td><td>12V OUT "−" (4번)</td><td>0 Ω (저항 칸)</td><td>—</td><td><span class="chk"></span></td></tr></tbody></table></div>
+        <p class="mdp">한 줄이라도 이상하면 전원을 넣지 않습니다.</p>
+        <p class="mdp note">USB 금속 껍데기는 뒷면 왼쪽 변에 있습니다 (그림에 안 보임).</p>
+      </div>
+    </div>
+  </div>
+  <span class="pg">11</span>
+</section>
+
+<!-- ================= protection test ================= -->
+<section class="sheet" id="ovp">
+  <h2>Check <b>(선택) 보호 회로 시험 — 실험실 전원이 있을 때</b></h2>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">main pcb 에는 12 V 와 M10 5 V 에 과전압 차단 회로가 있습니다. <span class="uv">[미확인]</span> 이 회로는 실물에서 시험된 적이 없으므로, 전류 제한이 되는 전원이 있으면 캐비닛에 넣기 전에 한 장으로 먼저 확인하기를 권합니다. 24 V 와 USB 는 빼고, 단자에 아무것도 꽂지 않고, 전압은 멀티미터로 읽습니다. 선을 옮길 때는 반드시 출력을 끄고 전압을 다시 맞춥니다.</p></div></div>
+  <div class="cols">
+    <div class="step"><div class="n">3</div><div class="need"><span class="qty"><svg><use href="#t-psu"/></svg><small>5.0 V</small></span><span style="font-size:13px"><b>F</b> · <b>D</b> · <b>H</b></span></div><div class="cap"><p class="mdp">M10 5 V (먼저)</p><ol class="mdl"><li>전원을 5.0 V, 전류 제한 최소(0.03~0.05 A)로 맞추고 끕니다.</li><li>+ 를 앞면 <b>TP 5V</b> 패드(Extend-Key 와 M7 사이)에, − 를 12V OUT "−" 에 잇고 켭니다. M10 의 1 · 2번 핀 = 약 5.0 V.</li><li>천천히 올립니다. <b>5.5~5.8 V 사이에서 M10 의 +5 V 가 0 V 근처로 떨어져야 합니다.</b> <b>5.9 V 를 절대 넘기지 마십시오.</b> 5.8 V 까지 안 떨어지면 불량입니다.</li><li>전류 표시가 뛰거나 전압이 더 안 올라가면 바로 끕니다. 전류 제한을 올리지 마십시오.</li><li>내리면 약 5.3 V 에서 다시 나옵니다.</li></ol></div></div>
+    <div class="step"><div class="n">4</div><div class="need"><span class="qty"><svg><use href="#t-psu"/></svg><small>12.0 V</small></span><span style="font-size:13px"><b>G</b> · <b>D</b> · <b>C</b></span></div><div class="cap"><p class="mdp">12 V</p><ol class="mdl"><li>전원을 12.0 V, 전류 제한 0.2 A 로 맞추고 끕니다. + 를 앞면 <b>TP 12V</b> 패드에 (12V OUT 단자 구멍이 아님) 잇고 켭니다.</li><li>12V OUT 1번 = 약 9~10.3 V (이 시험에서는 2~3 V 낮게 나오는 것이 정상).</li><li>천천히 올립니다. <b>TP 12V 가 14.1~15.0 V 사이일 때 12V OUT 이 0.3~0.6 V 로 떨어져야 합니다.</b> 15.5 V 까지 안 떨어지면 거기서 멈춥니다 — 불량.</li><li>내리면 약 13.2 V 에서 다시 나옵니다.</li></ol></div></div>
+  </div>
+  <p class="note">글자 표시(C · D · F · G · H)는 11쪽 그림의 자리입니다.</p>
+  <div class="sec"><h3>멀티미터로 (extend pcb, 전원 없이)</h3><ul class="mdl"><li>LED BUS 1 · 2 · 19 · 20번(+24 V) ↔ GND: 단락이 아니어야 합니다.</li><li>각 띠 단자의 +12V ↔ GND: 단락이 아니어야 합니다.</li></ul><p class="mdp">extend pcb 의 시험 순서(레일 전압 10.9~11.6 V, 차단 12.5~13.35 V)는 <code>kicad_extend/src/README.md</code> 의 "Bring-up" 절에 있습니다.</p></div>
+  <span class="pg">12</span>
+</section>
+
+<!-- ================= power ================= -->
+<section class="sheet" id="power">
+  <h2>Power <b>24 V 입력</b></h2>
+  <div class="sec"><h3>무엇이 어디서 전원을 받는가</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>부분</th><th>전원</th></tr></thead><tbody><tr><td>로직 (RP2040, USB, 버튼 입력)</td><td><b>USB 5 V 만</b></td></tr><tr><td>12 V (버튼 램프 M4, 우퍼 M9, 카운터 M7, M11, 12V OUT)</td><td>24 V 입력 → 기판의 12 V 변환기 (3 A)</td></tr><tr><td>M10 상판 LED 유닛의 5 V</td><td>24 V 입력 → 12 V → 5 V 변환기</td></tr><tr><td>extend pcb 의 12 V 레일 A · B</td><td>main pcb 가 Extend-LED 로 넘기는 24 V → extend 의 변환기 2개. <b>main pcb 에 USB 가 꽂혀 있을 때만 켜짐</b></td></tr></tbody></table></div><p class="mdp">USB 만 꽂으면 버튼 입력과 펌웨어 업데이트는 되지만 램프는 켜지지 않습니다.</p></div>
+  <p class="mdp">입력은 둘 중 <b>하나만</b> 씁니다 (둘 다 꽂아도 망가지지는 않습니다).</p>
+  <div class="cols">
+    <figure class="fig"><img src="img/pwr_vl.png" alt="캐비닛의 DC 24 V 플러그를 main pcb 왼쪽 아래의 24V 단자에 위에서 꽂음" width="849" height="448" style="max-height:250px"><div class="fc"><b><b>24V 단자 (JST VL 2핀, 왼쪽 아래)</b></b><br>캐비닛의 DC 24 V 플러그(VLP-02V)를 그대로 꽂음. 모양이 맞아 거꾸로 안 들어감</div></figure>
+    <figure class="fig"><img src="img/pwr_jack.png" alt="24 V 어댑터의 배럴 플러그를 main pcb 왼쪽 변의 24V IN 잭에 옆에서 꽂음" width="916" height="371" style="max-height:250px"><div class="fc"><b><b>24V IN 잭 (5.5 × 2.1 mm, 센터 +, 왼쪽 변)</b></b><br>캐비닛에 24 V 선이 없을 때 24 V 어댑터</div></figure>
+  </div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><ul class="mdl"><li>24 V 어댑터를 씁니다. 정전압 19 V 어댑터도 동작합니다.</li><li><b>12~17 V 를 부하가 걸린 채 계속 넣지 마십시오.</b> 12 V 차단 스위치가 반쯤 켜진 채 뜨거워집니다.</li><li><b>36 V 를 넘는 어댑터를 꽂지 마십시오.</b> 보호 소자가 단락으로 죽으며 막습니다 (기판 수리 필요).</li><li>어댑터 용량: LED 없이 24 V 3 A, extend 에 띠를 다 달면 24 V 5 A. 19 V 어댑터로는 LED 최대 구성을 쓰지 마십시오.</li></ul></div></div>
+  <span class="pg">13</span>
+</section>
+
+<!-- ================= 12V OUT ================= -->
+<section class="sheet" id="v12out">
+  <h2>Power <b>12V OUT 단자 (푸시인 6극, 오른쪽 변)</b></h2>
+  <p class="mdp">캐비닛의 IC 카드 리더 · 도어 팬 · 타이틀 LED 로 가는 12 V 입니다 (2 A 자동 복귀 퓨즈).</p>
+  <div class="steps">
+    <div class="step wide">
+      <div class="n">5</div>
+      <div class="need"><span class="qty"><svg><use href="#i-yl"/></svg><em>1</em><small>YL 6P 피그테일</small></span></div>
+      <div class="art" style="max-width:420px;margin:0 auto;width:100%"><svg class="wire" viewBox="0 0 380 170" role="img" aria-label="12V OUT: YL 피그테일 1, 2, 3번 선은 단자 1, 2, 3 (+12 V), 4, 5, 6번 선은 단자 4, 5, 6 (GND)"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="16" y="30" width="62" height="110"/><rect x="302" y="24" width="56" height="122" fill="#e6e6e6"/></g><g fill="none" stroke="#1b1b1b" stroke-width="1.8"><path d="M78 44 C190 44 200 135 302 135"/><path d="M78 61 C190 61 200 115 302 115"/><path d="M78 78 C190 78 200 95 302 95"/><path d="M78 95 C190 95 200 75 302 75" stroke-dasharray="6 3"/><path d="M78 112 C190 112 200 55 302 55" stroke-dasharray="6 3"/><path d="M78 129 C190 129 200 35 302 35" stroke-dasharray="6 3"/></g><g font-family="IBM Plex Mono" font-size="11"><text x="42" y="48">1</text><text x="318" y="139">1 +</text><text x="42" y="65">2</text><text x="318" y="119">2 +</text><text x="42" y="82">3</text><text x="318" y="99">3 +</text><text x="42" y="99">4</text><text x="318" y="79">4 −</text><text x="42" y="116">5</text><text x="318" y="59">5 −</text><text x="42" y="133">6</text><text x="318" y="39">6 −</text></g><text x="16" y="18" class="s">YL 피그테일 (YLR)</text><text x="358" y="164" text-anchor="end" class="s">main pcb 12V OUT</text><text x="100" y="160" class="s">실선 +12 V · 점선 GND</text></svg></div>
+      <div class="cap"><div class="tblwrap"><table class="tbl "><thead><tr><th>단자</th><th>신호</th><th>넷</th><th>실크</th><th>YL 피그테일(YLR) 선</th></tr></thead><tbody><tr class="pwr"><td class="p">1<small style="white-space:nowrap"> (맨 아래, M11 쪽)</small></td><td>+12 V</td><td><code>+12V_OUT</code></td><td><b>+</b></td><td>1</td></tr><tr class="pwr"><td class="p">2<small style="white-space:nowrap"></small></td><td>+12 V</td><td><code>+12V_OUT</code></td><td><b>+</b></td><td>2</td></tr><tr class="pwr"><td class="p">3<small style="white-space:nowrap"></small></td><td>+12 V</td><td><code>+12V_OUT</code></td><td><b>+</b></td><td>3</td></tr><tr class="gnd"><td class="p">4<small style="white-space:nowrap"></small></td><td>GND</td><td><code>GND</code></td><td><b>−</b></td><td>4</td></tr><tr class="gnd"><td class="p">5<small style="white-space:nowrap"></small></td><td>GND</td><td><code>GND</code></td><td><b>−</b></td><td>5</td></tr><tr class="gnd"><td class="p">6<small style="white-space:nowrap"> (맨 위, M10 쪽)</small></td><td>GND</td><td><code>GND</code></td><td><b>−</b></td><td>6</td></tr></tbody></table></div><ul class="mdl"><li>원래 I/O 상자의 12V OUT 과 같은 순서입니다 (1~3 = +, 4~6 = GND).</li><li>피그테일 선 끝을 8~9 mm 벗겨 구멍에 눌러 넣습니다 (18~22 AWG). 빼려면 단자 위 레버를 누른 채 당깁니다.</li><li>캐비닛의 DC 12 V 플러그(YLP)를 피그테일의 YLR 에 그대로 꽂습니다.</li><li><b>12V OUT 이나 캐비닛 12 V 선에 바깥 12 V 전원을 따로 넣지 마십시오.</b> 기판의 12 V 만 씁니다.</li><li>뚜껑을 덮으면 + / − 실크가 가려집니다. 선은 뚜껑을 덮기 전에 꽂거나 위 표를 보고 꽂습니다.</li></ul></div>
+    </div>
+  </div>
+  <span class="pg">14</span>
+</section>
+
+<!-- ================= first power ================= -->
+<section class="sheet" id="firstpower">
+  <h2>Power <b>첫 전원</b></h2>
+  <div class="steps one">
+    <div class="step wide">
+      <div class="n">6</div>
+      <div class="need"><span class="qty"><svg><use href="#i-plug24"/></svg><em>1</em><small>24 V 플러그</small></span><span class="qty"><svg><use href="#t-meter"/></svg><small>DC V</small></span></div>
+      <div class="art" style="max-width:520px;margin:0 auto;width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb 앞면 (커넥터 면), 위에서 본 모습" width="1482" height="1009"><span class="dot" style="left:91.98%;top:66.61%"></span><span class="mk " style="left:87.08%;top:66.61%">C</span><span class="dot" style="left:95.48%;top:55.82%"></span><span class="mk " style="left:90.58%;top:55.82%">D</span><span class="dot" style="left:96.11%;top:30.29%"></span><span class="mk " style="left:91.91%;top:30.29%">H</span><span class="dot" style="left:96.11%;top:25.15%"></span><span class="mk " style="left:91.91%;top:25.15%">I</span></div></div>
+      <div class="cap"><ol class="mdl"><li>기판만 절연된 바닥(판지 · 나무) 위에 놓습니다. USB · 하네스 · M10 케이블 · FG 선은 꽂지 않습니다.</li><li>캐비닛을 끈 채 24 V 플러그(VL)를 꽂습니다. 집게가 아니라 <b>키가 있는 플러그</b>로 넣습니다.</li><li>캐비닛을 켜고 잽니다.</li></ol>
+        <div class="keyl"><span><b>C</b>12V OUT 1번</span><span><b>D</b>12V OUT 4번</span><span><b>H</b>M10 1번 (+5 V)</span><span><b>I</b>M10 3번 (GND)</span></div>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>자리</th><th>정상</th><th>✓</th></tr></thead><tbody><tr><td>12V OUT 1번 ↔ 4번</td><td>약 12.1 V</td><td><span class="chk"></span></td></tr><tr><td>M10 1번(+5 V) ↔ M10 3번(GND)</td><td>약 5.0 V</td><td><span class="chk"></span></td></tr></tbody></table></div>
+        <ol class="mdl" start="4"><li>24 V 를 끄고 나머지를 연결합니다. 처음 USB 는 PC 대신 전류 제한이 있는 충전기 · 허브에 꽂아 보면 더 안전합니다.</li></ol></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><b>퓨즈와 한계</b></p><ul class="mdl"><li>캐비닛 12 V (M4 · M7 · M9 · M11) 는 2 A 자동 복귀 퓨즈 뒤입니다. <b>버튼 램프는 LED 전구여야 합니다.</b> 백열전구 9개는 2 A 를 넘을 수 있습니다.</li><li>퓨즈는 더우면 일찍 끊깁니다. 끊기면 식은 뒤 스스로 돌아옵니다.</li><li>12 V 출력이 단락되면 퓨즈가 끊길 때까지 2~40초가 걸립니다. <b>램프가 전부 꺼지면 바로 24 V 를 끄고</b> 원인을 찾습니다.</li><li>12V OUT · M10 · Extend-LED 는 <b>24 V 를 끈 채로</b> 꽂고 뺍니다.</li></ul></div></div>
+  <span class="pg">15</span>
+</section>
+
+<!-- ================= firmware ================= -->
+<section class="sheet" id="firmware">
+  <h2>Firmware <b>펌웨어 올리기</b></h2>
+  <p class="mdp">펌웨어 파일: <code>firmware/uf2/popnio-ts2ppm-r4-main-1214a.uf2</code>. extend pcb 에는 펌웨어가 없습니다.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="n">7</div>
+      <div class="need"><span class="qty"><svg><use href="#i-usbc"/></svg><em>1</em><small>데이터 케이블</small></span><span class="qty"><svg><use href="#t-pc"/></svg></span></div>
+      <div class="art"><img src="img/sw.png" alt="모드 스위치와 그 밑의 실크 UPD HID KBD" width="956" height="620" style="max-height:190px"></div>
+      <div class="cap"><ol class="mdl"><li>모드 스위치를 <b>UPD</b> 로 옮깁니다.</li><li>USB-C 케이블로 PC 에 연결합니다 (USB 만으로 됩니다). <code>RPI-RP2</code> 드라이브가 뜹니다.</li></ol></div>
+    </div>
+    <div class="step">
+      <div class="n">8</div>
+      <div class="need"><span class="qty"><svg><use href="#t-pc"/></svg><small>UF2</small></span></div>
+      <div class="art">
+        <svg class="wire" viewBox="0 0 360 170" role="img" aria-label=".uf2 파일을 RPI-RP2 드라이브로 복사">
+          <g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round">
+            <rect x="14" y="70" width="110" height="30" rx="2" fill="#e6e6e6"/><rect x="118" y="78" width="10" height="14" rx="3"/>
+            <path d="M128 85h32c14 0 14-40 30-40h14"/>
+            <rect x="204" y="22" width="120" height="78" rx="3"/><path d="M196 110h136l-6-10H202z"/>
+            <rect x="222" y="38" width="56" height="44" rx="2"/><path d="M226 38l6-8h18l4 8"/>
+            <rect x="286" y="118" width="30" height="36" rx="2"/><path d="M306 118v8h10"/>
+            <path d="M300 116c-6-18-18-22-34-26" fill="none" stroke-dasharray="4 3"/><path d="M270 84l-6 6 9 1" fill="none"/>
+          </g>
+          <text x="230" y="64">RPI-RP2</text>
+          <text x="230" y="166" class="m">.uf2</text>
+          <text x="14" y="120" class="m">main pcb</text>
+        </svg>
+      </div>
+      <div class="cap"><ol class="mdl" start="3"><li><code>.uf2</code> 파일을 그 드라이브에 복사합니다.</li><li>스위치를 <b>HID</b> 로 옮깁니다. 기판이 스스로 리셋하고 펌웨어가 돕니다.</li></ol></div>
+    </div>
+  </div>
+  <p class="mdp">장치 관리자에 <b>popnio-ts2ppm</b> (HID 게임 컨트롤러), HID 키보드 장치, <b>TinyUSB Serial</b> (COM 포트)이 보이면 정상입니다. 드라이버 설치는 없습니다.</p>
+  <p class="note">스위치 칸과 상태 LED 의 뜻은 10쪽. 소스에서 직접 빌드하는 방법은 <code>firmware/README.md</code> 에 있습니다.</p>
+  <span class="pg">16</span>
+</section>
+
+<!-- ================= main case ================= -->
+<section class="sheet" id="case1">
+  <h2>Case <b>main pcb 케이스 조립 ①</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">9</div>
+      <div class="need"><span class="qty"><svg><use href="#i-case"/></svg><em>4</em><small>다리</small></span><span class="qty"><svg><use href="#i-bolt"/></svg><em>4</em><small>M3×10</small></span><span class="qty"><svg><use href="#i-cap"/></svg><em>4</em><small>고무 패드</small></span></div>
+      <div class="art"><img src="img/c_legs.png" alt="받침 밑에 다리 4개, 받침 안쪽에서 M3×10 나사" width="977" height="715" style="max-height:300px"></div>
+      <div class="cap"><b>다리</b>: 다리 4개를 받침 밑에 대고 <b>받침 안쪽에서</b> M3×10 으로 조입니다 (기판을 얹기 전에). 다리 끝에 고무 패드를 붙입니다. 다리 밑으로 하네스가 지나갑니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">10</div>
+      <div class="need"><span class="qty"><svg><use href="#i-magnet"/></svg><em>8</em><small>Ø6×3</small></span><span class="qty"><svg><use href="#t-glue"/></svg></span></div>
+      <div class="art"><img src="img/c_mag.png" alt="받침 네 구석 주머니에 자석 4개" width="997" height="758" style="max-height:300px"></div>
+      <div class="cap"><b>자석</b>: 받침 네 구석 주머니에 자석을 순간접착제로 붙입니다. 그 위에 새 자석을 그냥 붙게 올리고 윗면에 펜으로 점을 찍은 뒤, 점 찍은 면이 주머니 바닥 쪽으로 가게 뚜껑 네 구석에 붙입니다. 이렇게 하면 극이 저절로 맞습니다. 다 마른 뒤에 덮습니다.</div>
+    </div>
+    <div class="step">
+      <div class="n" style="visibility:hidden">0</div>
+      <div class="need" style="font-size:13px">뚜껑 쪽 자석 4개 (뚜껑을 뒤집은 모습)</div>
+      <div class="art"><img src="img/c_mag2.png" alt="뒤집은 뚜껑의 네 구석 주머니에 자석 4개" width="861" height="585" style="max-height:230px"></div>
+      <div class="cap"><p class="mdp note">뚜껑 밑면. 커넥터 창, 환기 슬릿, 네 구석 자석 자리.</p></div>
+    </div>
+    <div class="step">
+      <div class="n">11</div>
+      <div class="need"><span class="qty"><svg><use href="#i-pcb"/></svg><em>1</em><small>main pcb</small></span><span class="qty"><svg><use href="#i-bolt"/></svg><em>6</em><small>M3×10</small></span></div>
+      <div class="art"><img src="img/c_board.png" alt="기판을 받침에 얹고 구멍 6개에 M3×10" width="989" height="918" style="max-height:300px"></div>
+      <div class="cap"><b>기판</b>: 커넥터 면이 위, USB-C 가 받침 왼쪽 테의 홈 쪽으로 오게 놓고 구멍 6개에 M3×10 을 조입니다. 처음에는 나사산을 내며 들어가니 천천히, 너무 세게 조이지 않습니다.</div>
+    </div>
+  </div>
+  <span class="pg">17</span>
+</section>
+
+<section class="sheet" id="case2">
+  <h2>Case <b>main pcb 케이스 조립 ②</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">12</div>
+      <div class="need"><span class="qty"><svg><use href="#i-cap"/></svg><em>1</em><small>스위치 손잡이</small></span></div>
+      <div class="art"><img src="img/c_knob.png" alt="모드 스위치 레버에 손잡이를 위에서 끼움" width="951" height="800" style="max-height:260px"></div>
+      <div class="cap"><b>스위치 손잡이</b>: 모드 스위치 레버에 손잡이를 끼웁니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">13</div>
+      <div class="need"><span class="qty"><svg><use href="#i-lid"/></svg><em>1</em><small>뚜껑</small></span></div>
+      <div class="art"><img src="img/c_lid.png" alt="뚜껑을 위에서 내려 덮음" width="1091" height="872" style="max-height:300px"></div>
+      <div class="cap"><b>뚜껑</b>: <b>플러그를 꽂기 전에 뚜껑을 먼저 덮습니다.</b> 커넥터마다 창이 있어 플러그는 창으로 꽂습니다. 뚜껑을 열려면 플러그를 먼저 다 뽑습니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">14</div>
+      <div class="need"><span class="qty"><svg><use href="#i-usbc"/></svg><em>1</em></span><span class="qty"><svg><use href="#i-plug24"/></svg><small>24 V 잭 (쓸 때)</small></span></div>
+      <div class="art"><img src="img/c_side.png" alt="왼쪽에서: 24 V 잭 플러그는 뚜껑 벽의 홈으로, USB-C 는 받침 테의 홈으로" width="884" height="454" style="max-height:280px"></div>
+      <div class="cap">24 V 잭 플러그는 뚜껑 왼쪽 벽의 홈으로, USB-C 는 받침 왼쪽 테의 홈으로 들어옵니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">15</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>7</em></span><span class="qty"><svg><use href="#t-tape"/></svg><small>이름표</small></span></div>
+      <div class="art"><img src="img/c_cables.png" alt="뚜껑을 덮은 뒤 플러그를 창으로 꽂은 모습" width="961" height="629" style="max-height:300px"></div>
+      <div class="cap"><p class="mdp">뚜껑을 덮고 플러그를 창으로 꽂은 모습. 왼쪽으로 24 V 잭 플러그와 USB-C 가 들어옵니다.</p><p class="mdp"><b>뚜껑 윗면에는 글자가 없습니다.</b> 뚜껑을 덮으면 커넥터 이름이 안 보이니 이름표를 붙이십시오. 특히 2핀 단자 셋을 구별하십시오: <b>PK L · PK R = 아래 줄 왼쪽의 둘, M7 = 아래 줄 오른쪽 끝.</b></p></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">왼쪽 아래 <b>FG 구멍</b>은 기판 GND 에 이어진 도금 구멍입니다. 뚜껑의 24 V 창이 이 구멍까지 이어져 있어 링 단자와 선을 뺄 수 있습니다.</p></div></div>
+  <span class="pg">18</span>
+</section>
+
+<!-- ================= harness: method ================= -->
+<section class="sheet" id="harness">
+  <h2>Harness <b>캐비닛 하네스 연결</b></h2>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><b>캐비닛 전원을 끄고, USB 를 뽑고</b> 작업합니다.</p></div></div>
+  <div class="cols">
+    <div class="sec"><h3>방법</h3><p class="mdp">캐비닛 하네스의 플러그(XM)는 main pcb 의 단자(XH)에 바로 꽂히지 않습니다. <b>XH – 듀폰 수 케이블</b>을 사이에 씁니다.</p><ol class="mdl"><li>원래 I/O 상자에서 하네스 플러그(M3 · M4 · M6 · M7 · M9 · M10 · M11, DC 24 V, DC 12 V)를 뺍니다. 자르지 않습니다. I/O 상자는 보관합니다.</li><li>케이블의 XH 플러그를 main pcb 의 같은 이름 단자에 꽂습니다.</li><li>케이블 반대쪽의 듀폰 수 핀을 캐비닛 플러그 <b>앞면 구멍</b>(선 반대쪽)에 1번부터 차례로 끝까지 꽂습니다. <b>캐비닛 플러그 n번 구멍 ↔ XH n번, 전부 1:1</b> 입니다.</li><li>캐비닛 플러그의 1번은 <b>선 색</b>으로 찾습니다 (아래 표). 플러그 겉의 각인이나 걸쇠 방향으로 정하지 않습니다. 선 색이 표와 다르면 그 기체의 배선도로 핀 번호를 확인하십시오.</li><li>듀폰 핀이 빠지지 않게 묶음을 고정하고, 선이 당겨지지 않게 여유를 둡니다. 플러그와 듀폰을 감싸는 출력용 고정 부품(커넥터마다 끼움 가이드 + C자 집게)은 <code>enclosure_adapter/</code> 에 있습니다.</li></ol></div>
+    <div class="sec"><figure class="fig" style="width:100%"><div class="ov"><img src="img/b_top.png" alt="main pcb 앞면 (커넥터 면), 위에서 본 모습" width="1482" height="1009"><span class="dot" style="left:91.98%;top:66.61%"></span><span class="mk " style="left:88.48%;top:66.61%">1</span><span class="dot" style="left:68.90%;top:95.24%"></span><span class="mk " style="left:68.90%;top:90.61%">1</span><span class="dot" style="left:96.11%;top:30.29%"></span><span class="mk " style="left:92.61%;top:30.29%">1</span><span class="dot" style="left:96.11%;top:85.83%"></span><span class="mk " style="left:98.84%;top:85.83%">1</span><span class="dot" style="left:9.75%;top:8.56%"></span><span class="mk " style="left:9.75%;top:13.18%">1</span><span class="dot" style="left:36.69%;top:8.56%"></span><span class="mk " style="left:36.69%;top:13.18%">1</span><span class="dot" style="left:83.58%;top:8.56%"></span><span class="mk " style="left:83.58%;top:13.18%">1</span><span class="dot" style="left:90.23%;top:93.29%"></span><span class="mk " style="left:90.23%;top:88.66%">1</span><span class="dot" style="left:61.88%;top:8.56%"></span><span class="mk " style="left:61.88%;top:13.18%">1</span><span class="dot" style="left:37.74%;top:93.29%"></span><span class="mk " style="left:37.74%;top:88.66%">1</span><span class="dot" style="left:47.19%;top:93.29%"></span><span class="mk " style="left:47.19%;top:88.66%">1</span><span class="dot" style="left:8.74%;top:88.15%"></span><span class="mk " style="left:8.74%;top:81.47%">1</span><span class="dot" style="left:75.89%;top:93.18%"></span><span class="mk " style="left:75.89%;top:88.56%">1</span></div><div class="fc">점 = 각 단자의 1번 핀</div></figure><p class="mdp">main pcb 단자의 1번 핀: <b>위 변(M3 · M4 · M9 · M6)과 아래 변(PKL · PKR · M7)은 글자가 바로 읽히게 놓았을 때 왼쪽 끝, 오른쪽 변(M10 · M11)은 아래 끝</b>입니다.</p></div>
+  </div>
+  <div class="sec"><h3>연결 순서</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>순서</th><th>할 일</th><th>✓</th></tr></thead><tbody><tr><td class="p">1</td><td>DC 24 V 플러그 → 24V 단자</td><td><span class="chk"></span></td></tr><tr><td class="p">2</td><td>M3 → M4 → M9 → M6 → M11 → M7 → M10</td><td><span class="chk"></span></td></tr><tr><td class="p">3</td><td>DC 12 V 플러그(YLP) → 12V OUT 의 YL 피그테일</td><td><span class="chk"></span></td></tr><tr><td class="p">4</td><td>팝군 L / R</td><td><span class="chk"></span></td></tr><tr><td class="p">5</td><td>USB-C → 게임 PC. 스위치는 HID</td><td><span class="chk"></span></td></tr><tr><td class="p">6</td><td>캐비닛을 켬 → 상태 LED 초록</td><td><span class="chk"></span></td></tr></tbody></table></div><p class="mdp">연기 · 냄새가 나거나, 램프가 전부 켜지거나, 상태 LED 가 꺼지면 바로 끕니다.</p></div>
+  <span class="pg">19</span>
+</section>
+
+<!-- ================= harness: connectors ================= -->
+<section class="sheet" id="cable-m3m4">
+  <h2>Harness <b>M3 · M4</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">16</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 12P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 256" role="img" aria-label="M3 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 12핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="204"/><rect x="14" y="38" width="6" height="184"/><rect x="312" y="28" width="40" height="204"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/><path d="M66 120 C150 120 230 120 312 120"/><path d="M66 136 C150 136 230 136 312 136"/><path d="M66 152 C150 152 230 152 312 152"/><path d="M66 168 C150 168 230 168 312 168"/><path d="M66 184 C150 184 230 184 312 184"/><path d="M66 200 C150 200 230 200 312 200"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">SW1</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">SW2</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">SW3</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">SW4</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">SW5</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><rect x="74" y="115.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">SW6</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><rect x="74" y="131.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">SW7</text><text x="43" y="156" text-anchor="middle" class="m">8</text><text x="332" y="156" text-anchor="middle" class="m">8</text><rect x="74" y="147.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="149.5" text-anchor="middle" class="m" style="font-size:9.5px">SW8</text><text x="43" y="172" text-anchor="middle" class="m">9</text><text x="332" y="172" text-anchor="middle" class="m">9</text><rect x="74" y="163.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="165.5" text-anchor="middle" class="m" style="font-size:9.5px">SW9</text><text x="43" y="188" text-anchor="middle" class="m">10</text><text x="332" y="188" text-anchor="middle" class="m">10</text><rect x="74" y="179.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="181.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="204" text-anchor="middle" class="m">11</text><text x="332" y="204" text-anchor="middle" class="m">11</text><rect x="74" y="195.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="197.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="220" text-anchor="middle" class="m">12</text><text x="332" y="220" text-anchor="middle" class="m">12</text><text x="190" y="213.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M3</text><text x="332" y="22" text-anchor="middle" class="s">XH 12P</text><text x="20" y="248" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="248" text-anchor="end" class="s">main pcb M3</text></svg></div>
+      <div class="cap"><b>M3 — 버튼 1~9 (12핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>버튼 1</td><td><code>SW1</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class=""><td class="p">2</td><td>버튼 2</td><td><code>SW2</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class=""><td class="p">3</td><td>버튼 3</td><td><code>SW3</code></td><td><span class="sw" style="background:#9467bd"></span>보라</td></tr><tr class=""><td class="p">4</td><td>버튼 4</td><td><code>SW4</code></td><td><span class="sw" style="background:#8a8a8a"></span>회색</td></tr><tr class=""><td class="p">5</td><td>버튼 5</td><td><code>SW5</code></td><td><span class="sw" style="background:#ffffff"></span>흰색</td></tr><tr class=""><td class="p">6</td><td>버튼 6</td><td><code>SW6</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class=""><td class="p">7</td><td>버튼 7</td><td><code>SW7</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class=""><td class="p">8</td><td>버튼 8</td><td><code>SW8</code></td><td><span class="sw" style="background:#9467bd"></span>보라</td></tr><tr class=""><td class="p">9</td><td>버튼 9</td><td><code>SW9</code></td><td><span class="sw" style="background:#8a8a8a"></span>회색</td></tr><tr class="gnd"><td class="p">10</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr><tr class="gnd"><td class="p">11</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr><tr class="nc"><td class="p">12</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr></tbody></table></div><p class="mdp">버튼은 눌리면 GND 에 닿습니다. 1번은 검정 · 검정 · 빈칸의 반대쪽 끝(초록)입니다.</p></div>
+    </div>
+    <div class="step">
+      <div class="n">17</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 11P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 240" role="img" aria-label="M4 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 11핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="188"/><rect x="14" y="38" width="6" height="168"/><rect x="312" y="28" width="40" height="188"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/><path d="M66 120 C150 120 230 120 312 120"/><path d="M66 136 C150 136 230 136 312 136"/><path d="M66 152 C150 152 230 152 312 152"/><path d="M66 168 C150 168 230 168 312 168"/><path d="M66 184 C150 184 230 184 312 184"/><path d="M66 200 C150 200 230 200 312 200"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP1</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP2</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP3</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><rect x="74" y="115.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP4</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><rect x="74" y="131.5" width="11" height="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP5</text><text x="43" y="156" text-anchor="middle" class="m">8</text><text x="332" y="156" text-anchor="middle" class="m">8</text><rect x="74" y="147.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="149.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP6</text><text x="43" y="172" text-anchor="middle" class="m">9</text><text x="332" y="172" text-anchor="middle" class="m">9</text><rect x="74" y="163.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="165.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP7</text><text x="43" y="188" text-anchor="middle" class="m">10</text><text x="332" y="188" text-anchor="middle" class="m">10</text><rect x="74" y="179.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="181.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP8</text><text x="43" y="204" text-anchor="middle" class="m">11</text><text x="332" y="204" text-anchor="middle" class="m">11</text><rect x="74" y="195.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="197.5" text-anchor="middle" class="m" style="font-size:9.5px">LAMP9</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M4</text><text x="332" y="22" text-anchor="middle" class="s">XH 11P</text><text x="20" y="232" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="232" text-anchor="end" class="s">main pcb M4</text></svg></div>
+      <div class="cap"><b>M4 — 버튼 램프 1~9 (11핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+12 V (램프 공통)</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>노랑</td></tr><tr class="nc"><td class="p">2</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class=""><td class="p">3</td><td>램프 1 −</td><td><code>LAMP1</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class=""><td class="p">4</td><td>램프 2 −</td><td><code>LAMP2</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class=""><td class="p">5</td><td>램프 3 −</td><td><code>LAMP3</code></td><td><span class="sw" style="background:#9467bd"></span>보라</td></tr><tr class=""><td class="p">6</td><td>램프 4 −</td><td><code>LAMP4</code></td><td><span class="sw" style="background:#8a8a8a"></span>회색</td></tr><tr class=""><td class="p">7</td><td>램프 5 −</td><td><code>LAMP5</code></td><td><span class="sw" style="background:#ffffff"></span>흰색</td></tr><tr class=""><td class="p">8</td><td>램프 6 −</td><td><code>LAMP6</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class=""><td class="p">9</td><td>램프 7 −</td><td><code>LAMP7</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class=""><td class="p">10</td><td>램프 8 −</td><td><code>LAMP8</code></td><td><span class="sw" style="background:#9467bd"></span>보라</td></tr><tr class=""><td class="p">11</td><td>램프 9 −</td><td><code>LAMP9</code></td><td><span class="sw" style="background:#8a8a8a"></span>회색</td></tr></tbody></table></div><p class="mdp">기판이 램프의 − 쪽을 GND 로 당깁니다. 1번은 노랑(바로 옆이 빈칸)입니다. LED 전구는 극성이 있어서 하나만 안 켜지면 전구를 180° 돌려 끼웁니다.</p></div>
+    </div>
+  </div>
+  <span class="pg">20</span>
+</section>
+
+<section class="sheet" id="cable-m6m7">
+  <h2>Harness <b>M6 · M7</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">18</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 5P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 144" role="img" aria-label="M6 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 5핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="92"/><rect x="14" y="38" width="6" height="72"/><rect x="312" y="28" width="40" height="92"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">TEST</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#8a8a8a" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">SERVICE</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">COIN_SW</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M6</text><text x="332" y="22" text-anchor="middle" class="s">XH 5P</text><text x="20" y="136" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="136" text-anchor="end" class="s">main pcb M6</text></svg></div>
+      <div class="cap"><b>M6 — TEST · SERVICE · COIN (5핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>TEST</td><td><code>TEST</code></td><td><span class="sw" style="background:#9467bd"></span>보라</td></tr><tr class=""><td class="p">2</td><td>SERVICE</td><td><code>SERVICE</code></td><td><span class="sw" style="background:#8a8a8a"></span>회색</td></tr><tr class=""><td class="p">3</td><td>코인 스위치</td><td><code>COIN_SW</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class="gnd"><td class="p">4</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr><tr class="gnd"><td class="p">5</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr></tbody></table></div></div>
+    </div>
+    <div class="step">
+      <div class="n">19</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 2P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 96" role="img" aria-label="M7 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 2핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="44"/><rect x="14" y="38" width="6" height="24"/><rect x="312" y="28" width="40" height="44"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">COUNTER</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M7</text><text x="332" y="22" text-anchor="middle" class="s">XH 2P</text><text x="20" y="88" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="88" text-anchor="end" class="s">main pcb M7</text></svg></div>
+      <div class="cap"><b>M7 — 코인 카운터 (2핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+12 V</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>노랑</td></tr><tr class=""><td class="p">2</td><td>카운터 −</td><td><code>COUNTER</code></td><td><span class="sw" style="background:#ffffff"></span>흰색</td></tr></tbody></table></div><p class="mdp">코인 스위치가 눌릴 때마다 기판이 50 ms 펄스를 냅니다.</p></div>
+    </div>
+  </div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><b>M7 의 1번은 +12 V 입니다. 팝군 플러그(같은 2핀)를 M7 에 꽂고 누르면 12 V 가 단락됩니다.</b> 이름표로 구별하십시오.</p></div></div>
+  <span class="pg">21</span>
+</section>
+
+<section class="sheet" id="cable-m9m11">
+  <h2>Harness <b>M9 · M11</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">20</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 9P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 208" role="img" aria-label="M9 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 9핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="156"/><rect x="14" y="38" width="6" height="136"/><rect x="312" y="28" width="40" height="156"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#9467bd" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">WOOFER_R</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">WOOFER_G</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">WOOFER_B</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="156" text-anchor="middle" class="m">8</text><text x="332" y="156" text-anchor="middle" class="m">8</text><text x="190" y="149.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="172" text-anchor="middle" class="m">9</text><text x="332" y="172" text-anchor="middle" class="m">9</text><text x="190" y="165.5" text-anchor="middle" class="m" style="font-size:9.5px">—</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M9</text><text x="332" y="22" text-anchor="middle" class="s">XH 9P</text><text x="20" y="200" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="200" text-anchor="end" class="s">main pcb M9</text></svg></div>
+      <div class="cap"><b>M9 — 우퍼 RGB (9핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+12 V</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>노랑</td></tr><tr class="nc"><td class="p">2</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class=""><td class="p">3</td><td>우퍼 R −</td><td><code>WOOFER_R</code></td><td><span class="sw" style="background:#9467bd"></span>보라</td></tr><tr class=""><td class="p">4</td><td>우퍼 G −</td><td><code>WOOFER_G</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class=""><td class="p">5</td><td>우퍼 B −</td><td><code>WOOFER_B</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class="nc"><td class="p">6</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class="nc"><td class="p">7</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class="nc"><td class="p">8</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr><tr class="nc"><td class="p">9</td><td>(비어 있음)</td><td><code>—</code></td><td><span style="color:#9a9a9a">—</span></td></tr></tbody></table></div></div>
+    </div>
+    <div class="step">
+      <div class="n">21</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 3P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 112" role="img" aria-label="M11 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 3핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="60"/><rect x="14" y="38" width="6" height="40"/><rect x="312" y="28" width="40" height="60"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">BLOCKER</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#e8b800" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">+12V_CAB</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M11</text><text x="332" y="22" text-anchor="middle" class="s">XH 3P</text><text x="20" y="104" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="104" text-anchor="end" class="s">main pcb M11</text></svg></div>
+      <div class="cap"><b>M11 — 코인 도어 (3핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>블로커 채널 출력 (−)</td><td><code>BLOCKER</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class="pwr"><td class="p">2</td><td>+12 V (상시)</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>노랑</td></tr><tr class="pwr"><td class="p">3</td><td>+12 V (상시)</td><td><code>+12V_CAB</code></td><td><span class="sw" style="background:#e8b800"></span>노랑</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+  <span class="pg">22</span>
+</section>
+
+<section class="sheet" id="cable-m10pk">
+  <h2>Harness <b>M10 · PKL · PKR</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">22</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH 7P – 듀폰</small></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 176" role="img" aria-label="M10 케이블: 왼쪽 듀폰 수 핀 (캐비닛 플러그 구멍에 꽂음), 오른쪽 XH 7핀, 같은 번호끼리 1:1"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="20" y="28" width="46" height="124"/><rect x="14" y="38" width="6" height="104"/><rect x="312" y="28" width="40" height="124"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M66 40 C150 40 230 40 312 40"/><path d="M66 56 C150 56 230 56 312 56"/><path d="M66 72 C150 72 230 72 312 72"/><path d="M66 88 C150 88 230 88 312 88"/><path d="M66 104 C150 104 230 104 312 104"/><path d="M66 120 C150 120 230 120 312 120"/><path d="M66 136 C150 136 230 136 312 136"/></g><text x="43" y="44" text-anchor="middle" class="m">1</text><text x="332" y="44" text-anchor="middle" class="m">1</text><rect x="74" y="35.5" width="11" height="9" fill="#d62728" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="37.5" text-anchor="middle" class="m" style="font-size:9.5px">+5V_M10</text><text x="43" y="60" text-anchor="middle" class="m">2</text><text x="332" y="60" text-anchor="middle" class="m">2</text><rect x="74" y="51.5" width="11" height="9" fill="#d62728" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="53.5" text-anchor="middle" class="m" style="font-size:9.5px">+5V_M10</text><text x="43" y="76" text-anchor="middle" class="m">3</text><text x="332" y="76" text-anchor="middle" class="m">3</text><rect x="74" y="67.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="69.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="92" text-anchor="middle" class="m">4</text><text x="332" y="92" text-anchor="middle" class="m">4</text><rect x="74" y="83.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="85.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="108" text-anchor="middle" class="m">5</text><text x="332" y="108" text-anchor="middle" class="m">5</text><rect x="74" y="99.5" width="11" height="9" fill="#1f77b4" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="101.5" text-anchor="middle" class="m" style="font-size:9.5px">UNIT_TXD</text><text x="43" y="124" text-anchor="middle" class="m">6</text><text x="332" y="124" text-anchor="middle" class="m">6</text><rect x="74" y="115.5" width="11" height="9" fill="#2ca02c" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="117.5" text-anchor="middle" class="m" style="font-size:9.5px">UNIT_RXD</text><text x="43" y="140" text-anchor="middle" class="m">7</text><text x="332" y="140" text-anchor="middle" class="m">7</text><rect x="74" y="131.5" width="11" height="9" fill="#111111" stroke="#1b1b1b" stroke-width="1"/><text x="190" y="133.5" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="43" y="22" text-anchor="middle" class="s">캐비닛 플러그 M10</text><text x="332" y="22" text-anchor="middle" class="s">XH 7P</text><text x="20" y="168" class="s">듀폰 수 핀 → 플러그 앞면 구멍</text><text x="352" y="168" text-anchor="end" class="s">main pcb M10</text></svg></div>
+      <div class="cap"><b>M10 — 상판 LED 유닛 (7핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th><th>캐비닛 선 색 (참고)</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td>+5 V</td><td><code>+5V_M10</code></td><td><span class="sw" style="background:#d62728"></span>빨강</td></tr><tr class="pwr"><td class="p">2</td><td>+5 V</td><td><code>+5V_M10</code></td><td><span class="sw" style="background:#d62728"></span>빨강</td></tr><tr class="gnd"><td class="p">3</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr><tr class="gnd"><td class="p">4</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr><tr class=""><td class="p">5</td><td>유닛 TXD (유닛 → 기판)</td><td><code>UNIT_TXD</code></td><td><span class="sw" style="background:#1f77b4"></span>파랑</td></tr><tr class=""><td class="p">6</td><td>유닛 RXD (기판 → 유닛)</td><td><code>UNIT_RXD</code></td><td><span class="sw" style="background:#2ca02c"></span>초록</td></tr><tr class="gnd"><td class="p">7</td><td>GND</td><td><code>GND</code></td><td><span class="sw" style="background:#111111"></span>검정</td></tr></tbody></table></div><p class="mdp">시리얼은 RS-232 레벨이고 변환 칩이 기판에 있습니다. 고를 것이 없습니다. 1번은 빨강 · 빨강 쪽 끝입니다. <b>M10 은 24 V 를 끈 채로 꽂고 뺍니다.</b> 유닛이 응답하면 상태 LED 의 1 Hz 깜빡임이 멈춥니다 (전원을 넣고 2초 뒤 첫 시도, 실패하면 60초마다 다시 시도).</p></div>
+    </div>
+    <div class="step">
+      <div class="n">23</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xh"/></svg><em>2</em><small>XH 2P</small></span><span class="qty"><svg><use href="#i-popkun"/></svg><em>2</em></span></div>
+      <div class="art"><svg class="wire" viewBox="0 0 380 120" role="img" aria-label="팝군 스위치의 두 선이 XH 2핀 플러그로 main pcb 의 PKL 또는 PKR 에 바로 꽂힘"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="300" y="34" width="46" height="44"/><rect x="20" y="30" width="70" height="52" rx="26"/></g><g stroke="#1b1b1b" stroke-width="1.6" fill="none"><path d="M90 46 C170 46 220 46 300 46"/><path d="M90 66 C170 66 220 66 300 66"/></g><text x="323" y="50" text-anchor="middle" class="m">1</text><text x="195" y="43" text-anchor="middle" class="m" style="font-size:9.5px">JOYL / JOYR</text><text x="323" y="70" text-anchor="middle" class="m">2</text><text x="195" y="63" text-anchor="middle" class="m" style="font-size:9.5px">GND</text><text x="55" y="60" text-anchor="middle" class="s">팝군</text><text x="323" y="24" text-anchor="middle" class="s">XH 2P</text><text x="346" y="100" text-anchor="end" class="s">main pcb PKL / PKR</text></svg></div>
+      <div class="cap"><b>팝군 L / R (PKL · PKR, 2핀)</b> <div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>팝군 스위치 (눌리면 GND)</td><td><code>JOYL</code></td></tr><tr class="gnd"><td class="p">2</td><td>GND</td><td><code>GND</code></td></tr></tbody></table></div><ul class="mdl"><li><b>스위치만</b> 받습니다. LED 출력과 12 V 는 없습니다.</li><li>듀폰 케이블 없이 XH 2P 플러그를 기판에 바로 꽂습니다.</li><li>팝군의 LED 는 extend pcb 의 D1 PK L · D2 PK R 단자에 12 V 주소형 띠로 답니다. 그 단자에는 스위치 구멍도 있어서, extend 를 쓰면 팝군의 선을 전부 extend 쪽에 꽂아도 됩니다 (9장).</li></ul><p class="mdp note">PKR 도 같은 배치입니다 (1번 넷만 JOYR).</p></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><b>그 밖</b></p><ul class="mdl"><li>카드 리더(10키 포함)는 이 기판과 별개입니다. 게임 PC 의 시리얼 포트에 직접 연결합니다.</li></ul></div></div>
+  <span class="pg">23</span>
+</section>
+
+<!-- ================= harness adapter ================= -->
+<section class="sheet" id="guide1">
+  <h2>Guide <b>끼움 가이드 ① 듀폰 꽂기 · 아래 조각</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">24</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xhp"/></svg><em>1</em><small>XH – 듀폰 수</small></span></div>
+      <div class="art"><img src="img/k_pin.png" alt="듀폰 수 핀 하나: 하우징 위로 핀이 나와 있음" width="79" height="700" style="max-height:200px"></div>
+      <div class="cap">케이블 한쪽은 main pcb 에 꽂는 <b>XH 플러그</b>, 반대쪽은 선마다 따로 달린 <b>듀폰 수 핀</b>입니다. 선은 XH 1번부터 차례로 1, 2, 3 … 입니다. 헷갈리지 않게 XH 1번 선에 표시를 해 둡니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">25</div>
+      <div class="need"><span class="qty"><svg><use href="#i-xmr"/></svg><em>1</em><small>캐비닛 플러그</small></span></div>
+      <div class="art"><img src="img/k_plugin.png" alt="캐비닛 플러그 앞면 구멍에 듀폰 수 핀을 1번부터 하나씩 꽂음" width="361" height="939" style="max-height:300px"></div>
+      <div class="cap"><p class="mdp">케이블 반대쪽의 듀폰 수 핀을 캐비닛 플러그 <b>앞면 구멍</b>(선 반대쪽)에 1번부터 차례로 끝까지 꽂습니다. <b>캐비닛 플러그 n번 구멍 ↔ XH n번, 전부 1:1</b> 입니다.</p><p class="mdp">캐비닛 플러그의 1번은 <b>선 색</b>으로 찾습니다 (아래 표). 플러그 겉의 각인이나 걸쇠 방향으로 정하지 않습니다. 선 색이 표와 다르면 그 기체의 배선도로 핀 번호를 확인하십시오.</p></div>
+    </div>
+    <div class="step wide">
+      <div class="n">26</div>
+      <div class="need"><span class="qty"><svg><use href="#i-case"/></svg><em>1</em><small>아래 조각</small></span></div>
+      <div class="art"><img src="img/k_bottom.png" alt="핀을 꽂은 묶음을 아래 조각에 얹음: 플러그는 넓은 칸, 듀폰 하우징은 좁은 칸" width="801" height="813" style="max-height:340px"></div>
+      <div class="cap">핀을 다 꽂은 묶음을 <b>아래 조각</b>(맞춤 턱이 없는 쪽)에 눕혀 얹습니다. 캐비닛 플러그는 <b>넓은 칸</b>, 듀폰 하우징은 <b>좁은 칸</b>에 들어가고, 선은 양 끝벽의 슬롯과 구멍으로 나갑니다. 플러그의 <b>걸쇠가 위</b>를 보게 놓습니다. 하우징이 플러그에서 떨어지지 않게 묶음째 잡고 놓습니다.</div>
+    </div>
+  </div>
+  <span class="pg">24</span>
+</section>
+
+<section class="sheet" id="guide2">
+  <h2>Guide <b>끼움 가이드 ② 위 조각 · 고정</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">27</div>
+      <div class="need"><span class="qty"><svg><use href="#i-case"/></svg><em>1</em><small>위 조각</small></span></div>
+      <div class="art"><img src="img/k_top.png" alt="위 조각을 덮음: 양 끝의 맞춤 턱이 아래 조각 홈에 들어감" width="712" height="773" style="max-height:290px"></div>
+      <div class="cap"><b>위 조각</b>을 덮습니다. 옆면에 새긴 <b>"1"</b> 이 1번 핀 쪽입니다. 양 끝의 짧은 <b>맞춤 턱</b>이 아래 조각 홈에 들어가고 두 조각이 <b>틈 없이</b> 붙어야 합니다. 안 붙으면 억지로 누르지 말고, 듀폰 핀이 끝까지 들어갔는지와 걸쇠가 위를 보는지 확인합니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">28</div>
+      <div class="need"><span class="qty"><svg><use href="#t-tape"/></svg><em>2</em><small>케이블 타이 2.5 mm</small></span></div>
+      <div class="art"><img src="img/k_tie.png" alt="둘레 홈 두 군데에 케이블 타이를 한 바퀴씩" width="847" height="660" style="max-height:290px"></div>
+      <div class="cap"><b>케이블 타이 (권장)</b>: 둘레 <b>홈 두 군데</b>(플러그 쪽 · 듀폰 쪽)에 폭 2.5 mm 타이를 한 바퀴씩 감아 조이고 꼬리를 자릅니다. 써 본 방법 가운데 이것이 가장 잘 잡았습니다. 풀 때는 타이만 자르고 가이드는 다시 씁니다.</div>
+    </div>
+    <div class="step">
+      <div class="n" style="visibility:hidden">0</div>
+      <div class="need"><span class="qty"><svg><use href="#i-ret"/></svg><em>2</em><small>C자 집게</small></span></div>
+      <div class="art"><img src="img/k_cclip.png" alt="C자 집게 두 개를 타이 홈 자리에 옆에서 눌러 끼움" width="1070" height="593" style="max-height:250px"></div>
+      <div class="cap"><b>다른 방법 — C자 집게</b>: 타이 대신 집게 2개를 같은 홈 자리에 <b>옆에서</b> 눌러 끼웁니다. "C" 표시가 플러그 쪽, "D" 표시가 듀폰 쪽입니다.</div>
+    </div>
+    <div class="step">
+      <div class="n" style="visibility:hidden">0</div>
+      <div class="need" style="font-size:13px">집게를 끼운 모습</div>
+      <div class="art"><img src="img/k_cclip_on.png" alt="C자 집게 두 개를 끼운 가이드" width="847" height="660" style="max-height:250px"></div>
+      <div class="cap">집게는 손으로 빠지므로 커넥터를 다시 열고 닫을 수 있습니다. 자주 여닫을 자리가 아니면 케이블 타이를 씁니다.</div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp">M3 · M4 · M6 · M7 · M9 · M10 · M11 일곱 개 모두 같은 순서입니다. 가이드 바깥면에 커넥터 이름과 핀 수, 그리고 <b>CABINET</b>(캐비닛 플러그 쪽) / <b>DUPONT</b>(듀폰 쪽)이 새겨져 있습니다. 선이 당겨지지 않게 여유를 둡니다. 팝군(PKL · PKR)은 가이드 없이 XH 2P 플러그를 기판에 바로 꽂습니다.</p></div></div>
+  <span class="pg">25</span>
+</section>
+
+<!-- ================= extend: top view ================= -->
+<section class="sheet" id="ext-top">
+  <h2>Extend <b>extend pcb 앞면 — 단자 이름</b></h2>
+  <figure class="fig" style="max-width:700px;margin:0 auto;width:100%"><div class="ov"><img src="img/e_top.png" alt="extend pcb 앞면 (커넥터 면), 위에서 본 모습" width="1477" height="1009"><span class="mk t" style="left:7.87%;top:5.20%">B1</span><span class="mk t" style="left:18.40%;top:5.20%">B2</span><span class="mk t" style="left:28.93%;top:5.20%">B3</span><span class="mk t" style="left:39.47%;top:5.20%">B4</span><span class="mk t" style="left:50.00%;top:5.20%">B5</span><span class="mk t" style="left:60.53%;top:5.20%">B6</span><span class="mk t" style="left:71.07%;top:5.20%">B7</span><span class="mk t" style="left:81.60%;top:5.20%">B8</span><span class="mk t" style="left:92.13%;top:5.20%">B9</span><span class="mk t" style="left:11.80%;top:29.82%">D1 PK L</span><span class="mk t" style="left:88.20%;top:29.82%">D2 PK R</span><span class="mk t" style="left:11.80%;top:50.89%">D3 TOP</span><span class="mk t" style="left:88.20%;top:50.89%">D4 SPK</span><span class="mk t" style="left:11.80%;top:68.36%">D5 MON</span><span class="mk t" style="left:88.20%;top:68.36%">D6 PANEL</span><span class="mk t" style="left:18.26%;top:82.85%">D7 CAB</span><span class="mk t" style="left:49.30%;top:94.21%">LED BUS</span><span class="mk t" style="left:66.15%;top:94.21%">SW BUS</span><span class="mk t w" style="left:26.13%;top:50.58%">12V A</span><span class="mk t w" style="left:73.87%;top:50.58%">12V B</span></div></figure>
+  <p class="mdp">extend pcb 앞면. 위 변: 버튼 단자 B1~B9 / 왼쪽 변: D1 PK L · D3 TOP · D5 MON / 오른쪽 변: D2 PK R · D4 SPK · D6 PANEL / 아래 변: D7 CAB · LED BUS · SW BUS.</p>
+  <div class="sec"><h3>전원 레일</h3><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>레일 A</th><th>레일 B</th></tr></thead><tbody><tr><td>맡는 단자</td><td>버튼 B1~B9, D1 PK L, D3 TOP, D5 MON, D7 CAB</td><td>D2 PK R, D4 SPK, D6 PANEL</td></tr><tr><td>전압</td><td>약 11.2 V</td><td>약 11.2 V</td></tr><tr><td>한계</td><td>3 A</td><td>3 A</td></tr><tr><td>표시 LED (앞면)</td><td>12V A</td><td>12V B</td></tr></tbody></table></div><ul class="mdl"><li>단자마다 자동 복귀 퓨즈가 있습니다: 띠 단자 1.5 A, 버튼 전원 0.75 A (9개 합).</li><li>레일은 약 12.8 V 를 넘으면 스스로 끊습니다 (과전압 차단).</li><li><b>main pcb 에 USB 가 꽂혀 있을 때만 12 V 가 켜집니다.</b> USB 를 뽑거나 PC 가 꺼지면 LED 전원도 꺼집니다.</li><li>펌웨어가 전류를 어림해서 한계를 넘으면 전체 밝기를 자동으로 낮춥니다. 한계는 레일 A ≤ 3 A, 레일 B ≤ 3 A, 24 V 쪽 합계 ≤ 예산(기본 2 A)입니다.</li><li><span class="uv">[미확인]</span> 24 V 쪽 예산은 2.6 A 까지 올릴 수 있게 돼 있지만, main pcb 의 LED 버스 다이오드 온도를 재기 전에는 2 A 에서 올리지 마십시오. 전류 계수(LED 당 25 mA)도 재지 않은 어림값입니다.</li></ul></div>
+  <span class="pg">26</span>
+</section>
+
+<!-- ================= extend: cables ================= -->
+<section class="sheet" id="ext-cables">
+  <h2>Extend <b>main pcb 와 잇는 케이블 2개</b></h2>
+  <svg class="wire" viewBox="0 0 700 150" role="img" aria-label="main pcb 의 Extend-LED 와 extend pcb 의 LED BUS 를 20핀 케이블로, Extend-Key 와 SW BUS 를 12핀 케이블로 잇는다"><g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="10" y="14" width="200" height="122" fill="#f1f1f1"/><rect x="490" y="14" width="200" height="122" fill="#f1f1f1"/><rect x="120" y="34" width="90" height="30"/><rect x="120" y="88" width="90" height="30"/><rect x="490" y="34" width="90" height="30"/><rect x="490" y="88" width="90" height="30"/></g><g fill="none" stroke="#1b1b1b"><path d="M210 49H490" stroke-width="7"/><path d="M210 49H490" stroke="#fff" stroke-width="3.6"/><path d="M210 103H490" stroke-width="5"/><path d="M210 103H490" stroke="#fff" stroke-width="2"/></g><text x="18" y="30" class="h" style="font-weight:700">main pcb</text><text x="682" y="30" text-anchor="end" style="font-weight:700">extend pcb</text><text x="165" y="53" text-anchor="middle" class="m">Extend-LED</text><text x="165" y="107" text-anchor="middle" class="m">Extend-Key</text><text x="535" y="53" text-anchor="middle" class="m">LED BUS</text><text x="535" y="107" text-anchor="middle" class="m">SW BUS</text><text x="350" y="40" text-anchor="middle" class="s">JST PHD 2×10 (20핀)</text><text x="350" y="66" text-anchor="middle" class="s">+24 V, GND, 데이터 D0~D7, EN</text><text x="350" y="94" text-anchor="middle" class="s">JST PHD 2×6 (12핀)</text><text x="350" y="120" text-anchor="middle" class="s">버튼 1~9, 팝군 L · R 스위치, GND</text><text x="222" y="80" class="s">1</text><text x="478" y="80" text-anchor="end" class="s">1</text><text x="350" y="80" text-anchor="middle" class="s">1 : 1</text></svg>
+  <p class="mdp">20핀과 12핀은 크기가 달라 서로 바뀌어 꽂히지 않습니다. <b>두 케이블 모두 같은 번호끼리 1:1</b> 이어야 동작합니다. 뒤집힌 케이블을 꽂아도 망가지지는 않지만 LED 가 켜지지 않거나 버튼 하나가 눌린 채로 읽힙니다.</p>
+  <div class="cols">
+    <div class="sec"><h3><b>Extend-LED / LED BUS 핀 표</b></h3><div class="tblwrap"><table class="tbl"><thead><tr><th>핀</th><th>신호</th><th>핀</th><th>신호</th></tr></thead><tbody><tr><td class="p">1</td><td class=""><b>+24 V</b></td><td class="p">2</td><td class=""><b>+24 V</b></td></tr><tr><td class="p">3</td><td class="">GND</td><td class="p">4</td><td class="">GND</td></tr><tr><td class="p">5</td><td class="">D0</td><td class="p">6</td><td class="">D1</td></tr><tr><td class="p">7</td><td class="">GND</td><td class="p">8</td><td class="">EN</td></tr><tr><td class="p">9</td><td class="">D2</td><td class="p">10</td><td class="">D3</td></tr><tr><td class="p">11</td><td class="">D4</td><td class="p">12</td><td class="">D5</td></tr><tr><td class="p">13</td><td class="">GND</td><td class="p">14</td><td class="">GND</td></tr><tr><td class="p">15</td><td class="">D6</td><td class="p">16</td><td class="">D7</td></tr><tr><td class="p">17</td><td class="">GND</td><td class="p">18</td><td class="">GND</td></tr><tr><td class="p">19</td><td class=""><b>+24 V</b></td><td class="p">20</td><td class=""><b>+24 V</b></td></tr></tbody></table></div></div>
+    <div class="sec"><h3><b>Extend-Key / SW BUS 핀 표</b></h3><div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷</th></tr></thead><tbody><tr class=""><td class="p">1</td><td>버튼 1</td><td><code>SW1</code></td></tr><tr class=""><td class="p">2</td><td>버튼 2</td><td><code>SW2</code></td></tr><tr class=""><td class="p">3</td><td>버튼 3</td><td><code>SW3</code></td></tr><tr class=""><td class="p">4</td><td>버튼 4</td><td><code>SW4</code></td></tr><tr class=""><td class="p">5</td><td>버튼 5</td><td><code>SW5</code></td></tr><tr class=""><td class="p">6</td><td>버튼 6</td><td><code>SW6</code></td></tr><tr class=""><td class="p">7</td><td>버튼 7</td><td><code>SW7</code></td></tr><tr class=""><td class="p">8</td><td>버튼 8</td><td><code>SW8</code></td></tr><tr class=""><td class="p">9</td><td>버튼 9</td><td><code>SW9</code></td></tr><tr class=""><td class="p">10</td><td>팝군 L</td><td><code>JOYL</code></td></tr><tr class=""><td class="p">11</td><td>팝군 R</td><td><code>JOYR</code></td></tr><tr class="gnd"><td class="p">12</td><td>GND</td><td><code>GND</code></td></tr></tbody></table></div></div>
+  </div>
+  <div class="cols">
+    <div class="sec"><h3><b>케이블을 직접 만들 때</b></h3><ul class="mdl"><li>24AWG 연선. +24 V(1 · 2 · 19 · 20번)는 빨강, GND 는 검정으로 하면 확인이 쉽습니다.</li><li>래칫식 압착기를 쓰고, 단자 몇 개로 먼저 연습한 뒤 당겨서 확인합니다.</li><li>번호대로 1:1 로 만듭니다.</li></ul></div>
+    <div class="sec"><h3><b>처음 꽂기 전에 (꼭)</b></h3><div class="step" style="row-gap:6px"><div class="n">29</div><div class="need"><span class="qty"><svg><use href="#t-meter"/></svg></span><span class="qty"><svg><use href="#i-ph"/></svg><em>2</em><small>PHD</small></span></div><div class="cap"><ol class="mdl"><li>멀티미터 도통: 핀마다 양 끝의 같은 번호가 이어져 있는지. +24 V 핀(1 · 2 · 19 · 20)이 다른 핀과 이어져 있지 않은지.</li><li>PHD 플러그의 삼각 표시가 기판 실크의 삼각 표시와 같은 쪽인지.</li><li>20핀 케이블을 <b>main 쪽만</b> 꽂고 24 V 와 USB 를 넣습니다. 반대쪽 끝에서: 1 · 2 · 19 · 20번 = 24 V, 8번(EN) = 약 4.4~4.9 V, 데이터 핀 = 0 V 근처. 데이터 핀에 5 V 나 24 V 가 보이면 안 됩니다.</li><li>전원을 끄고 extend 에 꽂습니다. <b>Extend-LED 는 전원을 끈 채로 꽂고 뺍니다.</b></li></ol></div></div></div>
+  </div>
+  <span class="pg">27</span>
+</section>
+
+<!-- ================= extend: first checks ================= -->
+<section class="sheet" id="ext-check">
+  <h2>Extend <b>첫 확인 (버튼 · 띠를 꽂기 전에)</b></h2>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><p class="mdp"><span class="uv">[미확인]</span> extend pcb 와 LED 버스 펌웨어는 아직 실물에서 돌려 보지 않았습니다. 아래 순서로, 비싼 부품은 마지막에 꽂으십시오.</p></div></div>
+  <div class="steps one">
+    <div class="step wide">
+      <div class="n">30</div>
+      <div class="need"><span class="qty"><svg><use href="#t-meter"/></svg><small>DC V</small></span><span class="qty"><svg><use href="#i-ret"/></svg><em>1</em><small>12 V 띠</small></span></div>
+      <div class="art" style="max-width:520px;margin:0 auto;width:100%"><div class="ov"><img src="img/e_top.png" alt="extend pcb 앞면 (커넥터 면), 위에서 본 모습" width="1477" height="1009"><span class="dot" style="left:4.36%;top:4.63%"></span><span class="mk " style="left:4.36%;top:9.26%">1</span><span class="dot" style="left:14.89%;top:4.63%"></span><span class="mk " style="left:14.89%;top:9.26%">1</span><span class="dot" style="left:25.42%;top:4.63%"></span><span class="mk " style="left:25.42%;top:9.26%">1</span><span class="dot" style="left:35.96%;top:4.63%"></span><span class="mk " style="left:35.96%;top:9.26%">1</span><span class="dot" style="left:46.49%;top:4.63%"></span><span class="mk " style="left:46.49%;top:9.26%">1</span><span class="dot" style="left:57.02%;top:4.63%"></span><span class="mk " style="left:57.02%;top:9.26%">1</span><span class="dot" style="left:67.55%;top:4.63%"></span><span class="mk " style="left:67.55%;top:9.26%">1</span><span class="dot" style="left:78.09%;top:4.63%"></span><span class="mk " style="left:78.09%;top:9.26%">1</span><span class="dot" style="left:88.62%;top:4.63%"></span><span class="mk " style="left:88.62%;top:9.26%">1</span><span class="dot" style="left:42.98%;top:93.18%"></span><span class="mk " style="left:42.98%;top:88.56%">1</span><span class="dot" style="left:8.04%;top:21.54%"></span><span class="mk " style="left:4.53%;top:21.54%">1</span><span class="dot" style="left:91.96%;top:38.09%"></span><span class="mk " style="left:95.47%;top:38.09%">1</span><span class="dot" style="left:62.64%;top:93.18%"></span><span class="mk " style="left:62.64%;top:88.56%">1</span><span class="dot" style="left:8.04%;top:46.21%"></span><span class="mk " style="left:4.53%;top:46.21%">1</span><span class="dot" style="left:91.96%;top:55.56%"></span><span class="mk " style="left:95.47%;top:55.56%">1</span><span class="dot" style="left:8.04%;top:63.68%"></span><span class="mk " style="left:4.53%;top:63.68%">1</span><span class="dot" style="left:91.96%;top:73.04%"></span><span class="mk " style="left:95.47%;top:73.04%">1</span><span class="dot" style="left:8.75%;top:88.35%"></span><span class="mk " style="left:8.75%;top:93.49%">1</span></div></div>
+      <div class="cap"><p class="mdp note">점 = 각 단자의 1번 (띠 단자는 +12V 구멍, B1~B9 · LED BUS · SW BUS 는 1번 핀).</p><ol class="mdl"><li>케이블 2개로 main 과 잇고 24 V 를 넣습니다. USB 를 꽂으면 <b>12V A · 12V B LED 가 둘 다 켜지고</b>, 띠 단자의 +12V ↔ GND 가 <b>10.9~11.6 V</b> 인지 잽니다. USB 를 뽑으면 꺼져야 합니다.</li><li>싼 12 V 띠 하나로 채널을 확인합니다. 설정 페이지(11장)의 "Strips in turn R·G·B" 시험을 켜고, 띠를 D1 … D7 에 <b>하나씩</b> 옮겨 꽂으며 제 차례에만 빨강 → 초록 → 파랑으로 켜지는지 봅니다. 빨강과 초록이 바뀌어 나오면 그 띠의 Colour order 를 RGB 로 바꿉니다.</li><li>꺼지는지: HID 모드에서 게임 없이 = 꺼짐 / KBD = 무늬 / UPD = 꺼짐 / USB 뽑기 = 꺼짐.</li><li>RGB 버튼 <b>1개만</b> 꽂아 색 · 밝기 · 스위치를 확인합니다.</li><li>문제가 없으면 나머지를 꽂습니다.</li></ol></div>
+    </div>
+  </div>
+  <span class="pg">28</span>
+</section>
+
+<!-- ================= extend: RGB buttons, strips ================= -->
+<section class="sheet" id="ext-btn">
+  <h2>Extend <b>RGB 버튼 — D0, 단자 B1~B9 (JST PH 6핀)</b></h2>
+  <div class="cols">
+    <div><div class="tblwrap"><table class="tbl "><thead><tr><th>핀</th><th>신호</th><th>넷 (n = 버튼 번호)</th></tr></thead><tbody><tr class="gnd"><td class="p">1</td><td>GND (스위치 공통)</td><td><code>GND</code></td></tr><tr class=""><td class="p">2</td><td>스위치</td><td><code>SWn</code></td></tr><tr class="pwr"><td class="p">3</td><td>+12 V (LED 공통)</td><td><code>+12V_BTN</code></td></tr><tr class=""><td class="p">4</td><td>LED R</td><td><code>Bn_R</code></td></tr><tr class=""><td class="p">5</td><td>LED G</td><td><code>Bn_G</code></td></tr><tr class=""><td class="p">6</td><td>LED B</td><td><code>Bn_B</code></td></tr></tbody></table></div></div>
+    <div><ul class="mdl"><li>산와 OBSA-LHS7F2-LED-7-12V 와 같은 핀 순서입니다. PHR-6 양끝 1:1 케이블로 버튼과 잇습니다. 1번 핀은 각 단자의 왼쪽입니다.</li><li>B1~B9 = 버튼 1~9. 스위치 신호는 SW BUS 케이블로 main pcb 에 돌아가 M3 의 같은 버튼과 병렬이 됩니다.</li><li>RGB 버튼으로 바꾼 자리의 옛 하네스 플러그는 <b>자르지 말고 빼서 묶어 둡니다.</b></li><li>색은 게임의 <code>Button n R/G/B</code> 그대로입니다. 색 없이 켜짐 신호만 오는 게임에서는 흰색으로 켜집니다.</li><li>버튼 불빛을 옛 램프(M4)와 RGB 버튼 중 어디로 보낼지는 시리얼 명령 <code>lg btn=</code> 으로 고릅니다 (17장).</li></ul></div>
+  </div>
+  <div class="sec"><h3>띠 단자 D1~D7 (푸시인)</h3><div class="tblwrap"><table class="tbl "><thead><tr><th>단자</th><th>실크</th><th>용도</th><th>레일</th><th>기본 LED 수</th><th>1번 구멍 (+12V)</th></tr></thead><tbody><tr class=""><td class="p">D1</td><td><b>D1 PK L</b></td><td>팝군 왼쪽</td><td>A</td><td>16</td><td>위</td></tr><tr class=""><td class="p">D2</td><td><b>D2 PK R</b></td><td>팝군 오른쪽</td><td>B</td><td>16</td><td>아래</td></tr><tr class=""><td class="p">D3</td><td><b>D3 TOP</b></td><td>타이틀(상판)</td><td>A</td><td>44</td><td>위</td></tr><tr class=""><td class="p">D4</td><td><b>D4 SPK</b></td><td>스피커</td><td>B</td><td>40</td><td>아래</td></tr><tr class=""><td class="p">D5</td><td><b>D5 MON</b></td><td>모니터</td><td>A</td><td>18</td><td>위</td></tr><tr class=""><td class="p">D6</td><td><b>D6 PANEL</b></td><td>조작 패널</td><td>B</td><td>28</td><td>아래</td></tr><tr class=""><td class="p">D7</td><td><b>D7 CAB</b></td><td>캐비닛</td><td>A</td><td>22</td><td>왼쪽</td></tr></tbody></table></div><p class="mdp">기본 LED 수는 게임이 그 띠에 보내는 칸 수와 같습니다. 띠를 이 길이로 자르면 따로 설정할 것이 없습니다. 다른 길이(1~180개)는 설정 페이지에서 바꿉니다. 게임 무늬는 설정한 개수에 맞춰 늘이거나 줄여서 보여 줍니다.</p></div>
+  <span class="pg">29</span>
+</section>
+
+<section class="sheet" id="ext-strip">
+  <h2>Extend <b>띠 단자 D1~D7 (푸시인) — 구멍 순서 (기판 실크에 적혀 있음)</b></h2>
+  <div class="tblwrap"><table class="tbl "><thead><tr><th>구멍</th><th>실크</th><th>연결</th><th>넷</th></tr></thead><tbody><tr class="pwr"><td class="p">1</td><td><b>+12V</b></td><td>띠의 +</td><td><code>+12V_…</code></td></tr><tr class=""><td class="p">2</td><td><b>DI</b></td><td>띠의 데이터 입력</td><td><code>DOn</code></td></tr><tr class=""><td class="p">3</td><td><b>BI</b></td><td>띠의 백업 데이터 입력 (WS2815). 기판에서 GND 에 묶여 있음. 3선 띠는 비워 둠</td><td><code>GND</code></td></tr><tr class=""><td class="p">4</td><td><b>GND</b></td><td>띠의 GND</td><td><code>GND</code></td></tr><tr class=""><td class="p">5</td><td><b>SW</b></td><td>(D1 · D2 만) 팝군 스위치 2선</td><td><code>JOYL / JOYR</code></td></tr><tr class=""><td class="p">6</td><td><b>SW</b></td><td>(D1 · D2 만) 팝군 스위치 2선</td><td><code>GND</code></td></tr></tbody></table></div>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><ul class="mdl"><li>1번 구멍(+12V)의 자리: 왼쪽 변 단자(D1 · D3 · D5)는 <b>위</b>, 오른쪽 변 단자(D2 · D4 · D6)는 <b>아래</b>, D7 은 <b>왼쪽</b>입니다. 반드시 실크를 보고 꽂으십시오.</li><li><b>뚜껑을 덮으면 구멍 이름이 가려집니다.</b> 선은 뚜껑을 열고 실크를 보며 꽂거나, 구멍 순서를 이름표로 붙여 두십시오.</li><li><b>12 V 띠만 씁니다 (실크 "12V ONLY").</b> 5 V 띠는 탑니다.</li><li><b>+ 와 GND 를 거꾸로 꽂으면 띠가 상할 수 있습니다.</b></li><li><b>띠는 하나씩 꽂고 켜 본 뒤 다음 것을 꽂습니다.</b> 데이터 구멍에 +12 V 선을 잘못 꽂아도 구멍 하나는 버티지만, 두 구멍에 동시에 닿으면 버퍼 칩이 상할 수 있습니다.</li><li>한 단자에 띠 여러 개: Y 케이블(같은 그림 복사) 또는 직렬(앞 띠의 끝 → 다음 띠).</li><li>팝군 단자(D1 · D2)는 팝군이 없으면 일반 띠 단자로 써도 됩니다 (스위치 구멍은 비움).</li><li>선은 20~22 AWG, 끝을 벗겨 눌러 넣습니다.</li></ul></div></div>
+  <span class="pg">30</span>
+</section>
+
+<!-- ================= extend: case ================= -->
+<section class="sheet" id="ext-case">
+  <h2>Extend <b>extend 케이스</b></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">31</div>
+      <div class="need"><span class="qty"><svg><use href="#i-magnet"/></svg><em>8</em><small>Ø6×3</small></span><span class="qty"><svg><use href="#t-glue"/></svg></span></div>
+      <div class="art"><img src="img/e_mag.png" alt="extend 받침 네 구석 주머니에 자석" width="945" height="677" style="max-height:250px"></div>
+      <div class="cap">자석 8개를 main 과 같은 방법으로 받침 · 뚜껑에 붙입니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">32</div>
+      <div class="need"><span class="qty"><svg><use href="#i-pcb"/></svg><em>1</em><small>extend pcb</small></span><span class="qty"><svg><use href="#i-bolt"/></svg><em>6</em><small>M3×10</small></span></div>
+      <div class="art"><img src="img/e_board.png" alt="extend pcb 를 받침에 얹고 M3×10 6개" width="1049" height="900" style="max-height:280px"></div>
+      <div class="cap">기판을 M3×10 6개로 받침에 고정합니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">33</div>
+      <div class="need"><span class="qty"><svg><use href="#i-lid"/></svg><em>1</em><small>뚜껑</small></span></div>
+      <div class="art"><img src="img/e_lid.png" alt="뚜껑을 위에서 내려 덮음" width="1065" height="803" style="max-height:280px"></div>
+      <div class="cap">뚜껑을 먼저 덮고 플러그 · 전선을 창으로 꽂습니다.</div>
+    </div>
+    <div class="step">
+      <div class="n">34</div>
+      <div class="need"><span class="qty"><svg><use href="#t-tape"/></svg><small>양면테이프 · 벨크로</small></span></div>
+      <div class="art"><img src="img/e_closed.png" alt="뚜껑을 덮고 플러그와 띠 전선을 꽂은 모습" width="1014" height="673" style="max-height:280px"></div>
+      <div class="cap">다리가 없고 바닥이 평평합니다. 조작 패널 밑에 양면테이프나 벨크로로 붙입니다. 캐비닛에 구멍을 뚫지 않습니다.<p class="mdp note">뚜껑을 덮은 모습. 띠 전선은 푸시인 단자에서 비스듬히 뚜껑 위로 나옵니다.</p></div>
+    </div>
+  </div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><ul class="mdl"><li>extend pcb 의 나사 구멍은 전부 절연입니다. 접지는 케이블로만 main pcb 와 이어집니다. 패널 금속에 따로 접지하지 마십시오.</li><li><span class="uv">[미확인]</span> 바닥을 패널에 붙이면 열이 옆 슬릿과 뚜껑 슬릿으로만 빠집니다. 변환기의 온도는 확인되지 않았습니다. 처음에는 밝기를 높여 오래 켠 뒤 만져서 확인하십시오.</li></ul></div></div>
+  <span class="pg">31</span>
+</section>
+
+<!-- ================= spice2x ================= -->
+<section class="sheet" id="spice">
+  <h2>Setup <b>spice2x 설정</b></h2>
+  <p class="mdp">장치 이름은 <b>popnio-ts2ppm</b> 입니다. 별도 프로그램 없이 spicecfg 에서 바로 묶습니다.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="n">35</div>
+      <div class="need"><span class="qty"><svg><use href="#t-pc"/></svg><small>Buttons</small></span></div>
+      <div class="art">
+        <svg class="wire" viewBox="0 0 360 150" role="img" aria-label="spicecfg 의 Buttons 탭과 Presets 에서 popnio-ts2ppm (HID) 를 고름">
+          <g fill="#fff" stroke="#1b1b1b" stroke-width="1.8" stroke-linejoin="round"><rect x="16" y="12" width="328" height="126" rx="4"/><path d="M16 34h328"/><rect x="24" y="16" width="60" height="16" fill="#e6e6e6"/><rect x="88" y="16" width="52" height="16"/>
+          <rect x="254" y="40" width="80" height="18" rx="3" fill="#e6e6e6"/><rect x="28" y="66" width="306" height="20"/><rect x="28" y="92" width="150" height="18"/><rect x="186" y="92" width="88" height="18"/><rect x="282" y="92" width="52" height="18" rx="3" fill="#e6e6e6"/></g>
+          <g font-size="11"><text x="32" y="28">Buttons</text><text x="94" y="28">Lights</text><text x="268" y="53">Presets</text><text x="34" y="80" class="m">"popnio-ts2ppm (HID)"</text><text x="34" y="105" class="m">popnio-ts2ppm</text><text x="192" y="105" class="m">장치 선택</text><text x="292" y="105">Apply</text><text x="34" y="128" class="s">spicecfg → Pop'n Music → Buttons → Presets</text></g>
+        </svg>
+      </div>
+      <div class="cap"><b>버튼</b> — 프리셋으로 한 번에<ol class="mdl"><li><code>firmware/src/spice2x-preset/install_preset.bat</code> 을 실행합니다. (spice2x 의 프리셋 파일에 프리셋을 넣습니다. 있던 파일은 <code>.bak</code> 으로 남깁니다.)</li><li>spicecfg → Pop'n Music → <b>Buttons</b> → <b>Presets</b> → <b>"popnio-ts2ppm (HID)"</b></li><li>표의 "popnio-ts2ppm" 줄에서 popnio-ts2ppm 장치를 고르고 <b>Apply</b>.</li></ol><p class="mdp">Button 1~9, Test, Service, Coin Mech, Red Pop-Kun, Blue Pop-Kun 14개가 묶입니다. 키보드 모드용은 <b>"popnio-ts2ppm (Keyboard)"</b> 입니다.</p><p class="mdp">손으로 할 때: 항목을 누르고 캐비닛에서 그 버튼을 누릅니다. <b>Red Pop-Kun = 왼쪽 팝군, Blue Pop-Kun = 오른쪽 팝군.</b></p></div>
+    </div>
+    <div class="step">
+      <div class="n">36</div>
+      <div class="need"><span class="qty"><svg><use href="#t-pc"/></svg><small>Lights</small></span></div>
+      <div class="art">
+        <svg class="wire" viewBox="0 0 360 150" role="img" aria-label="spicecfg 의 Lights 탭에 있는 Auto Match Lights 버튼">
+          <g fill="#fff" stroke="#1b1b1b" stroke-width="1.8"><rect x="16" y="12" width="328" height="126" rx="4"/><path d="M16 34h328"/><rect x="24" y="16" width="60" height="16"/><rect x="88" y="16" width="52" height="16" fill="#e6e6e6"/><rect x="200" y="42" width="134" height="22" rx="3" fill="#e6e6e6"/><rect x="28" y="74" width="306" height="54"/></g>
+          <g font-size="11"><text x="32" y="28">Buttons</text><text x="94" y="28">Lights</text><text x="210" y="57">Auto Match Lights</text><text x="34" y="90" class="m">Button 1~9 · Button n R/G/B · Top LED 1~32</text><text x="34" y="106" class="m">Top LED R/G/B · Woofer LED R/G/B</text><text x="34" y="122" class="m">Red / Blue Pop-Kun R/G/B → popnio-ts2ppm</text></g>
+        </svg>
+      </div>
+      <div class="cap"><p class="mdp"><b>램프</b> — <b>Lights → Auto Match Lights</b> 를 한 번 누릅니다. 아래 이름이 같은 이름의 popnio-ts2ppm 출력에 묶입니다.</p><ul class="mdl"><li>나머지(SD Hi / Left / Right Lamp, IC Card)는 비워 둡니다.</li><li>펌웨어를 다른 판에서 올려 바꾼 뒤에는 Auto Match 를 한 번 다시 누릅니다.</li><li>이름이 전부 "Output …" 으로만 보이면 Windows 가 옛 장치 정보를 기억한 것입니다. 장치 관리자에서 popnio-ts2ppm 을 제거(드라이버 삭제 체크)하고 다시 꽂습니다.</li></ul></div>
+    </div>
+  </div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>spice2x 항목</th><th>기판 출력</th></tr></thead><tbody><tr><td><code>Button 1~9</code></td><td>버튼 램프 (M4), RGB 버튼</td></tr><tr><td><code>Button n R/G/B</code></td><td>RGB 버튼 (D0)</td></tr><tr><td><code>Top LED 1~32</code>, <code>Top LED R/G/B</code></td><td>상판 LED 유닛 (M10), 띠의 "From Top LED" 색</td></tr><tr><td><code>Woofer LED R/G/B</code></td><td>우퍼 (M9)</td></tr><tr><td><code>Red / Blue Pop-Kun R/G/B</code></td><td>팝군 띠 (D1 · D2)</td></tr><tr><td><code>Speakers</code> · <code>Monitor</code> · <code>Control Panel</code> · <code>Cabinet R/G/B</code></td><td>띠 (D4~D7) 의 색 출처</td></tr></tbody></table></div>
+  <span class="pg">32</span>
+</section>
+
+<section class="sheet" id="patch">
+  <h2>Setup <b>패치 없이 되는 것 / 칸별 띠 패치</b></h2>
+  <p class="mdp">게임은 띠 LED 를 칸마다 따로 보내지만, 공개판 spice2x 는 그것을 <b>띠마다 색 하나</b>로 줄여서 내보냅니다.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>공개판 spice2x (패치 없음)</th><th>칸별 패치를 넣은 spice2x</th></tr></thead><tbody><tr><td>버튼 · 램프 · 우퍼 · 카운터</td><td>동작</td><td>동작</td></tr><tr><td>RGB 버튼 (D0)</td><td>게임 색</td><td>게임 색</td></tr><tr><td>상판 LED 유닛 (M10)</td><td>게임이 주는 색 하나가 1번 칸에서 32번 칸으로 흘러가는 "레일"</td><td>게임의 타이틀 띠 무늬를 32칸 · 7색으로 줄여 보여 줌</td></tr><tr><td>팝군 띠 (D1 · D2)</td><td>팝군 색 단색</td><td>게임의 칸별 무늬</td></tr><tr><td>띠 D3~D7</td><td>Top LED 색이 띠를 따라 흐름 ("From Top LED")</td><td>게임의 칸별 무늬 (D4~D7 은 12장 참조)</td></tr></tbody></table></div>
+  <div class="sec"><p class="mdp">패치는 <code>firmware/src/spice2x-popnio/</code> 에 있습니다.</p><ol class="mdl"><li>spice2x 소스의 <code>games/popn/</code> 에 <code>popnio_tape.cpp</code> · <code>popnio_tape.h</code> 를 넣습니다.</li><li><code>spice2x.patch</code> 를 적용합니다.</li><li>spice2x 를 빌드합니다 (64비트).</li></ol><p class="mdp">패치는 줄이기 전의 칸별 데이터를 기판에 따로 보냅니다. 기존 램프 항목은 건드리지 않으므로 10.1 · 10.2 의 설정은 그대로 씁니다. 게임이 칸별 데이터를 500 ms 동안 보내지 않으면 그 띠는 펌웨어의 효과로 돌아갑니다.</p></div>
+  <div class="rule-box"><svg viewBox="0 0 26 26"><use href="#m-info"/></svg><div><p class="mdp"><span class="uv">[미확인]</span> 패치를 넣은 spice2x 는 빌드까지만 확인됐습니다. 게임에 물려 돌려 보거나 기판과 맞물려 시험한 적이 없습니다.</p></div></div>
+  <span class="pg">33</span>
+</section>
+
+<!-- ================= LED strip settings page ================= -->
+<section class="sheet" id="ledcfg">
+  <h2>Setup <b>LED 띠 설정 페이지</b></h2>
+  <p class="mdp"><code>firmware/html/ledbus-config.html</code> 을 <b>Chrome 또는 Edge</b> 로 엽니다 (Web Serial 을 쓰므로 다른 브라우저에서는 안 됩니다). 기판을 USB 로 연결한 PC 에서 엽니다.</p>
+  <svg class="ui" viewBox="0 0 708 272" role="img" aria-label="LED 띠 설정 페이지의 모습: 띠마다 한 줄, 칸은 띠 / HID 모드 / 키보드 모드 세 묶음"><rect x="1" y="1" width="706" height="268" rx="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/><text x="10" y="20" class="h" style="font-size:13px">LED strip settings</text><rect x="10" y="28" width="89" height="18" rx="3" fill="#e6e6e6" stroke="#1b1b1b"/><text x="54" y="41" text-anchor="middle">Connect board</text><rect x="106" y="28" width="70" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="142" y="41" text-anchor="middle">Disconnect</text><rect x="124" y="62" width="296" height="16" fill="#f1f1f1" stroke="#1b1b1b"/><text x="272" y="74" text-anchor="middle" class="h" style="font-size:10px">Strip</text><rect x="420" y="62" width="96" height="16" fill="#dcdcdc" stroke="#1b1b1b"/><text x="468" y="74" text-anchor="middle" class="h" style="font-size:10px">HID mode (game)</text><rect x="516" y="62" width="184" height="16" fill="#c8c8c8" stroke="#1b1b1b"/><text x="608" y="74" text-anchor="middle" class="h" style="font-size:10px">Keyboard mode</text><rect x="8" y="62" width="116" height="32" fill="#f1f1f1" stroke="#1b1b1b"/><text x="14" y="82" class="h">Strip</text><rect x="124" y="78" width="54" height="16" fill="#fff" stroke="#1b1b1b"/><text x="151" y="90" text-anchor="middle" style="font-size:9px">LED count</text><rect x="178" y="78" width="60" height="16" fill="#fff" stroke="#1b1b1b"/><text x="208" y="90" text-anchor="middle" style="font-size:9px">Direction</text><rect x="238" y="78" width="72" height="16" fill="#fff" stroke="#1b1b1b"/><text x="274" y="90" text-anchor="middle" style="font-size:9px">Max brightness</text><rect x="310" y="78" width="68" height="16" fill="#fff" stroke="#1b1b1b"/><text x="344" y="90" text-anchor="middle" style="font-size:9px">Colour order</text><rect x="378" y="78" width="42" height="16" fill="#fff" stroke="#1b1b1b"/><text x="399" y="90" text-anchor="middle" style="font-size:9px">Gamma</text><rect x="420" y="78" width="96" height="16" fill="#fff" stroke="#1b1b1b"/><text x="468" y="90" text-anchor="middle" style="font-size:9px">From Top LED</text><rect x="516" y="78" width="108" height="16" fill="#fff" stroke="#1b1b1b"/><text x="570" y="90" text-anchor="middle" style="font-size:9px">Effect</text><rect x="624" y="78" width="76" height="16" fill="#fff" stroke="#1b1b1b"/><text x="662" y="90" text-anchor="middle" style="font-size:9px">Colour</text><rect x="8" y="94" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="106" class="m">Top LED (top unit)</text><text x="151" y="106" text-anchor="middle" class="m" style="font-size:8.5px">32</text><text x="208" y="106" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="344" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="399" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="468" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="570" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><text x="662" y="106" text-anchor="middle" class="m" style="font-size:8.5px">—</text><rect x="8" y="111" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="123" class="m">D1 PK L</text><text x="151" y="123" text-anchor="middle" class="m" style="font-size:8.5px">16</text><text x="208" y="123" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="123" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="123" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="123" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="123" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="123" text-anchor="middle" class="m" style="font-size:8.5px">React to buttons</text><text x="662" y="123" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="128" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="140" class="m">D2 PK R</text><text x="151" y="140" text-anchor="middle" class="m" style="font-size:8.5px">16</text><text x="208" y="140" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="140" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="140" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="140" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="140" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="140" text-anchor="middle" class="m" style="font-size:8.5px">React to buttons</text><text x="662" y="140" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="145" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="157" class="m">D3 TOP</text><text x="151" y="157" text-anchor="middle" class="m" style="font-size:8.5px">44</text><text x="208" y="157" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="157" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="157" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="157" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="157" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="157" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="157" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="162" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="174" class="m">D4 SPK</text><rect x="108" y="165" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="174" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="174" text-anchor="middle" class="m" style="font-size:8.5px">40</text><text x="208" y="174" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="174" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="174" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="174" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="174" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="174" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="174" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="179" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="191" class="m">D5 MON</text><rect x="108" y="182" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="191" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="191" text-anchor="middle" class="m" style="font-size:8.5px">18</text><text x="208" y="191" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="191" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="191" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="191" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="191" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="191" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="191" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="196" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="208" class="m">D6 PANEL</text><rect x="108" y="199" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="208" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="208" text-anchor="middle" class="m" style="font-size:8.5px">28</text><text x="208" y="208" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="208" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="208" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="208" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="208" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="208" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="208" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="8" y="213" width="692" height="17" fill="#fff" stroke="#cfcfcf"/><text x="14" y="225" class="m">D7 CAB</text><rect x="108" y="216" width="11" height="11" rx="2" fill="#1b1b1b"/><text x="113.5" y="225" text-anchor="middle" style="fill:#fff;font-size:8.5px;font-weight:700">U</text><text x="151" y="225" text-anchor="middle" class="m" style="font-size:8.5px">22</text><text x="208" y="225" text-anchor="middle" class="m" style="font-size:8.5px">Forward</text><text x="274" y="225" text-anchor="middle" class="m" style="font-size:8.5px">128</text><text x="344" y="225" text-anchor="middle" class="m" style="font-size:8.5px">GRB</text><text x="399" y="225" text-anchor="middle" class="m" style="font-size:8.5px">Off</text><text x="468" y="225" text-anchor="middle" class="m" style="font-size:8.5px">on</text><text x="570" y="225" text-anchor="middle" class="m" style="font-size:8.5px">Rainbow flow</text><text x="662" y="225" text-anchor="middle" class="m" style="font-size:8.5px">■</text><rect x="10" y="240" width="101" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="60" y="253" text-anchor="middle">Read from board</text><rect x="119" y="240" width="33" height="18" rx="3" fill="#e6e6e6" stroke="#1b1b1b"/><text x="135" y="253" text-anchor="middle">Send</text><rect x="159" y="240" width="33" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="176" y="253" text-anchor="middle">Save</text><rect x="240" y="240" width="128" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="305" y="253" text-anchor="middle">Strips in turn R·G·B</text><rect x="374" y="240" width="62" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="406" y="253" text-anchor="middle">All white</text><rect x="442" y="240" width="50" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="468" y="253" text-anchor="middle">All off</text><rect x="498" y="240" width="56" height="18" rx="3" fill="#fff" stroke="#1b1b1b"/><text x="527" y="253" text-anchor="middle">End test</text></svg>
+  <p class="note">위 그림은 페이지의 구성만 보인 것입니다 (값은 예시). 칸 묶음: <b>Strip</b>(띠 자체) · <b>HID mode (game)</b> · <b>Keyboard mode</b>. <b>U</b> 표시 줄은 36쪽 참조. <span class="uv">[미확인]</span> 이 페이지는 실제 기판에 연결해서 시험된 적이 없습니다.</p>
+  <ol class="mdl"><li><b>Connect board</b> → 기판의 시리얼 포트를 고릅니다. 연결되면 기판의 지금 설정을 읽어 옵니다.</li><li>값을 고칩니다. 바뀐 줄은 색으로 표시됩니다.</li><li><b>Send</b> = 바로 적용 (전원을 끄면 사라짐). <b>Save</b> = 전원을 꺼도 남게 저장. <b>Read from board</b> = 기판 값을 다시 읽음.</li></ol>
+  <div class="sec"><h3>띠마다</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>LED count</td><td>띠의 LED 수 (1~180). 기본 16 · 16 · 44 · 40 · 18 · 28 · 22</td></tr><tr><td>Direction</td><td>Forward / Reverse — 무늬가 반대로 흐르면 바꿈</td></tr><tr><td>Effect · Colour (Keyboard mode)</td><td>키보드 모드에서 게임이 없을 때 그 띠가 보일 것. Off / Solid colour(단색) / Breathe(숨쉬기) / Rainbow flow(무지개 흐름) / React to buttons(은은하다가 누르는 동안 밝게: D1 은 빨강 팝군, D2 는 파랑 팝군, 나머지는 버튼 9개 아무거나). 색 칸은 단색 · 숨쉬기 · 반응에 쓰입니다. 기본: D1 · D2 = 반응(빨강 / 파랑), D3~D7 = 무지개 흐름</td></tr><tr><td>From Top LED</td><td>켜면: 게임이 그 띠에 무늬를 보내지 않을 때 Top LED 색을 따라 띠를 따라 흐름. 끄면: 그때 꺼져 있음 (D1 · D2 는 팝군 색). 게임이 무늬를 보내는 띠는 어느 쪽이든 그 무늬가 나옴</td></tr><tr><td>Max brightness</td><td>0~255 (기본 128 = 50 %)</td></tr><tr><td>Colour order</td><td>GRB (WS2815 기본) / RGB — 빨강과 초록이 바뀌어 보이면 바꿈</td></tr><tr><td>Gamma</td><td>Off / 2.2 — 어두운 쪽을 고르게</td></tr></tbody></table></div><p class="mdp">맨 위 줄 <b>Top LED (top unit)</b> 은 원래 달린 상판 LED 유닛(M10, 32칸 고정)입니다. 방향만 바꿀 수 있습니다.</p></div>
+  <span class="pg">34</span>
+</section>
+
+<section class="sheet" id="ledcfg2">
+  <h2>Setup <b>LED 띠 설정 페이지 — Current limits · Test</b></h2>
+  <div class="sec"><h3>Current limits</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>항목</th><th>범위</th><th>기본</th></tr></thead><tbody><tr><td>Current budget at 24 V (mA)</td><td>100~2600</td><td>2000</td></tr><tr><td>Rail A limit (mA)</td><td>100~3000</td><td>3000</td></tr><tr><td>Rail B limit (mA)</td><td>100~3000</td><td>3000</td></tr><tr><td>Current per LED, white (µA)</td><td>1000~30000</td><td>25000</td></tr><tr><td>Current per LED, off (µA)</td><td>0~5000</td><td>1000</td></tr><tr><td>Input voltage (V)</td><td>19~24</td><td>24</td></tr></tbody></table></div><ul class="mdl"><li>19 V 어댑터를 쓰면 Input voltage 를 19 로 바꿉니다. 작은 어댑터면 budget 을 낮춥니다.</li><li>budget 을 2000 위로 올리지 마십시오 (9.2 참조).</li></ul></div>
+  <div class="sec"><h3>Test</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>버튼</th><th>동작</th></tr></thead><tbody><tr><td>Strips in turn R·G·B</td><td>RGB 버튼 → D1 → … → D7 을 차례로, 띠마다 3초(빨 · 초 · 파 1초씩). 한 바퀴 24초</td></tr><tr><td>All white</td><td>전부 흰색 (전류 제한만 걸림)</td></tr><tr><td>All off</td><td>전부 끔</td></tr><tr><td>End test</td><td>시험 끝</td></tr></tbody></table></div><p class="mdp">시험은 "End test" 를 누를 때까지 계속되고, 그동안 게임 무늬는 나오지 않습니다.</p></div>
+  <span class="pg">35</span>
+</section>
+
+<!-- ================= game region, keyboard mode ================= -->
+<section class="sheet" id="region">
+  <h2>Setup <b>지역 코드와 띠 D4~D7 · 키보드 모드</b></h2>
+  <div class="sec"><h3>지역 코드와 띠 D4~D7</h3><p class="mdp">게임은 지역 코드에 따라 띠에 보내는 것이 다릅니다.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>띠</th><th>지역이 U 일 때</th><th>지역이 U 가 아닐 때</th></tr></thead><tbody><tr><td>D1 PK L · D2 PK R · D3 TOP, 상판 LED 유닛</td><td>게임 무늬</td><td>게임 무늬</td></tr><tr><td><b>D4 SPK · D5 MON · D6 PANEL · D7 CAB</b></td><td>게임 무늬</td><td><b>게임이 아무것도 보내지 않음</b></td></tr></tbody></table></div><ul class="mdl"><li>지역이 U 가 아니면 D4~D7 은 게임 무늬를 받지 못합니다. 이 띠들을 켜려면 설정 페이지에서 <b>From Top LED 를 켜 두십시오</b> (기본값이 켜짐). 그러면 Top LED 색을 따라 흐릅니다.</li><li>설정 페이지에서 <b>U</b> 표시가 붙은 줄이 이 네 띠입니다.</li><li>게임의 지역 코드는 <code>prop/ea3-config.xml</code> 의 dest 값입니다.</li><li>게임의 칸별 무늬 자체는 10.3 의 패치를 넣은 spice2x 에서만 기판에 옵니다.</li></ul></div>
+  <div class="sec"><h3>키보드 모드</h3><p class="mdp">스위치를 <b>KBD</b> 로 옮기면 같은 USB 장치의 키보드로 키를 보냅니다 (상태 LED 파랑). 게임패드를 못 쓰는 프로그램용입니다. 동시 입력 제한은 없습니다.</p></div>
+  <div class="cols">
+    <div><div class="tblwrap"><table class="tbl"><thead><tr><th>입력</th><th>키</th></tr></thead><tbody><tr><td>버튼 1 · 3 · 5 · 7 · 9 (아래 줄)</td><td>Z · X · C · V · B</td></tr><tr><td>버튼 2 · 4 · 6 · 8 (윗줄)</td><td>S · D · F · G</td></tr><tr><td>TEST</td><td>F1</td></tr><tr><td>SERVICE</td><td>F2</td></tr><tr><td>코인</td><td>F3</td></tr><tr><td>왼쪽(빨강) 팝군</td><td>Q</td></tr><tr><td>오른쪽(파랑) 팝군</td><td>T</td></tr></tbody></table></div></div>
+    <div class="sec"><h3>키보드 모드에서의 불빛</h3><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>동작</th></tr></thead><tbody><tr><td>버튼 램프 · 우퍼</td><td>게임 출력이 있으면 그것, 없으면 누른 버튼이 켜짐</td></tr><tr><td>상판 LED 유닛</td><td>누른 버튼 자리가 켜지고, 누를 때마다 색이 바뀜 (색은 유닛 전체에 한 가지)</td></tr><tr><td>RGB 버튼 (D0) <span class="uv">[미확인]</span></td><td>제 색(흰 · 노 · 초 · 파 · 빨 · 파 · 초 · 노 · 흰)으로 켜져 있다가 누르면 밝게</td></tr><tr><td>팝군 띠 (D1 · D2) <span class="uv">[미확인]</span></td><td>기본: 빨강 / 파랑으로 은은하다가 누르면 밝게</td></tr><tr><td>띠 D3~D7 <span class="uv">[미확인]</span></td><td>기본: 하늘색 → 보라 → 분홍 → 연노랑이 흐르는 무늬</td></tr></tbody></table></div></div>
+  </div>
+  <p class="mdp">띠가 키보드 모드에서 보일 것은 설정 페이지의 Keyboard mode 칸(Effect · Colour)에서 띠마다 바꿀 수 있습니다 (11장). 게임 쪽 설정(From Top LED)과는 따로여서, 한쪽 모드에서만 켜 둘 수도 있습니다. 은은할 때의 밝기는 Idle brightness 입니다.</p>
+  <p class="mdp">spicecfg 에서는 "popnio-ts2ppm (Keyboard)" 프리셋을 씁니다.</p>
+  <span class="pg">36</span>
+</section>
+
+<!-- ================= I/O check ================= -->
+<section class="sheet" id="iocheck">
+  <h2>Check <b>I/O 확인</b></h2>
+  <p class="mdp">게임의 테스트 메뉴(I/O CHECK)에서 하나씩 확인합니다.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>항목</th><th>확인</th><th>안 되면</th><th>✓</th></tr></thead><tbody><tr><td class="p">1</td><td>버튼 1~9</td><td>누른 번호가 맞게 나오는지</td><td>순서 틀림 = 플러그에 꽂은 듀폰 순서. 전부 안 됨 = M3 10 · 11번 GND</td><td><span class="chk"></span></td></tr><tr><td class="p">2</td><td>TEST · SERVICE · COIN</td><td>M6 1 · 2 · 3번. 코인 → 크레딧 +1, 카운터가 딸깍 (M7)</td><td>—</td><td><span class="chk"></span></td></tr><tr><td class="p">3</td><td>램프 1~9</td><td>9개가 순서대로</td><td>M4 1번 +12 V, 전구 극성</td><td><span class="chk"></span></td></tr><tr><td class="p">4</td><td>우퍼 RGB</td><td>빨 · 초 · 파</td><td>M9 3 · 4 · 5번</td><td><span class="chk"></span></td></tr><tr><td class="p">5</td><td>팝군 L / R</td><td>Buttons 의 Red / Blue Pop-Kun</td><td>PKL · PKR 플러그 자리</td><td><span class="chk"></span></td></tr><tr><td class="p">6</td><td>상판 LED 유닛</td><td>불이 들어오고 상태 LED 가 1 Hz 깜빡임을 멈춤</td><td>M10 케이블, 5 · 6번 순서</td><td><span class="chk"></span></td></tr><tr><td class="p">7</td><td>상태 LED</td><td>게임 중 초록 계속 켜짐</td><td>6장 표</td><td><span class="chk"></span></td></tr><tr><td class="p">8</td><td>(extend) RGB 버튼 · 띠</td><td>설정 페이지의 시험 무늬</td><td>9.3</td><td><span class="chk"></span></td></tr></tbody></table></div>
+  <p class="mdp">게임 없이 확인하려면 스위치를 KBD 로 옮깁니다. 누른 버튼의 램프가 켜지고, 코인 스위치를 누르면 카운터가 움직입니다 (24 V 가 들어와 있어야 램프가 켜집니다).</p>
+  <span class="pg">37</span>
+</section>
+
+<!-- ================= troubleshooting ================= -->
+<section class="sheet" id="trouble">
+  <h2>Help <b>문제 해결</b></h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>증상</th><th>볼 것 (순서대로)</th></tr></thead><tbody><tr><td>상태 LED 꺼짐</td><td>스위치가 UPD 면 흰색이 켜진 채 빨강이 깜빡이는 것이 정상. HID · KBD 인데 꺼짐 = 펌웨어 없음(UF2 다시) 또는 USB 전원 없음</td></tr><tr><td>빠른 깜빡임 (4 Hz)</td><td>USB 케이블이 데이터용인지, PC 가 장치를 잡는지</td></tr><tr><td>느린 깜빡임 (1 Hz)</td><td>상판 LED 유닛 무응답 — M10 케이블, 24 V 가 들어왔는지</td></tr><tr><td><code>RPI-RP2</code> 가 안 뜸</td><td>스위치가 UPD 인지, 데이터 케이블인지. 스위치를 UPD 에 둔 채 USB 를 뺐다 꽂음</td></tr><tr><td>업데이트 뒤 계속 부트로더</td><td>스위치가 UPD 에 있으면 정상 — HID 로 옮기면 리셋</td></tr><tr><td>버튼이 엉뚱한 번호</td><td>캐비닛 플러그에 꽂은 듀폰 순서 (플러그 n번 ↔ XH n번)</td></tr><tr><td>버튼 하나가 눌린 채로 읽힘</td><td>(extend) SW BUS 케이블이 1:1 이 아님</td></tr><tr><td>램프 전부 안 켜짐</td><td>24 V 가 들어왔는지 → M4 1번에 +12 V 가 있는지 → 퓨즈가 끊겼으면 끄고 식힌 뒤 단락을 찾음</td></tr><tr><td>램프 하나만 안 켜짐</td><td>LED 전구 극성 (180° 돌려 끼움) → 그 핀의 듀폰이 끝까지 들어갔는지</td></tr><tr><td>12V OUT 이 안 나옴 (타이틀 LED · 팬)</td><td>단자대에 선이 덜 들어감, + / − 순서, 퓨즈</td></tr><tr><td>한 커넥터만 가끔 끊김</td><td>듀폰 핀이 플러그에서 덜 들어감, 선이 당겨짐</td></tr><tr><td>출력이 갑자기 전부 꺼짐</td><td>퓨즈가 끊겼거나 과전압 차단이 동작함. 24 V 를 끄고 그 선의 단락을 찾음</td></tr><tr><td>spicecfg 에 램프 이름이 "Output …" 뿐</td><td>장치 관리자에서 popnio-ts2ppm 제거(드라이버 삭제) 후 다시 꽂음</td></tr><tr><td>(extend) 12V A · 12V B LED 가 안 켜짐</td><td>main 에 USB 가 꽂혔는지, 24 V 가 들어왔는지, 20핀 케이블이 1:1 인지 (뒤집히면 EN 이 GND 에 닿아 안 켜짐)</td></tr><tr><td>(extend) 띠가 안 켜짐</td><td>그 띠가 게임 무늬를 받는 띠인지 (12장), From Top LED, LED count, 12 V 띠인지, DI 구멍</td></tr><tr><td>(extend) 빨강과 초록이 바뀜</td><td>설정 페이지에서 Colour order 를 RGB 로</td></tr><tr><td>(extend) 띠가 어두워짐</td><td>전류 제한이 동작한 것. LED 수 · Max brightness 를 줄임</td></tr><tr><td>(extend) LED 가 켜진 채 굳음</td><td>PC 가 꺼질 때 USB 5 V 를 끊지 않는 메인보드일 수 있음. USB 를 뽑으면 꺼짐</td></tr><tr><td>게임 중 버튼이 먹통이 됨</td><td>USB 케이블 · 포트를 바꿔 봄. 펌웨어에 USB 자가 복구가 들어 있으나 <span class="uv">[미확인]</span> 입니다</td></tr></tbody></table></div>
+  <span class="pg">38</span>
+</section>
+
+<!-- ================= safety ================= -->
+<section class="sheet" id="safety">
+  <h2>Safety <b>안전 수칙</b></h2>
+  <div class="rule-box warn"><svg viewBox="0 0 26 26"><use href="#m-warn"/></svg><div><ul class="mdl"><li><b>전원이 들어온 채로 커넥터를 꽂거나 뽑지 않습니다.</b> 캐비닛을 끄고 USB 를 뽑은 뒤 작업합니다. 12V OUT · M10 · Extend-LED 는 특히 24 V 를 끈 채로.</li><li><b>캐비닛 하네스를 자르거나 고치지 않습니다.</b></li><li>24 V 입력에는 24 V(또는 정전압 19 V)만. 12~17 V 금지, 36 V 초과 금지.</li><li>12V OUT · 캐비닛 12 V 선에 바깥 12 V 를 넣지 않습니다.</li><li>버튼 램프는 LED 전구만.</li><li>extend 의 띠 단자에는 12 V 띠만. 띠는 하나씩 꽂고 확인.</li><li>팝군 플러그를 M7 에 꽂지 않습니다 (M7 1번은 +12 V).</li><li>전원이 들어온 기판의 뒷면(부품 면)에 프로브나 금속을 대지 않습니다. 기판은 금속 위에 올려놓지 않습니다.</li><li>램프가 전부 꺼지거나, 연기 · 냄새가 나면 바로 24 V 를 끕니다.</li><li>처음 켤 때는 4장 · 5.4 의 순서대로, 한 단계가 정상인 것을 확인하고 다음으로 갑니다.</li><li>[미확인] 표시가 붙은 기능은 처음 쓸 때 곁에서 지켜보십시오.</li></ul></div></div>
+  <span class="pg">39</span>
+</section>
+
+<!-- ================= serial commands ================= -->
+<section class="sheet" id="serial">
+  <h2>Appendix <b>부록: 시리얼 명령</b></h2>
+  <p class="mdp">기판의 COM 포트(TinyUSB Serial)를 터미널로 엽니다 (속도는 아무 값, DTR 을 켜야 답이 보입니다). <code>l</code> 로 시작하는 명령은 <b>Enter 로 끝내야</b> 실행됩니다. 설정 페이지가 하는 일은 전부 이 명령으로도 됩니다.</p>
+  <div class="tblwrap"><table class="tbl cmd"><thead><tr><th>명령</th><th>하는 일</th></tr></thead><tbody><tr><td><code>?</code></td><td>지금 설정과 도움말</td></tr><tr><td><code>l</code></td><td>LED 버스 설정, 전류 어림, 상태</td></tr><tr><td><code>l&lt;1~7&gt; src= n= fx= max= ord= gam= rev= col= kfx= kcol=</code></td><td>띠 설정 (필요한 것만). 예: <code>l3 n=44 max=128</code></td></tr><tr><td></td><td><code>src</code> 색 출처: 0 끔 · 1 Top · 2 Speakers · 3 Monitor · 4 Control Panel · 5 Cabinet · 6 Red Pop-Kun · 7 Blue Pop-Kun · 8 고정색(<code>col=rrggbb</code>)</td></tr><tr><td></td><td><code>n</code> LED 수 1~180 · <code>fx</code> 0 단색 · 1 흐름 · 2 숨쉬기 · <code>max</code> 0~255 · <code>ord</code> 0 GRB · 1 RGB · <code>gam</code> 1 = 감마 2.2 · <code>rev</code> 1 = 방향 뒤집기</td></tr><tr><td></td><td><code>kfx</code> 키보드 모드 효과: 0 끔 · 1 단색 · 2 숨쉬기 · 3 무지개 흐름 · 4 버튼에 반응 · <code>kcol=rrggbb</code> 그 색</td></tr><tr><td><code>l0 max= ord= gam=</code></td><td>RGB 버튼 (D0)</td></tr><tr><td><code>lg budget= raila= railb= led= ledq= vin= idle= loop= btn= topflip=</code></td><td>전체 설정. <code>idle</code> = 키보드 모드 유휴 밝기 0~255, <code>loop</code> = 흐름 시간 ms (100~4000)</td></tr><tr><td></td><td><code>btn</code> 버튼 불빛: 0 = 옛 램프(M4) + RGB 버튼, 1 = M4 만, 2 = RGB 버튼만</td></tr><tr><td></td><td><code>topflip</code> 1 = 상판 LED 유닛의 게임 무늬를 좌우로 뒤집음</td></tr><tr><td><code>ls</code></td><td>저장 (전원을 꺼도 남음)</td></tr><tr><td><code>ld</code></td><td>기본값으로 (저장은 <code>ls</code>)</td></tr><tr><td><code>lt&lt;0~3&gt;</code></td><td>시험 무늬: 0 끝 · 1 전부 끔 · 2 차례로 빨 · 초 · 파 · 3 전부 흰색</td></tr><tr><td><code>l?</code></td><td>LED 버스 도움말</td></tr><tr><td><code>r&lt;0|1&gt; [ms]</code></td><td>상판 LED 유닛 레일: 0 = 한 색, 1 = 칸별 색(기본). 숫자 = 한 칸 밀리는 간격 10~500 ms (기본 30). 저장되지 않음</td></tr><tr><td><code>b&lt;0~127&gt;</code></td><td>상판 LED 유닛 레일의 밝기. 저장되지 않음</td></tr></tbody></table></div>
+  <p class="mdp">범위 밖 값이나 모르는 항목이 있으면 그 줄은 통째로 무시되고 까닭이 표시됩니다.</p>
+  <span class="pg">40</span>
+</section>
+
+</main>
+<script>
+/* print / PDF: one sheet = one A4 page; a sheet that is too long is scaled down in proportion (no effect on screen) */
+(function () {
+  var PW = 794, PH = 1122;   // A4 at 96 dpi
+  function fit() {
+    document.body.classList.add('pdf');
+    document.querySelectorAll('.sheet').forEach(function (s) {
+      s.style.zoom = ''; s.style.height = 'auto'; s.style.width = PW + 'px'; s.style.margin = '0 auto';
+      var z = Math.min(1, PH / s.scrollHeight);
+      s.style.zoom = z;
+      s.style.height = (PH / z) + 'px';
+      s.setAttribute('data-zoom', z.toFixed(3));
+    });
+  }
+  function unfit() {
+    document.body.classList.remove('pdf');
+    document.querySelectorAll('.sheet').forEach(function (s) { s.style.zoom = ''; s.style.width = ''; s.style.height = ''; s.style.margin = ''; });
+  }
+  window.addEventListener('beforeprint', fit);
+  window.addEventListener('afterprint', unfit);
+  if (/[?&]pdf/.test(location.search)) { window.addEventListener('load', fit); }
+})();
+</script>
+</body>
+</html>

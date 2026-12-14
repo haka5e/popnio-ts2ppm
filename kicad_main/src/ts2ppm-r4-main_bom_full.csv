@@ -1,0 +1,289 @@
+﻿Ref,Value,Footprint,LCSC,Tier,Note,Placed
+C01,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C02,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C03,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C04,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C05,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C06,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C07,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C08,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C09,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C10,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C11,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C12,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C13,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C14,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_12V1,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_12V2,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_12V3,100u/25V,CP_Elec_6.3x7.7,C3338,extended,high. Honor RVT1E101M0607 100µF 25V 6.3×7.7,yes
+C_12VP1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_232_1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_232_2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_232_3,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_232_4,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_232_5,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_24V1,100u/50V,CP_Elec_8x10.5,C3352,extended,high. Honor RVT1H101M0810 100µF 50V 8×10.2 → CP_Elec_8x10.5,yes
+C_5V1,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_5V2,22u/25V,C_1206_3216Metric,C12891,basic,"10-03 값 확인(Samsung CL31A226KAHNNNE 22µF 25V 1206, JLC 재고 있음) — LCSC 는 품절 표시, JLC basic 재고 별도 확인. 대안 0805 CL21A226MAQNNNE C45783",yes
+C_5V3,10u/25V,C_0805_2012Metric,C15850,basic,high. Samsung CL21A106KAYNNNE 10µF 25V X5R 0805,yes
+C_5V4,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_ADC1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BLK1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BLKCV1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BLKT1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_BOOT1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BST2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BUF1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_BUF2,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_COMP1,2.2n,C_0603_1608Metric,C16033,extended,10-03 확인: C1594 는 150pF 라 틀림 → Samsung CL10B222KB8NNNC 2.2nF 50V X7R,yes
+C_COMP2,47p,C_0603_1608Metric,C1671,basic,high. Samsung CL10C470JB8NNNC,yes
+C_DV1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_DV2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_FL1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IN0,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IN1,10u/50V,C_1206_3216Metric,C13585,basic,high. Samsung CL31A106KBHNNNE 10µF 50V X5R 1206 (4.7µF/50V C51205 는 extended),yes
+C_IN2,10u/50V,C_1206_3216Metric,C13585,basic,high. Samsung CL31A106KBHNNNE 10µF 50V X5R 1206 (4.7µF/50V C51205 는 extended),yes
+C_IN3,10u/25V,C_0805_2012Metric,C15850,basic,high. Samsung CL21A106KAYNNNE 10µF 25V X5R 0805,yes
+C_IN4,10u/25V,C_0805_2012Metric,C15850,basic,high. Samsung CL21A106KAYNNNE 10µF 25V X5R 0805,yes
+C_IN5,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO3,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO4,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO5,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO6,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_IO7,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_LBP1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_LDO3,10u/25V,C_0805_2012Metric,C15850,basic,high. Samsung CL21A106KAYNNNE 10µF 25V X5R 0805,yes
+C_LDO4,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_OVP12R1,100p,C_0603_1608Metric,C14858,basic,11-21: Samsung CL10C101JB8NNNC 100pF 50V C0G,yes
+C_OVPR1,100p,C_0603_1608Metric,C14858,basic,11-21: Samsung CL10C101JB8NNNC 100pF 50V C0G,yes
+C_PCA1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_RST1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_USB1,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_VB1,10u/25V,C_0805_2012Metric,C15850,basic,high. Samsung CL21A106KAYNNNE 10µF 25V X5R 0805,yes
+C_VB2,100n,C_0603_1608Metric,C14663,basic,high. YAGEO CC0603KRX7R9BB104 100nF 50V X7R,yes
+C_VR1,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_VR2,1u,C_0603_1608Metric,C15849,basic,medium(기억). Samsung CL10A105KB8NNNC 1µF 50V,yes
+C_X1,27p,C_0603_1608Metric,C1656,extended,high. Samsung CL10C270JB8NNNC 27pF C0G. ※ C1653 은 22pF,yes
+C_X2,27p,C_0603_1608Metric,C1656,extended,high. Samsung CL10C270JB8NNNC 27pF C0G. ※ C1653 은 22pF,yes
+D13,SS14,D_SMA,C2480,basic,10-03 확인: MDD SMA 1A 40V,yes
+D14,SS14,D_SMA,C2480,basic,10-03 확인: MDD SMA 1A 40V,yes
+DZ01,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ02,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ03,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ04,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ05,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ06,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ07,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ08,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ09,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ10,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ11,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ12,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ13,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ14,BZT52C3V6,D_SOD-123,C2891407,extended,10-05: Diodes C85211 이 JLC 재고 0(98개 부족) → MSKSEMI BZT52C3V6 SOD-123 3.4~3.8V 500mW. 대안 YFW C2898510,yes
+DZ_BUF1,SMBJ5.0A,D_SMB,C19077558,preferred,"11-20: R+O SMBJ5.0A SMB 단방향 Vrwm 5 V, Vc 9.2 V, 600 W. 대안 C83333 (Littelfuse)",yes
+DZ_OVP12G1,BZT52C15,D_SOD-123,C19077412,preferred,11-20 jlcsearch: BZT52C15 SOD-123 15V 350mW (R+O) (12 V 과전압 기준 / 게이트 클램프),yes
+DZ_OVPG1,BZT52C8V2,D_SOD-123,C19077406,preferred,11-20 jlcsearch: BZT52C8V2 SOD-123 (Q_OVP1 게이트-소스 클램프),yes
+D_BUF1,SS14,D_SMA,C2480,basic,10-03 확인: MDD SMA 1A 40V,yes
+D_CAT1,SS56B,D_SMB,C18199180,preferred,11-20 jlcsearch: SS56B SMB 5A 60V (입력 OR · 12 V 벅 캐치 다이오드: SMA 는 1.5 W 에서 너무 뜨거움),yes
+D_FW12,SS34,D_SMA,C8678,basic,11-20 jlcsearch: SS34 SMA 3A 40V (12 V / M10 차단 뒤 역전압 클램프),yes
+D_FW5,SS14,D_SMA,C2480,basic,10-03 확인: MDD SMA 1A 40V,yes
+D_IN2,SS54,D_SMA,C22452,basic,high(번호)/medium(basic). MDD SMA 5A 40V. 60V 대안 SS56 C65009 (extended),yes
+D_LB1,SS56C,D_SMC,C24138,extended,"11-20: SS56C SMC 5 A 60 V, 재고 ~8.7만",yes
+D_LB2,SS56C,D_SMC,C24138,extended,"11-20: SS56C SMC 5 A 60 V, 재고 ~8.7만",yes
+D_RGB1,RGB,LED_RGB_SMD_CA,C965848,extended,"10-28: XINGLIGHT XL-2012RGBC 0805 RGB 공통 애노드 (물리 1 R− 2 G− 3 COM+ 4 B−, Vf R 2.0 / G·B 2.7). 풋프린트 popnio-ts2ppm:LED_RGB_SMD_CA (패드 번호는 LED_ARGB 심볼 순). 대안 TOGIALED TJ-S3528 C601699 (PLCC-4)",yes
+D_RP1,SS56B,D_SMB,C18199180,preferred,11-20 jlcsearch: SS56B SMB 5A 60V (입력 OR · 12 V 벅 캐치 다이오드: SMA 는 1.5 W 에서 너무 뜨거움),yes
+D_RP2,SS56B,D_SMB,C18199180,preferred,11-20 jlcsearch: SS56B SMB 5A 60V (입력 OR · 12 V 벅 캐치 다이오드: SMA 는 1.5 W 에서 너무 뜨거움),yes
+D_TOP1,SS34,D_SMA,C8678,basic,11-20 jlcsearch: SS34 SMA 3A 40V (12 V / M10 차단 뒤 역전압 클램프),yes
+D_TVS1,SMBJ33A,D_SMB,C435842,extended,10-03 확인: C2446123 품절 → Vishay SMBJ33A-E3/52 (재고 ~5.8k). 대안 C78419(Brightking),yes
+D_TVS2,SMBJ15A,D_SMB,C435932,extended,10-03 확인: C1980355 품절 → Vishay SMBJ15A-E3/52 (재고 ~2.6k). 대안 C135046(Diodes),yes
+D_TVS3,SMBJ33A,D_SMB,C435842,extended,10-03 확인: C2446123 품절 → Vishay SMBJ33A-E3/52 (재고 ~5.8k). 대안 C78419(Brightking),yes
+D_TVS5,SMBJ5.0A,D_SMB,C19077558,preferred,"11-20: R+O SMBJ5.0A SMB 단방향 Vrwm 5 V, Vc 9.2 V, 600 W. 대안 C83333 (Littelfuse)",yes
+F1,PTC 3A/30V,Fuse_2920_7451Metric,C19108405,extended,"10-28 최종점검: TECHFUSE SMD300L-30V 2920, Ih 3A It 6A Vmax 30V Imax 40A (이전 Littelfuse 2920L330/24MR C720183 은 Vmax 24V = 공급 전압이라 여유 0). 재고는 주문 화면에서",yes
+F2,PTC 2A/33V,Fuse_1812_4532Metric,C18198343,extended,"11-20: LUTE 1812L200/33GR 1812, 2A/4A 33V (main pcb 12 V 쪽: 24 V 고장에서도 정격 안). 대안 C960026 BSMD1812-200-30V",yes
+F3,PTC 2A/33V,Fuse_2920_7451Metric,C19078743,extended,"11-21: LUTE 2920L200/33GR 2920, hold 2 A, trip 4 A, 33 V, 4.5 s at 8 A (F3: its 4 A trip is below the buck's minimum short-circuit current 4.6 A, so it always opens)",yes
+F5,PTC 3A/30V,Fuse_2920_7451Metric,C19108405,extended,"10-28 최종점검: TECHFUSE SMD300L-30V 2920, Ih 3A It 6A Vmax 30V Imax 40A (이전 Littelfuse 2920L330/24MR C720183 은 Vmax 24V = 공급 전압이라 여유 0). 재고는 주문 화면에서",yes
+F6,PTC 2A/33V,Fuse_1812_4532Metric,C18198343,extended,"11-20: LUTE 1812L200/33GR 1812, 2A/4A 33V (main pcb 12 V 쪽: 24 V 고장에서도 정격 안). 대안 C960026 BSMD1812-200-30V",yes
+FB1,600R@100MHz,L_0805_2012Metric,C1017,basic,"11-16 jlcsearch: Sunlord GZ2012D601TF 0805 600 ohm@100 MHz 500 mA, basic, stock 365k",yes
+FB2,220R@100MHz 3A,L_0805_2012Metric,C76818,extended,"11-16 jlcsearch: TDK MPZ2012S221AT000 0805 220 ohm@100 MHz 3 A 40 mohm, stock 263k",yes
+F_LB1,PTC 4A/30V,Fuse_2920_7451Metric,C19078761,extended,"11-20: LUTE 2920L400/30GR 2920, Ih 4A It 8A 30V (main pcb F_LB1: 3 A hold derates ~20 % in a warm cabinet against ~2.6 A of extend load)",yes
+F_TOP1,PTC 1.1A/8V,Fuse_1206_3216Metric,C269119,extended,11-20 jlcsearch: SMD1206B110TFT 1206 Ih 1.1A It 2.2A 8V (M10 USB 예비 전원; 0.5A 면 목 끊은 비상 구성에서 M10 전류를 못 줄 수 있음),yes
+H1,M3 FG,MountingHole_3.2mm_M3_Pad_TopBottom,,,,no
+H2,M3,MountingHole_3.2mm_M3,,,,no
+H3,M3,MountingHole_3.2mm_M3,,,,no
+H4,M3,MountingHole_3.2mm_M3,,,,no
+H5,M3,MountingHole_3.2mm_M3,,,,no
+H6,M3,MountingHole_3.2mm_M3,,,,no
+J_12V1,12V OUT,TerminalBlock_Degson_DG250-3.5-06P_1x06_P3.50mm_45Degree,C475158,extended,"10-28 최종점검: Cixi Kefa KF250-3.5-6P-**1** 푸시인 단자대 6P 3.5mm 5A 22–18AWG 피복 8–9mm. EasyEDA 풋프린트로 확인: -1 은 홀수 핀이 뒷줄(2.2) = KiCad Degson DG250 패턴과 같음. -2 (C475167) 는 거울상이라 홀에 안 들어감 — 쓰지 말 것. JLC: Extended, 웨이브, Economic/Standard 가능. 재고는 주문 화면에서",yes
+J_DCIN1,24V IN 5.5x2.1,BarrelJack_XKB_DC-005-5A-2.0,C381116,extended,"11-20: XKB DC-005-5A-2.0 (5.5x2.1 플러그용, 핀 2.0, 57 V 5 A), 재고 ~6.4k. 핀 1-2 5.9 mm, 3 은 1 에서 3.0 / 옆 4.7, 구멍 1.0x3.5 -> 풋프린트 popnio-ts2ppm:BarrelJack_XKB_DC-005-5A-2.0",yes
+J_LEDBUS1,LED BUS,JST_PHD_B20B-PHDSS_2x10_P2.00mm_Vertical,C158017,extended,"11-20: JST B20B-PHDSS-B(LF)(SN) 2x10 2 mm 상단 진입, 재고 ~7.8k. 대안 C471521 (B20B-PHDSS)",yes
+J_M10,M10,JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical,C144398,extended,high,yes
+J_M11,M11,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,C144394,extended,high,yes
+J_M3,M3,JST_XH_B12B-XH-A_1x12_P2.50mm_Vertical,C158027,extended,high,yes
+J_M4,M4,JST_XH_B11B-XH-A_1x11_P2.50mm_Vertical,C158031,extended,10-25 확인: B11B-XH-A(LF)(SN) THT 2.5mm,yes
+J_M6,M6,JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,C157991,extended,10-25 확인: B5B-XH-A(LF)(SN) THT 2.5mm,yes
+J_M7,M7,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C158012,extended,high. JST B2B-XH-A(LF)(SN). JLC THT(웨이브) 조립 가능,yes
+J_M9,M9,JST_XH_B9B-XH-A_1x09_P2.50mm_Vertical,C157966,extended,high,yes
+J_PKL1,PK L,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C158012,extended,high. JST B2B-XH-A(LF)(SN). JLC THT(웨이브) 조립 가능,yes
+J_PKR1,PK R,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C158012,extended,high. JST B2B-XH-A(LF)(SN). JLC THT(웨이브) 조립 가능,yes
+J_PWR24,24V IN,JST_VL_B02P-VL_1x02_P6.20mm_Vertical,C264985,extended,10-28 확인: JST B02P-VL THT 6.2mm 2P (LCSC 페이지). 캐비닛 DC24V VLP-02V 직결. JLC 재고·THT 조립은 주문 화면에서 확인,yes
+J_SWBUS1,SW BUS,JST_PHD_B12B-PHDSS_2x06_P2.00mm_Vertical,C158030,extended,"11-20: JST B12B-PHDSS-B(LF)(SN) 2x6, 재고 ~6.1k. 대안 C265113 (B12B-PHDSS)",yes
+J_USB1,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,extended,high. HRO TYPE-C-31-M-12 16P,yes
+L1,10uH/5A,L_Sunlord_MWSA1004S,C408487,extended,high. Sunlord MWSA1004S-100MT 10µH Isat 8.5A Irms 7.8A 30mΩ 11×10mm. 8×8 SWPA8040S100MT C37429 는 3.3A 라 미달,yes
+L2,10uH/2.5A,L_Sunlord_MWSA0603S,C132141,extended,high. Sunlord MWSA0603S-100MT 10µH 4.5A/5.5A 7×6.6mm,yes
+Q01,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q02,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q03,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q04,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q05,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q06,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q07,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q08,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q09,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q10,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q11,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q12,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q13,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q14,AO3400A,SOT-23,C20917,basic,"10-03 확인: AOS SOT-23 30V 5.7A Vth 1.45V, 재고 52만",yes
+Q_BOOT1,MMBT3904,SOT-23,C20526,basic,"10-28 확인: JSCJ MMBT3904 SOT-23 Basic, 재고 2.1M. 대안 S8050 C2146 (Basic)",yes
+Q_OVP1,AO3401A,SOT-23,C15127,basic,11-20 jlcsearch: AOS AO3401A P-MOSFET SOT-23 30V 4A 60mΩ@4.5V (main pcb M10 과전압 차단 스위치),yes
+Q_OVP2,MMBT5401,SOT-23,C8326,basic,11-20 jlcsearch: MMBT5401 PNP SOT-23 150V 600mA (M10 과전압 감시),yes
+Q_OVP3,AO4406A,SOIC-8_3.9x4.9mm_P1.27mm,C2944312,extended,"11-21: UMW AO4406A N-MOSFET SOP-8 30V 12A 10mOhm@10V (JLC symbol: 1-3 S, 4 G, 5-8 D). 12 V cut-off switch, gate fed from 24 V",yes
+Q_OVP4,MMBT5401,SOT-23,C8326,basic,11-20 jlcsearch: MMBT5401 PNP SOT-23 150V 600mA (M10 과전압 감시),yes
+Q_OVP5,MMBT3904,SOT-23,C20526,basic,"11-21: JSCJ MMBT3904 NPN SOT-23 40V (JLC symbol: 1 B, 2 E, 3 C). Pulls the 12 V switch gate low",yes
+Q_RED1,MMBT3904,SOT-23,C20526,basic,"10-28 확인: JSCJ MMBT3904 SOT-23 Basic, 재고 2.1M. 대안 S8050 C2146 (Basic)",yes
+Q_RST1,MMBT3904,SOT-23,C20526,basic,"10-28 확인: JSCJ MMBT3904 SOT-23 Basic, 재고 2.1M. 대안 S8050 C2146 (Basic)",yes
+R01,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R02,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R03,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R04,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R05,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R06,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R07,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R08,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R09,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R10,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R11,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R12,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R13,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R14,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+RD01,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD02,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD03,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD04,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD05,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD06,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD07,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD08,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD09,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD10,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD11,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD12,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD13,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RD14,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+RG01,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG02,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG03,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG04,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG05,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG06,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG07,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG08,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG09,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG10,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG11,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG12,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG13,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RG14,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+RP01,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP02,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP03,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP04,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP05,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP06,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP07,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP08,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP09,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP10,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP11,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP12,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP13,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+RP14,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_BLKA1,20k,R_0603_1608Metric,C4184,basic,high. 20k 1%,yes
+R_BLKB1,470k,R_0603_1608Metric,C23178,basic,10-28 확인: UNI-ROYAL 0603WAF4703T5E 470k 1% Basic (※ C23179 는 470Ω),yes
+R_BOOT1,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R_CC1,5.1k,R_0603_1608Metric,C23186,basic,medium(기억),yes
+R_CC2,5.1k,R_0603_1608Metric,C23186,basic,medium(기억),yes
+R_COMP1,20k,R_0603_1608Metric,C4184,basic,high. 20k 1%,yes
+R_EN1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_FB1,51k,R_0603_1608Metric,C23196,basic,high. 51k 1%,yes
+R_FB2,3.6k,R_0603_1608Metric,C22980,basic,10-03 값 확인(UNI-ROYAL 0603WAF3601T5E 3.6k 1%). ※ C22979 는 3.3Ω. basic 아니면 3.3k C22978 / 3.9k C23018 (12V 출력이 11.9/12.5V 로 바뀜),yes
+R_HID1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_KBD1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_LB0,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB1,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB2,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB3,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB4,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB5,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB6,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LB7,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LEDB1,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LEDG1,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_LEDR1,100,R_0603_1608Metric,C22775,basic,medium(기억). 100Ω 1%,yes
+R_OE1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVP12BE1,470,R_0603_1608Metric,C23179,basic,11-20: UNI-ROYAL 0603WAF4700T5E 470Ω 1% (main pcb 과전압 감시 바이어스),yes
+R_OVP12D1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVP12G1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_OVP12H1,470k,R_0603_1608Metric,C23178,basic,10-28 확인: UNI-ROYAL 0603WAF4703T5E 470k 1% Basic (※ C23179 는 470Ω),yes
+R_OVP12N1,22k,R_0603_1608Metric,C31850,basic,11-21: 0603WAF2202T5E 22k 1%,yes
+R_OVP12N2,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVP12T1,47k,R_0603_1608Metric,C25819,basic,11-20 jlcsearch: 0603WAF4702T5E 47k 1% (12 V 차단 분압),yes
+R_OVP12X1,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R_OVP12Z1,6.8k,R_0603_1608Metric,C23212,basic,11-21 jlcsearch: 0603WAF6801T5E 6.8k 1%,yes
+R_OVPBE1,470,R_0603_1608Metric,C23179,basic,11-20: UNI-ROYAL 0603WAF4700T5E 470Ω 1% (main pcb 과전압 감시 바이어스),yes
+R_OVPD1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVPG1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_OVPH1,220k,R_0603_1608Metric,C22961,basic,11-20 jlcsearch: 0603WAF2203T5E 220k 1% (M10 차단 히스테리시스),yes
+R_OVPT1,12k,R_0603_1608Metric,C22790,basic,11-21 jlcsearch: 0603WAF1202T5E 12k 1% (M10 cut-off divider),yes
+R_OVPX1,0,R_0603_1608Metric,C21189,basic,high. UNI-ROYAL 0603WAF0000T5E,yes
+R_OVPZ1,1.2k,R_0603_1608Metric,C22765,basic,11-21 jlcsearch: 0603WAF1201T5E 1.2k 1%,yes
+R_QB1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_REDB1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_RSTB1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_RSTE1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_RT1,240k,R_0603_1608Metric,C4197,preferred,10-03 값 확인(UNI-ROYAL 0603WAF2403T5E 240k 1%). ※ C22974 는 29.4k. basic 아니면 220k C22961 (fsw≈435kHz) / 270k C22966 (≈360kHz),yes
+R_RUN1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_SCL1,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_SDA1,4.7k,R_0603_1608Metric,C23162,basic,medium(기억),yes
+R_SNS12,0,R_0603_1608Metric,C21189,basic,high. UNI-ROYAL 0603WAF0000T5E,yes
+R_SNS5,0,R_0603_1608Metric,C21189,basic,high. UNI-ROYAL 0603WAF0000T5E,yes
+R_SS1,10k,R_0603_1608Metric,C25804,basic,medium(기억),yes
+R_TX1,1k,R_0603_1608Metric,C21190,basic,medium(기억). 1kΩ 1%,yes
+R_UPD1,150,R_0603_1608Metric,C22808,basic,11-21 jlcsearch: 0603WAF1500T5E 150R 1%,yes
+R_USB1,27,R_0603_1608Metric,C25190,preferred,high. 27Ω 1%,yes
+R_USB2,27,R_0603_1608Metric,C25190,preferred,high. 27Ω 1%,yes
+R_UV1,470k,R_0603_1608Metric,C23178,basic,10-28 확인: UNI-ROYAL 0603WAF4703T5E 470k 1% Basic (※ C23179 는 470Ω),yes
+R_UV2,39k,R_0603_1608Metric,C23153,basic,11-20 jlcsearch: 0603WAF3902T5E 39k 1% (12 V 벅 UVLO 아래),yes
+SW_MODE1,UPD/HID/KBD,SW_SP3T_Slide_THT_Vertical,C2681578,extended,"11-17 jlcsearch: SHOU HAN SS13D07VG4 SP3T vertical slide THT 12.8x4.4, handle 8.7 above the board, stock 21.9k. Pinout checked 11-20 against the SHOU HAN datasheet: phys 2 = COM, handle left / middle / right = phys 1 / 3 / 4",yes
+TP1,TP 12V,TestPoint_THTPad_D2.0mm_Drill1.0mm,,,,no
+TP2,TP 5V,TestPoint_THTPad_D2.0mm_Drill1.0mm,,,,no
+U1,RP2040,QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,C2040,extended,high. Raspberry Pi RP2040 QFN-56,yes
+U2,W25Q16JVSSIQ,SOIC-8_5.3x5.3mm_P1.27mm,C131025,extended,"10-05: JLC BOM 도구가 C82317 대신 고른 번호(같은 W25Q16JVSSIQ SOIC-8 208mil, 5개 $6.02). ※ C2843335 는 USON W25Q16JVUXIQ 라 틀림",yes
+U_232,MAX3232,SOIC-16_3.9x9.9mm_P1.27mm,C9378,extended,high. MaxLinear SP3232EEN-L/TR SOIC-16 narrow (MAX3232 호환). r0.3 부터 실장 (RS-232 실측 확정). TI MAX3232IDR = C18261,yes
+U_BK1,TPS54560DDA,Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm,C31966,extended,high. TI TPS54560DDAR HSOP-8 PowerPAD. B 버전 TPS54560BDDAR = C1850354. 재고는 JLC 429 로 못 읽음,yes
+U_BK2,AP63205WU,TSOT-23-6,C2071056,extended,high. Diodes AP63205WU-7 TSOT-23-6,yes
+U_BLK1,NE555,SOIC-8_3.9x4.9mm_P1.27mm,C7593,preferred,"10-28: TI NE555DR SOIC-8, JLC Preferred-extended(추가 부품비 면제 추정), 재고 160k $0.13. 저가 대안 UMW NE555DR C695838",yes
+U_ESD1,USBLC6-2SC6,SOT-23-6,C7519,extended,"10-03 값 확인(ST USBLC6-2SC6 SOT-23-6L, Economic 조립 가능). 티어는 주문 때 확인",yes
+U_ESD2,USBLC6-2SC6,SOT-23-6,C7519,extended,"10-03 값 확인(ST USBLC6-2SC6 SOT-23-6L, Economic 조립 가능). 티어는 주문 때 확인",yes
+U_ESD3,USBLC6-2SC6,SOT-23-6,C7519,extended,"10-03 값 확인(ST USBLC6-2SC6 SOT-23-6L, Economic 조립 가능). 티어는 주문 때 확인",yes
+U_ESD4,USBLC6-2SC6,SOT-23-6,C7519,extended,"10-03 값 확인(ST USBLC6-2SC6 SOT-23-6L, Economic 조립 가능). 티어는 주문 때 확인",yes
+U_ESD5,USBLC6-2SC6,SOT-23-6,C7519,extended,"10-03 값 확인(ST USBLC6-2SC6 SOT-23-6L, Economic 조립 가능). 티어는 주문 때 확인",yes
+U_LB1,74AHCT541PW,TSSOP-20_4.4x6.5mm_P0.65mm,C84548,extended,"11-20: Nexperia 74AHCT541PW,118 TSSOP-20, 재고 ~1.2만. 대안 C50989 (TI SN74AHCT541PWR, 재고 ~10만)",yes
+U_LDO1,AP2112K-3.3,SOT-23-5,C51118,extended,"11-16 jlcsearch: Diodes AP2112K-3.3TRG1 SOT-25, 600 mA, dropout 0.25 V, stock 29,988",yes
+U_OVP1,CJ431,SOT-23,C3113,basic,"JSCJ CJ431 SOT-23 2.5 V shunt reference, 0.5 %. PIN ORDER 1 = REF, 2 = CATHODE, 3 = ANODE (datasheet picture, JLC symbol) = KiCad TL432DBZ, NOT the TI TL431DBZ order. The CD431 (C77811) has the TI order",yes
+U_OVP12,CJ431,SOT-23,C3113,basic,"JSCJ CJ431 SOT-23 2.5 V shunt reference, 0.5 %. PIN ORDER 1 = REF, 2 = CATHODE, 3 = ANODE (datasheet picture, JLC symbol) = KiCad TL432DBZ, NOT the TI TL431DBZ order. The CD431 (C77811) has the TI order",yes
+U_PCA1,PCA9685PW,TSSOP-28_4.4x9.7mm_P0.65mm,C92206,extended,"10-03 확인: C2241 은 LCSC 삭제. PCA9685PW/Q900,118 TSSOP-28, 재고 1,205. 대안 C2678753(,118 품절)",yes
+Y1,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,C9002,basic,high. YXC X322512MSB4SI 12MHz CL=20pF ±10ppm → 부하 캡 27p,yes

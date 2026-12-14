@@ -1,0 +1,211 @@
+--- a/games/popn/bi3a_hook.cpp
++++ b/games/popn/bi3a_hook.cpp
+@@ -14,6 +14,7 @@
+ #include "popn.h"
+ #include "io.h"
+ #include "util/tapeled.h"
++#include "popnio_tape.h"
+ #include <typeinfo>
+ 
+ #ifdef min
+@@ -525,6 +526,11 @@
+             pika_button_staging_dirty = true;
+         }
+ 
++        // popnio-ts2ppm: the size the game gives for pins 1-7 is the LED count (3 bytes each); pass every LED on to the board
++        if (i_CnPin >= 1 && i_CnPin <= 7) {
++            popnio_tape::update(i_CnPin, (const uint8_t *)i_pData, i_DataSize);
++        }
++
+         if (tapeledutils::is_enabled() && i_CnPin > 0 && i_CnPin < std::size(TAPELED_MAPPING)) {
+             auto &map = TAPELED_MAPPING[i_CnPin];
+             const auto data_size = std::min(map.data.capacity(), (size_t)number_of_leds / 3);
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -311,11 +311,11 @@
+ # set link time optimizations (disabled for Debug builds for speed, disabled
+ # for RelWithDebInfo builds due to "lto1: error: two or more sections for"
+ # errors)
+-check_ipo_supported()
++# check_ipo_supported()  (popnio: zig build, no LTO)
+ set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_DEBUG OFF)
+ set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELWITHDEBINFO OFF)
+-set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_MINSIZEREL ON)
+-set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
++set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_MINSIZEREL OFF)
++set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE OFF)
+ 
+ # resources
+ ###########
+@@ -448,6 +448,7 @@
+         games/popn/popn.cpp
+         games/popn/io.cpp
+         games/popn/bi3a_hook.cpp
++        games/popn/popnio_tape.cpp
+         games/bbc/bbc.cpp
+         games/bbc/io.cpp
+         games/hpm/hpm.cpp
+@@ -1088,3 +1089,6 @@
+         spice_guard_dll_imports(${spice_target})
+     endif()
+ endforeach()
++
++# popnio: zig's clang turns __DATE__/__TIME__ into an error
++set_source_files_properties(build/defs.cpp api/modules/info.cpp acioemu/device.cpp PROPERTIES COMPILE_OPTIONS "-Wno-date-time")
+--- a/hooks/graphics/graphics.cpp
++++ b/hooks/graphics/graphics.cpp
+@@ -682,7 +682,7 @@
+         graphics_gitadora_apply_window_style(dwStyle, dwExStyle);
+     }
+ 
+-    if (is_sdvx_sub_window) {
++    if (is_sdvx_sub_window || is_popn_sub_window) {
+         graphics_load_windowed_subscreen_parameters();
+         if (GRAPHICS_WSUB_SIZE.has_value()) {
+             nWidth = GRAPHICS_WSUB_WIDTH;
+@@ -1010,6 +1010,20 @@
+         }
+     }
+ 
++    // Pop'n Music PikaPika windowed subscreen: keep the configured placement
++    // when the game attempts to move or resize it after creation.
++    if (GRAPHICS_WINDOWED && POPN_SUBSCREEN_WINDOW && hWnd == POPN_SUBSCREEN_WINDOW) {
++        graphics_load_windowed_subscreen_parameters();
++        if (GRAPHICS_WSUB_POS.has_value()) {
++            X = GRAPHICS_WSUB_X;
++            Y = GRAPHICS_WSUB_Y;
++        }
++        if (GRAPHICS_WSUB_SIZE.has_value()) {
++            nWidth = GRAPHICS_WSUB_WIDTH;
++            nHeight = GRAPHICS_WSUB_HEIGHT;
++        }
++    }
++
+     // Monitor overrides are applied at creation time. Suppress later game
+     // placement calls instead of resizing again during scene transitions.
+     if (gitadora_should_block_game_window_placement(hWnd)) {
+--- a/launcher/launcher.cpp
++++ b/launcher/launcher.cpp
+@@ -643,6 +643,9 @@
+     if (options[launcher::Options::PopnSubRedraw].value_bool()) {
+         SUBSCREEN_FORCE_REDRAW = true;
+     }
++    if (options[launcher::Options::PopnMuteAudio].value_bool()) {
++        hooks::audio::VOLUME_BOOST = 0.0f;
++    }
+     if (options[launcher::Options::LoadMetalGearArcadeModule].value_bool()) {
+         attach_mga = true;
+     }
+@@ -1311,23 +1314,29 @@
+             options[launcher::Options::GitaDoraWindowedSmallPosition].value_text();
+     }
+ 
+-    // IIDX/SDVX Windowed Subscreen
++    // IIDX/SDVX/Pop'n Music Windowed Subscreen
+     if (options[launcher::Options::spice2x_IIDXWindowedSubscreenSize].is_active()) {
+         GRAPHICS_WSUB_SIZE = options[launcher::Options::spice2x_IIDXWindowedSubscreenSize].value_text();
+     } else if (options[launcher::Options::SDVXWindowedSubscreenSize].is_active()) {
+         GRAPHICS_WSUB_SIZE = options[launcher::Options::SDVXWindowedSubscreenSize].value_text();
++    } else if (options[launcher::Options::PopnWindowedSubscreenSize].is_active()) {
++        GRAPHICS_WSUB_SIZE = options[launcher::Options::PopnWindowedSubscreenSize].value_text();
+     }
+     if (options[launcher::Options::spice2x_IIDXWindowedSubscreenPosition].is_active()) {
+         GRAPHICS_WSUB_POS = options[launcher::Options::spice2x_IIDXWindowedSubscreenPosition].value_text();
+     } else if (options[launcher::Options::SDVXWindowedSubscreenPosition].is_active()) {
+         GRAPHICS_WSUB_POS = options[launcher::Options::SDVXWindowedSubscreenPosition].value_text();
++    } else if (options[launcher::Options::PopnWindowedSubscreenPosition].is_active()) {
++        GRAPHICS_WSUB_POS = options[launcher::Options::PopnWindowedSubscreenPosition].value_text();
+     }
+     if (options[launcher::Options::IIDXWindowedSubscreenBorderless].value_bool() ||
+-        options[launcher::Options::SDVXWindowedSubscreenBorderless].value_bool()) {
++        options[launcher::Options::SDVXWindowedSubscreenBorderless].value_bool() ||
++        options[launcher::Options::PopnWindowedSubscreenBorderless].value_bool()) {
+         GRAPHICS_WSUB_BORDERLESS = true;
+     }
+     if (options[launcher::Options::IIDXWindowedSubscreenAlwaysOnTop].value_bool() ||
+-        options[launcher::Options::SDVXWindowedSubscreenAlwaysOnTop].value_bool()) {
++        options[launcher::Options::SDVXWindowedSubscreenAlwaysOnTop].value_bool() ||
++        options[launcher::Options::PopnWindowedSubscreenAlwaysOnTop].value_bool()) {
+         GRAPHICS_WSUB_ALWAYS_ON_TOP = true;
+     }
+     if (options[launcher::Options::IIDXSubMonitorOverride].is_active()) {
+--- a/launcher/options.cpp
++++ b/launcher/options.cpp
+@@ -1160,6 +1160,44 @@
+         .picker = OptionPickerType::Monitor,
+     },
+     {
++        // PopnWindowedSubscreenSize
++        .title = "Pop'n Music Windowed Subscreen Size",
++        .name = "popnwsubsize",
++        .desc = "Size of the PikaPika subscreen window. Defaults to the size requested by the game.",
++        .type = OptionType::Text,
++        .setting_name = "1280,800",
++        .game_name = "Pop'n Music",
++        .category = "Game Windowed Settings",
++    },
++    {
++        // PopnWindowedSubscreenPosition
++        .title = "Pop'n Music Windowed Subscreen Position",
++        .name = "popnwsubpos",
++        .desc = "Initial position of the PikaPika subscreen window. Defaults to the position requested by the game.",
++        .type = OptionType::Text,
++        .setting_name = "0,0",
++        .game_name = "Pop'n Music",
++        .category = "Game Windowed Settings",
++    },
++    {
++        // PopnWindowedSubscreenBorderless
++        .title = "Pop'n Music Windowed Subscreen Borderless",
++        .name = "popnwsubborderless",
++        .desc = "Remove window decoration from the windowed PikaPika subscreen.",
++        .type = OptionType::Bool,
++        .game_name = "Pop'n Music",
++        .category = "Game Windowed Settings",
++    },
++    {
++        // PopnWindowedSubscreenAlwaysOnTop
++        .title = "Pop'n Music Windowed Subscreen Always On Top",
++        .name = "popnwsubtop",
++        .desc = "Keep the windowed PikaPika subscreen on top.",
++        .type = OptionType::Bool,
++        .game_name = "Pop'n Music",
++        .category = "Game Windowed Settings",
++    },
++    {
+         // PopnNativeTouch
+         .title = "Pop'n Music Native Touch (DEPRECATED - no longer needed)",
+         .name = "popnnativetouch",
+@@ -1182,6 +1220,16 @@
+         .quick_setting_category = "Game",
+     },
+     {
++        // PopnMuteAudio
++        .title = "Pop'n Music Mute Audio",
++        .name = "popnmute",
++        .desc = "Mute Pop'n Music audio output from startup.",
++        .type = OptionType::Bool,
++        .game_name = "Pop'n Music",
++        .category = "Game Options",
++        .quick_setting_category = "Game",
++    },
++    {
+         .title = "Force Load HELLO! Pop'n Music Module",
+         .name = "hpm",
+         .desc = "Manually enable HELLO! Pop'n Music module.",
+--- a/launcher/options.h
++++ b/launcher/options.h
+@@ -109,8 +109,13 @@
+             PopnMusicForceSDMode,
+             PopnNoSub,
+             PopnSubMonitorOverride,
++            PopnWindowedSubscreenSize,
++            PopnWindowedSubscreenPosition,
++            PopnWindowedSubscreenBorderless,
++            PopnWindowedSubscreenAlwaysOnTop,
+             PopnNativeTouch,
+             PopnSubRedraw,
++            PopnMuteAudio,
+             LoadHelloPopnMusicModule,
+             LoadGitaDoraModule,
+             GitaDoraTwoChannelAudio,
