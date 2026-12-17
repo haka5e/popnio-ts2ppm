@@ -1,8 +1,8 @@
 # rev 4 enclosure check (r4box_build.py)
 
-[main] tray / lid outside 162 x 106, floor top z -16.0, rim top z -2.5, lid plate z 3.5..5.5, legs 4 x 25
+[main] tray / lid outside 162 x 116, floor top z -16.0, rim top z -2.5, lid plate z 3.5..5.5, legs 4 x 25
 ok   rim top z -2.5 is just under the board bottom z -1.6
-ok   board edge to the tray lip (top z -0.5): x 7.1, y 1.6 mm
+ok   board edge (y: edge rail 5 mm) to the tray lip (top z -0.5): x 7.1, y 1.6 mm
 ok   tallest back part C_24V1 10.6 mm: bottom z -12.2, floor + leg screw head z -13.8, gap 1.6
 ok   boss H1 Ø7 (3.5, 91.3) to back part F_TOP1 12.91 mm
 ok   boss H2 Ø7 (136.5, 91.5) to back part R_OVPH1 1.74 mm
@@ -52,16 +52,16 @@ ok   J_PKR1 (xh) 7.0 high: 1.5 above the lid top
 ok   J_PWR24 (vl) 10.4 high: 4.9 above the lid top
 ok   J_SWBUS1 (phd) 9.0 high: 3.5 above the lid top
 ok   SW_MODE1 handle 3.2 above the lid top
-ok   magnet column (-6.0, -0.5) R4.3: 1.7 mm from the board
-ok   magnet column (146.0, -0.5) R4.3: 1.7 mm from the board
-ok   magnet column (-6.0, 95.5) R4.3: 1.7 mm from the board
-ok   magnet column (146.0, 95.5) R4.3: 1.7 mm from the board
+ok   magnet column (-6.0, -5.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, -5.5) R4.3: 1.7 mm from the board
+ok   magnet column (-6.0, 100.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, 100.5) R4.3: 1.7 mm from the board
 ok   magnet pocket Ø6.2: wall 1.90 at the corner, 1.20 around
 ok   USB plug (13.4 x 7.5 around y 66.9, z -3.2): tray slot y 59.6..74.2 from z -9.5, lid wall open up to z 1.6
 ok   jack / USB on the board <-> JACK_CUT / USB_SLOT set in the scad file
 ok   pin marks beside the push-in terminals: 6 marks for 6 terminal pins, every one on a pin of the right net
 ok   barrel plug notch y 41.7..55.7 around a Ø13 grip at y 48.7 (= the jack's centre pins y 48.69)
-ok   tray + lid 162 x 106 each: both on one P1S plate
+ok   tray + lid 162 x 116 each: both on one P1S plate (y 14 .. 252 of 254)
 [main] python: 61 checks, 0 failed
 ok   [main] check_tray intersection empty
 ok   [main] check_lid intersection empty
@@ -69,9 +69,9 @@ ok   [main] check_lid_tray intersection empty
 ok   [main] check_ctrl intersection not empty (1807541 bytes)  (control: must not be empty)
 ok   [main] check_knob intersection empty
 
-[ext] tray / lid outside 162 x 106, floor top z -14.5, rim top z -2.5, lid plate z 3.5..5.5, legs none
+[ext] tray / lid outside 162 x 116, floor top z -14.5, rim top z -2.5, lid plate z 3.5..5.5, legs none
 ok   rim top z -2.5 is just under the board bottom z -1.6
-ok   board edge to the tray lip (top z -0.5): x 7.1, y 1.6 mm
+ok   board edge (y: edge rail 5 mm) to the tray lip (top z -0.5): x 7.1, y 1.6 mm
 ok   tallest back part C_BULK1 10.6 mm: bottom z -12.2, floor z -14.5, gap 2.3
 ok   boss H1 Ø7 (3.5, 91.5) to back part F_T7 19.47 mm
 ok   boss H2 Ø7 (136.5, 91.5) to back part C_INP1 18.71 mm
@@ -120,14 +120,14 @@ ok   J_T4 (tb) 11.7 high: 6.2 above the lid top
 ok   J_T5 (tb) 11.7 high: 6.2 above the lid top
 ok   J_T6 (tb) 11.7 high: 6.2 above the lid top
 ok   J_T7 (tb) 11.7 high: 6.2 above the lid top
-ok   magnet column (-6.0, -0.5) R4.3: 1.7 mm from the board
-ok   magnet column (146.0, -0.5) R4.3: 1.7 mm from the board
-ok   magnet column (-6.0, 95.5) R4.3: 1.7 mm from the board
-ok   magnet column (146.0, 95.5) R4.3: 1.7 mm from the board
+ok   magnet column (-6.0, -5.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, -5.5) R4.3: 1.7 mm from the board
+ok   magnet column (-6.0, 100.5) R4.3: 1.7 mm from the board
+ok   magnet column (146.0, 100.5) R4.3: 1.7 mm from the board
 ok   magnet pocket Ø6.2: wall 1.90 at the corner, 1.20 around
 ok   jack / USB on the board <-> JACK_CUT / USB_SLOT set in the scad file
 ok   pin marks beside the push-in terminals: 32 marks for 32 terminal pins, every one on a pin of the right net
-ok   tray + lid 162 x 106 each: both on one P1S plate
+ok   tray + lid 162 x 116 each: both on one P1S plate (y 14 .. 252 of 254)
 [ext] python: 58 checks, 0 failed
 ok   [ext] check_tray intersection empty
 ok   [ext] check_lid intersection empty

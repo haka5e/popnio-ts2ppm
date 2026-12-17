@@ -11,7 +11,7 @@ OpenSCAD source and build scripts for the main pcb case: tray, lid, four legs an
 
 | | |
 |---|---|
-| Outside size | 162 x 106 mm, tray height 16.5 mm, plus legs 25 mm |
+| Outside size | 162 x 116 mm, tray height 16.5 mm, plus legs 25 mm |
 | Board screws | M3x10 x 6, straight into the bosses |
 | Leg screws | M3x10 x 4, from inside the tray into the legs |
 | Magnets | 6 x 3 mm round x 8 (4 pairs), glued in; tray and lid magnets must attract |
@@ -21,7 +21,8 @@ OpenSCAD source and build scripts for the main pcb case: tray, lid, four legs an
 
 ### Details
 
-- **Margins.** 11 mm left and right of the board, 5.5 mm front and back. The wide sides hold the magnet columns beside the board; the narrow sides keep tray and lid on one print plate.
+- **Edge rails.** The boards are used with JLC's 5 mm edge rails still on the top and bottom long edges (board 140 x 105). `rail = 5` in the board file; the checks include the rails.
+- **Margins.** 11 mm left and right of the board, 10.5 mm front and back (rail 5 + 5.5). The wide sides hold the magnet columns beside the board. Tray and lid (116 mm deep each) still fit one P1S plate side by side (y 14 to 252).
 - **Tray.** Floor 3 mm, rim 2.4 mm. The rim top is at z -2.5, just under the board's bottom face, so there is no side gap below the board. Inside the rim top is a centring lip (2 mm high, 0.4 mm clear of the lid wall) on a 45 degree corbel, which prints without support. The floor top is at z -16: tallest back-side part 10.6 mm + leg screw head 2.2 mm + clearance.
 - **Bosses.** One under each of the six board holes: 7 mm diameter (6 mm where a back-side part is closer than 0.8 mm), 2.5 mm hole, 12 mm deep.
 - **Support posts** (no screw). Wherever a connector centre, or an end of a long connector, has no screw within 12 mm, a post stands next to it on a free spot of the board's back: 5 mm diameter, 4 mm where space is tight. The check requires every connector end to be within 15 mm of a screw or post. The script picks and checks the positions.
@@ -56,7 +57,7 @@ In `r4_main.scad` (board-specific):
 |---|---|---|
 | `part` | `"scene"` | What to render: `tray`, `lid`, `leg`, `knob`, `scene`, `tray_view`, `lid_view`, `check_tray`, `check_lid`, `check_lid_tray`, `check_knob`, `check_ctrl` |
 | `lid_on`, `show_plugs` | `true` | Show the lid / the plugs in `scene` |
-| `mx`, `my` | 11, 5.5 | Margin from the board edge to the outside, x and y |
+| `mx`, `my` | 11, 10.5 | Margin from the board edge to the outside, x and y |
 | `Z0` | -16 | Floor top |
 | `vent_z`, `VENT_Y` | [-14, -7], none | Height range of the side slits; slit positions on the short sides (none here) |
 | `LEG_NOM` | 4 points | Wanted leg centres; the script moves them clear of bosses and posts into `LEGS` |

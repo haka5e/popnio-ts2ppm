@@ -232,7 +232,8 @@ def check_layout(n):
                  % (n, X1 - X0, Y1 - Y0, Z0, z_rt, V["full_pz"], ft, "%d x %.0f" % (len(V["LEGS"]), V["leg_h"]) if V["LEGS"] else "none"))
     ok(-T - 1.5 <= z_rt < -T, "rim top z %.1f is just under the board bottom z -1.6" % z_rt)
     band = rw + V["band_w"]
-    ok(mx - band >= 1.5 and my - band >= 1.2 and z_rt + V["lip_d"] < 0, "board edge to the tray lip (top z %.1f): x %.1f, y %.1f mm" % (z_rt + V["lip_d"], mx - band, my - band))
+    rl = V.get("rail", 0)
+    ok(mx - band >= 1.5 and my - rl - band >= 1.2 and z_rt + V["lip_d"] < 0, "board edge (y: edge rail %.0f mm) to the tray lip (top z %.1f): x %.1f, y %.1f mm" % (rl, z_rt + V["lip_d"], mx - band, my - rl - band))
     # back parts
     bot = [(f["ref"], f["crt"] or f["fab"], max(Hm.get(f["ref"], 0), 0)) for f in J["fps"] if f["side"] == "B" and (f["crt"] or f["fab"])]
     tall = max(bot, key=lambda t: t[2])
@@ -269,7 +270,7 @@ def check_layout(n):
         ok(h > ft or k == "sw", "%s (%s) %.1f high: %.1f above the lid top" % (f["ref"], k, h, h - ft) if k != "sw" else "%s handle %.1f above the lid top" % (f["ref"], V["sw_top"] - ft))
     cr = V["col_r"]; mo = V["mag_off"]
     for cx, cy in ((X0 + mo, Y0 + mo), (X1 - mo, Y0 + mo), (X0 + mo, Y1 - mo), (X1 - mo, Y1 - mo)):
-        d = pt_rect((cx, cy), [0, 0, 140, 95]) - cr
+        d = pt_rect((cx, cy), [0, -rl, 140, 95 + rl]) - cr
         ok(d >= 1.2, "magnet column (%.1f, %.1f) R%.1f: %.1f mm from the board" % (cx, cy, cr, d))
     ok(V["corner_r"] - (V["mag_off"] - V["corner_r"]) * 1.4143 - V["mag_d"] / 2 >= 1.2 and cr - V["mag_d"] / 2 >= 1.1, "magnet pocket Ø%.1f: wall %.2f at the corner, %.2f around" % (V["mag_d"], V["corner_r"] - (V["mag_off"] - V["corner_r"]) * 1.4143 - V["mag_d"] / 2, cr - V["mag_d"] / 2))
     if V.get("USB_SLOT"):
@@ -287,7 +288,7 @@ def check_layout(n):
     if V.get("JACK_CUT"):
         jc = V["jack_y"]; c = V["JACK_CUT"]; pj = [p for p in F["J_DCIN1"]["pads"] if p["n"] in ("1", "2")]
         ok(c[0] <= jc - 6.5 and c[1] >= jc + 6.5 and all(abs(p["y"] - jc) < 0.1 for p in pj), "barrel plug notch y %.1f..%.1f around a Ø13 grip at y %.1f (= the jack's centre pins y %.2f)" % (c[0], c[1], jc, pj[0]["y"]))
-    ok(X1 - X0 + 20 <= 234 and 2 * (Y1 - Y0) + 8 + 16 <= 238, "tray + lid %.0f x %.0f each: both on one P1S plate" % (X1 - X0, Y1 - Y0))
+    ok(X1 - X0 + 40 <= 234 and 14 + 2 * (Y1 - Y0) + 6 <= 254, "tray + lid %.0f x %.0f each: both on one P1S plate (y 14 .. %.0f of 254)" % (X1 - X0, Y1 - Y0, 14 + 2 * (Y1 - Y0) + 6))
     lines.append("[%s] python: %d checks, %d failed" % (n, len([l for l in lines if l[:5] in ("ok   ", "FAIL ")]), bad[0]))
     return lines, bad[0]
 

@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-3D-printed case for the rev.4 main pcb: tray, lid, 4 legs, switch knob. The lid is held by magnets and has a window per connector, so the lid goes on first and the plugs go in through the windows. Outside size 162 x 106 mm.
+3D-printed case for the rev.4 main pcb: tray, lid, 4 legs, switch knob. The lid is held by magnets and has a window per connector, so the lid goes on first and the plugs go in through the windows. Outside size 162 x 116 mm.
 
 | Folder | Contents |
 |---|---|

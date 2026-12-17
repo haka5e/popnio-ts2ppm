@@ -1,12 +1,13 @@
 // rev 4 enclosure, common part (OpenSCAD 2021.01) : tray + magnet lid for one 140 x 95 board with every connector on an edge.
 // Included by r4_main.scad / r4_ext.scad after the board tables (r4_data_*.scad) and the board-specific values
 //   (mx my Z0 LEGS USB_SLOT JACK_CUT EXTRA_WIN LABELS GRILLE logo_xy logo_s VENT_Y name ...).
-// Same family as popnio_floorbox.scad (11-17 full lid): the lid sits on the tray rim, same outline, one box when closed;
+// Same family as popnio_floorbox.scad (full lid): the lid sits on the tray rim, same outline, one box when closed;
 //   plate low over the board with a window per connector (lid first, then the plugs through the windows), four Ø6x3 magnet pairs.
-// Different from that one (11-22 review): the centring lip is on the TRAY (inside the rim top, on a 45 degree corbel), the lid wall is plain.
-// The lid top is a plain flat face (no engraved text, no raised logo; names can be printed separately and stuck on later).
+// Different from that one: the centring lip is on the TRAY (inside the rim top, on a 45 degree corbel), the lid wall is plain.
+// the lid top is a plain flat face (no engraved text, no raised logo; names can be printed separately and stuck on later).
 //   So the lid prints upside down, top face on the bed, wall and magnet pockets open upward: no support anywhere.
 //   (With logo_on = true it has to print upright again, wall bottom + magnet columns on the bed, support under the plate.)
+// The boards carry JLC's edge rails (rail mm) on the top and bottom long edges; the board files set rail and widen my by it.
 // Coordinates: X = board x, Y = BH - board y, Z up, board top face z 0.  Tables are in KiCad coordinates, cy() turns them.
 include <lid_logo.scad>     // logo_base() logo_line()
 
@@ -132,6 +133,7 @@ module plugs() {
 }
 module board_model() {
     translate([0, BH, -1.51]) color("#3a7d55") import(board_stl, convexity = 6);
+    color("#3a7d55") for (y = [-rail, BH]) translate([0, y, -T]) cube([BW, rail, T]);                              // JLC edge rails (top + bottom, kept on)
     for (c = CONN) {                      // parts whose 3D model is missing in the export
         if (c[1] == "tb") color("#3b3b3b") kbox(grow(c[2], -0.4), 0, c[3]);
         if (c[1] == "phd") color("#f0ede0") difference() { kbox(grow(c[2], -0.5), 0, c[3]); kbox(grow(c[2], -1.5), 2, c[3] + 1); }
@@ -141,7 +143,7 @@ module board_model() {
     if (len(USB) > 0) color("#b0b0b0") kbox(USB, -T - 3.2, -T);
 }
 module keepout_lid() {
-    translate([0, 0, -T]) cube([BW, BH, T]);
+    translate([0, -rail, -T]) cube([BW, BH + 2 * rail, T]);                                                         // board + edge rails
     for (c = CONN) { r = c[2];
         if (c[1] == "xh" || c[1] == "ph" || c[1] == "phd" || c[1] == "vl") kbox(r, 0, 60);                              // header + plug + wires straight up
         if (c[1] == "tb") { kbox(r, 0, c[3]); tb_wires(c, 2.6); }
@@ -156,7 +158,7 @@ module keepout_lid() {
 }
 // tray check: one small intersection per keep-out body (a single union of the ~270 back parts takes CGAL very long)
 module check_tray() {
-    intersection() { tray(); difference() { translate([0, 0, -T]) cube([BW, BH, T]);
+    intersection() { tray(); difference() { translate([0, -rail, -T]) cube([BW, BH + 2 * rail, T]);
                                             for (h = HOLES) translate([h[0], cy(h[1]), -T - 1]) cylinder(d = h[2] + 0.5, h = T + 2);
                                             for (p = POSTS) translate([p[0], cy(p[1]), -T - 1]) cylinder(d = p[2] + 0.5, h = T + 2); } }
     for (b = BOT) intersection() { tray(); kbox(b[1], -T - b[2], -T); }
@@ -180,7 +182,7 @@ else if (part == "knob") translate([-SWC[0], -cy(SWC[1]), knob_z[1]]) rotate([18
 else if (part == "scene") scene();
 else if (part == "tray_view") { color("#c9d6e3") tray(); color("#8fb3c9") for (p = LEGS) translate([p[0], p[1], Z0 - W - leg_h]) leg(); }
 else if (part == "lid_view") color("#f2c14e") lid();
-else if (part == "label_plan") {                                                    // flat picture of the lid top with every name where it would go (not on the lid since 11-23: map for stick-on labels)
+else if (part == "label_plan") {                                                    // flat picture of the lid top with every name where it would go (not on the lid: map for stick-on labels)
     color("#f2c14e") linear_extrude(0.2) lid2d();
     color("#3a3020") translate([0, 0, 0.2]) linear_extrude(0.2) for (l = concat(LABELS, PINLBL)) translate([l[1], cy(l[2])]) rotate(l[5]) label2d(l);
     color("#c79a2e") translate([0, 0, 0.2]) linear_extrude(0.1) intersection() { logo2d(0); offset(delta = -1) lid2d(); }

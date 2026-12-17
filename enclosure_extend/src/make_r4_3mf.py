@@ -4,7 +4,7 @@
   python enclosure/r4/make_r4_3mf.py [main|ext]
 main -> enclosure/print/8_r4_main.3mf + .gcode.3mf     tray + lid + switch knob + 4 legs
 ext  -> enclosure/print/9_r4_extend.3mf + .gcode.3mf   tray + lid (no legs)
-Tray: floor on the bed.  Lid (11-23, flat top): upside down, top face on the bed, no support anywhere.
+Tray: floor on the bed.  Lid (flat top): upside down, top face on the bed, no support anywhere.
 STL files come from r4box_build.py stl (made again here when the scad files are newer).
 """
 import os, re, struct, subprocess, sys
@@ -35,15 +35,17 @@ def size(f):
 
 
 def plate(n):
+    """The boards keep JLC's edge rails -> tray and lid 116 deep each.  Still one plate: P1S bed 256, purge line in front
+    (parts from y 14), 2 mm off the back edge (up to y 254) -> lid y 14..130, 6 mm gap, tray up to y 252."""
     tray, lid = stl(n, "tray"), stl(n, "lid"); ts, ls = size(tray), size(lid)
     cx = 112                                    # parts a little left of the bed centre: room for the legs / knob on the right
-    y_lid = 16 + ls[1] / 2                      # behind the purge line (y < 14)
-    y_tray = 16 + ls[1] + 8 + ts[1] / 2
+    y_lid = 14 + ls[1] / 2
+    y_tray = 14 + ls[1] + 6 + ts[1] / 2
     top = y_tray + ts[1] / 2
-    print("%s: lid %.1f x %.1f x %.1f, tray %.1f x %.1f x %.1f, plate ends y %.1f (limit 238)" % (n, *ls, *ts, top))
-    assert top <= 238 and cx - max(ls[0], ts[0]) / 2 >= 20 and cx + max(ls[0], ts[0]) / 2 <= 206
+    print("%s: lid %.1f x %.1f x %.1f, tray %.1f x %.1f x %.1f, plate ends y %.1f (limit 254)" % (n, *ls, *ts, top))
+    assert top <= 254 and cx - max(ls[0], ts[0]) / 2 >= 20 and cx + max(ls[0], ts[0]) / 2 <= 236
     logo = re.search(r"^logo_on\s*=\s*true", open(os.path.join(HERE, "r4box.scad"), encoding="utf8").read(), re.M)
-    # flat top (11-23): upside down, nothing overhangs.  With the raised logo switched on the lid stands upright -> tree support under the plate
+    # flat top: upside down, nothing overhangs.  With the raised logo switched on the lid stands upright -> tree support under the plate
     lidopt = "enable_support=1,support_type=tree(auto),support_on_build_plate_only=1" if logo else ""
     specs = ["%s|lid|%d|%.1f|%s" % (lid, cx, y_lid, lidopt), "%s|tray|%d|%.1f|" % (tray, cx, y_tray)]
     if n == "main":

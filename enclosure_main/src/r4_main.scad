@@ -4,7 +4,8 @@ include <r4_data_main.scad>
 part = "scene";  lid_on = true;  show_plugs = true;
 board_stl = "work/board_main.stl";
 
-mx = 11;  my = 5.5;          // board edge to the outside: x for the magnet columns beside the board, y kept small so tray + lid fit one plate
+rail = 5;                    // the boards keep JLC's 5 mm edge rails on the top and bottom long edges (board 140 x 105)
+mx = 11;  my = 10.5;          // = 5.5 + rail.  board edge to the outside: x for the magnet columns beside the board, y = rail + 5.5 (tray + lid still fit one plate, see make_r4_3mf.py)
 Z0 = -16;                    // floor top (tallest back part 10.6 + leg screw head 2.2 + room)
 vent_z = [-14, -7];  VENT_Y = [];
 LEG_NOM = [[14, 16], [126, 16], [14, 79], [126, 79]];        // wanted leg centres, case coordinates (the script moves them clear of bosses and posts -> LEGS)

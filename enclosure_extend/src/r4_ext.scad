@@ -5,7 +5,7 @@ include <r4_data_ext.scad>
 part = "scene";  lid_on = true;  show_plugs = true;
 board_stl = "work/board_extend.stl";
 
-mx = 11;  my = 5.5;
+rail = 5;  mx = 11;  my = 10.5;   // my = 5.5 + rail (JLC edge rails kept on the board)
 Z0 = -14.5;                  // floor top (tallest back part 10.6 + room; no screw heads on the floor)
 vent_z = [-12.5, -6.5];  VENT_Y = [15 : 5 : 80];   // two 12 V converters on the back: slits on all four sides
 LEG_NOM = [];
